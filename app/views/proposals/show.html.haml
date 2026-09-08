@@ -132,8 +132,8 @@
           = render partial: 'voting'
         .row
           .col-md-12
-            = semantic_form_for :comment, url: comment_conference_program_proposal_path(@conference.short_title, @event.id), method: :post do |f|
-              = f.input :body, :label => "Comment"
+            = simple_form_for :comment, url: comment_conference_program_proposal_path(@conference.short_title, @event.id), method: :post do |f|
+              = f.input :body, label: "Comment", input_html: { required: true }
               = f.submit 'Add Comment', class: 'btn btn-primary pull-right'
               .row
                 &nbsp;
