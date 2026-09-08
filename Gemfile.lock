@@ -1,12 +1,4 @@
 GIT
-  remote: https://github.com/NickYudin/formtastic-bootstrap
-  revision: bd2a62213252a104721f24646502468bb4309b37
-  ref: bd2a62213252a104721f24646502468bb4309b37
-  specs:
-    formtastic-bootstrap (3.2.0)
-      formtastic (>= 3.0)
-
-GIT
   remote: https://github.com/SpinaCMS/spina-blog.git
   revision: 855a5767d1b0286286e13fac4408d8e9c36c52fe
   ref: 855a576
@@ -344,8 +336,6 @@ GEM
     font-awesome-rails (4.7.0.9)
       railties (>= 3.2, < 9.0)
     formatador (1.1.0)
-    formtastic (6.0.0)
-      actionpack (>= 7.2.0)
     friendly_id (5.4.2)
       activerecord (>= 4.0.0)
     geocoder (1.8.6)
@@ -974,8 +964,6 @@ DEPENDENCIES
   faker
   feedjira (~> 3.2.5)
   font-awesome-rails (>= 4.7.0)
-  formtastic (~> 6.0.0)
-  formtastic-bootstrap!
   friendly_id (~> 5.4.2)
   geocoder
   gon (~> 6.4.0)
