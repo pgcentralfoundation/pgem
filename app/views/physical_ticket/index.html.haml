@@ -60,7 +60,7 @@
                       %h3
                         Assign the ticket to a different attendee
                     .modal-body
-                      = semantic_form_for(physical_ticket, url: conference_physical_ticket_path(@conference.short_title, physical_ticket.token)) do |f|
+                      = simple_form_for(physical_ticket, url: conference_physical_ticket_path(@conference.short_title, physical_ticket.token)) do |f|
                         = render partial: 'assign_ticket', locals: {  f: f, physical_ticket: physical_ticket }
                         %button{class: 'btn btn-primary'}
                           Assign
