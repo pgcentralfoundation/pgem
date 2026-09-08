@@ -22,7 +22,7 @@
             = f.input :first_name, required: true, label: "First Name"
             = f.input :last_name, required: true, label: "Last Name"
             = f.input :email, as: :email, required: true
-            = f.input :password, as: :password, required: true, maxlength: true, input_html: { autocomplete: 'off', id: 'password_inline', size: nil }
+            = f.input :password, as: :password, required: true, maxlength: true, input_html: { required: 'required', autocomplete: 'off', id: 'password_inline', size: nil }
             = f.input :password_confirmation, as: :password, required: true, label: "Password Confirmation"
             .row
               .col-md-9 

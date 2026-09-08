@@ -73,9 +73,8 @@ SimpleForm.setup do |config|
   #   nested: label > input
   config.boolean_style = :nested
 
-  # Explicitly nil, not just omitted — the gem's own hardcoded default is 'button'
-  # (prepended to every f.button regardless of config, unless set to nil here).
-  # Views spell out the full Bootstrap 3 pair explicitly (`class: 'btn btn-success'`).
+  # Explicitly nil (gem default is 'button', prepended to every f.button otherwise).
+  # Views spell out the full pair themselves, e.g. class: 'btn btn-success'.
   config.button_class = nil
 
   # Method used to tidy up errors. Specify any Rails Array method.
@@ -108,10 +107,7 @@ SimpleForm.setup do |config|
   # You can define a class to use in all item wrappers. Defaulting to none.
   # config.item_wrapper_class = nil
 
-  # How the label text should be generated altogether with the required text.
-  # Label first, then the required marker (no separating space: the required.html
-  # translation already starts with &nbsp;, formtastic's exact required_string idiom) —
-  # matches formtastic's current order (gem default is required-then-label, reversed).
+  # Label, then required marker, no separator (matches formtastic; gem default is reversed).
   config.label_text = lambda { |label, required, explicit_label| "#{label}#{required}" }
 
   # You can define the class to use on all labels. Default is nil.
@@ -127,11 +123,9 @@ SimpleForm.setup do |config|
   # Whether attributes are required by default (or not). Default is true.
   # config.required_by_default = true
 
-  # Tell browsers whether to use the native HTML5 validations (novalidate form option).
-  # false (the generator's default) makes simple_form add novalidate to every <form>,
-  # silently disabling the browser's native "please fill out this field" blocking —
-  # formtastic's perform_browser_validations = true does not do this, so keep it enabled
-  # here to match: a required field must be filled in before the form submits.
+  # true, not the gem default false — false adds novalidate to every <form>, silently
+  # disabling the browser's native required-field blocking. Matches formtastic's
+  # perform_browser_validations = true.
   config.browser_validations = true
 
   # Custom mappings for input types. This should be a hash containing a regexp
@@ -180,13 +174,9 @@ SimpleForm.setup do |config|
   # config.input_field_error_class = 'is-invalid'
 end
 
-# Match formtastic's Formtastic::FormBuilder.include_blank_for_select_by_default = false
-# (config/initializers/formtastic.rb): simple_form has no equivalent config option — its
-# CollectionInput always defaults include_blank to true unless a field explicitly passes
-# prompt/include_blank/default/selected. Without this, every plain `f.input :x, as: :select`
-# across the app gains an unwanted blank option that wasn't there under formtastic. A field
-# that *wants* a blank/prompt option can still pass `include_blank: true`/`prompt: '...'`
-# explicitly — same opt-in formtastic itself required.
+# Match formtastic's include_blank_for_select_by_default = false (no simple_form config
+# equivalent exists). Without this, every plain `as: :select` gains an unwanted blank option.
+# A field can still opt in with include_blank: true / prompt: '...'.
 module SimpleForm
   module Inputs
     class CollectionInput
@@ -198,6 +188,25 @@ module SimpleForm
         end
       end
       prepend SkipBlankByDefault
+    end
+  end
+end
+
+# Match formtastic's use_required_attribute = false: it never auto-adds the HTML `required`
+# attribute (only class+asterisk), regardless of why a field is required — the attribute only
+# ever comes from an explicit input_html: { required: ... } passthrough. SimpleForm's :html5
+# always recomputes/overwrites input_html_options[:required] instead; stop it from doing so.
+module SimpleForm
+  module Components
+    module HTML5
+      module NeverAutoAddRequiredAttribute
+        def html5(wrapper_options = nil)
+          @html5 = true
+          input_html_options[:'aria-invalid'] = has_errors? || nil
+          nil
+        end
+      end
+      prepend NeverAutoAddRequiredAttribute
     end
   end
 end
