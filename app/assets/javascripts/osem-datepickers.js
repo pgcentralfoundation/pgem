@@ -69,6 +69,23 @@ $(function() {
 		minDate: $("#conference-start-datepicker").val() ? $("#conference-start-datepicker").val() : today,
 	});
 
+	$("#voting-start-datepicker").datetimepicker({
+		ignoreReadonly: true,
+		useCurrent: false,
+		format: "YYYY-MM-DD",
+		// voting-start-day >= Current_date
+		minDate: $("#voting-start-datepicker").val() ? $("#voting-start-datepicker").val() : today,
+	});
+
+	$("#voting-end-datepicker").datetimepicker({
+		ignoreReadonly: true,
+		useCurrent: false,
+		format: "YYYY-MM-DD",
+		// keep in sync with #voting-start-datepicker's own minDate floor above, so the
+		// widget can't offer an end date earlier than that floor in the first place
+		minDate: $("#voting-start-datepicker").val() ? $("#voting-start-datepicker").val() : today,
+	});
+
 	$("#campaign-start-datepicker").datetimepicker({
 		ignoreReadonly: true,
 		useCurrent: false,
@@ -124,6 +141,13 @@ $(function() {
 	});
 	$("#conference-end-datepicker").on("dp.change", function(e) {
 		$('#conference-start-datepicker').data("DateTimePicker").maxDate(e.date);
+	});
+
+	$("#voting-start-datepicker").on("dp.change", function(e) {
+		$('#voting-end-datepicker').data("DateTimePicker").minDate(e.date);
+	});
+	$("#voting-end-datepicker").on("dp.change", function(e) {
+		$('#voting-start-datepicker').data("DateTimePicker").maxDate(e.date);
 	});
 
 	$("#registration-period-start-datepicker").on("dp.change", function(e) {
