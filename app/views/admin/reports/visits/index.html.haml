@@ -8,36 +8,39 @@
         Track where people come from
 .row
   .col-md-8
-    = semantic_form_for('report', :url => admin_reports_visits_path, :method => :post) do |f|
-      = f.inputs name: 'Filter by conference campaign properties'  do
+    = simple_form_for('report', url: admin_reports_visits_path, method: :post) do |f|
+      %fieldset.inputs
+        %legend
+          %span Filter by conference campaign properties
         = f.input :campaign, label: 'Campaign', as: :select,
-          collection: options_for_select(Campaign.all.map {|campaign| ["#{campaign.name} (#{campaign.conference.short_title})", campaign.id]}, @campaign),
-          include_blank: true
-      = f.inputs name: 'Filter by UTM Parameters' do
+          collection: Campaign.all.map {|campaign| ["#{campaign.name} (#{campaign.conference.short_title})", campaign.id]},
+          selected: @campaign, include_blank: true
+      %fieldset.inputs
+        %legend
+          %span Filter by UTM Parameters
         .row.formreset
           .col-md-6
-            = f.input :start_date, label: 'Start Date', :as => :string, :input_html => {value: @start_date, :id => "report-start-datepicker", :readonly => "readonly" }
+            = f.input :start_date, label: 'Start Date', as: :string, input_html: { value: @start_date, id: "report-start-datepicker", readonly: "readonly" }
           .col-md-6
-            = f.input :end_date, label: 'End Date', :as => :string, :input_html => {value: @end_date, :id => "report-end-datepicker", :readonly => "readonly" }
+            = f.input :end_date, label: 'End Date', as: :string, input_html: { value: @end_date, id: "report-end-datepicker", readonly: "readonly" }
         .row.formreset
           .col-md-4
             = f.input :utm_campaign, label: 'UTM Campaign', as: :select,
-              collection: options_for_select(@base_scope.pluck(:utm_campaign).uniq, @utm_campaign),
-          include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
+              collection: @base_scope.pluck(:utm_campaign).uniq,
+              selected: @utm_campaign, include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
           .col-md-4
             = f.input :utm_source, label: 'UTM Source', as: :select,
-              collection: options_for_select(@base_scope.pluck(:utm_source).uniq, @utm_source),
-          include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
+              collection: @base_scope.pluck(:utm_source).uniq,
+              selected: @utm_source, include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
           .col-md-4
             = f.input :utm_medium, label: 'UTM Medium', as: :select,
-              collection: options_for_select(@base_scope.pluck(:utm_medium).uniq, @utm_medium),
-          include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
+              collection: @base_scope.pluck(:utm_medium).uniq,
+              selected: @utm_medium, include_blank: false, input_html: { class: 'select-help-toggle', multiple: 'true' }
 
-      
       .row
         .col-md-6.col-md-offset-6.text-right
-          = f.action :submit, label: 'Generate Report', as: :button, button_html: { class: 'btn btn-primary' }
-          = f.action :submit, label: 'Export to PDF', as: :button, button_html: { class: 'btn btn-default', id: 'submit_pdf' }
+          = f.button :submit, 'Generate Report', class: 'btn btn-primary'
+          = f.button :submit, 'Export to PDF', class: 'btn btn-default', id: 'submit_pdf'
 
 %span#report-container
   .row
