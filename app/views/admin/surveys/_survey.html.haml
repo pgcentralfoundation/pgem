@@ -1,0 +1,20 @@
+%tr.survey
+  %td.table-center
+    = render 'survey_label', survey_type: survey.survey_type
+  %td
+    = link_to survey.name, new_attempt_path(survey_id: survey.id), class: 'survey-name'
+  %td
+    %span.survey-description
+      = "#{survey.description}"
+  %td.table-center
+    = number_of_questions(survey)
+  %td.table-center
+    = number_of_attempts(survey)
+
+  %td.table-center.survey-buttons
+    .btn-group{role: 'group'}
+      = link_to edit_survey_path(survey.id), class: 'btn btn-default btn-sm' do
+        %i.fa.fa-pencil-square-o Edit
+
+      = link_to survey_path(survey.id), class: 'btn btn-default btn-sm', method: :delete, data: { confirm: 'Are you sure you want to delete this survey?' } do
+        %i.fa.fa-trash-o Delete

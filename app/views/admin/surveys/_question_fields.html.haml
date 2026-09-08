@@ -1,0 +1,13 @@
+.field.clearfix
+  %hr
+  %h4
+    Question
+  .row
+    .form-group.col-sm-4
+      = f.input :text, label: 'Text', label_html: { class: 'sr-only' }, placeholder: 'question'
+
+  .appendable
+    = f.simple_fields_for :options do |builder|
+      = render 'option_fields', f: builder
+  = link_to_add_field 'Add option', f, :options
+  = link_to_remove_field 'Remove question', f

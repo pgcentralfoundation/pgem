@@ -1,0 +1,7 @@
+.field
+  .row
+    .form-group.col-xs-4
+      = f.input :text, label: 'Text', label_html: { class: 'sr-only' }, placeholder: 'answer'
+    = render 'input_poll', f: f
+    .col-xs-4
+      = link_to_remove_field 'Remove', f

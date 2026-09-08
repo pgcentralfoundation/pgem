@@ -1,0 +1,47 @@
+= simple_form_for(@survey, url: (@survey.new_record? ? admin_conference_poll_survey_path : admin_conference_poll_survey_path(@conference.short_title)), html: { class: 'survey-form clearfix' }, validate: true) do |f|
+  .field
+    .row
+      .form-group.col-sm-4
+        = f.input :name
+      .form-group.col-sm-4
+        = f.input :attempts_number, label: 'Maximum number of attempts (0 is infinite)', input_html: { min: 0 }
+      .form-group.col-sm-4
+        = f.input :active, collection: ['true', 'false'], include_blank: false
+    .row
+      .form-group.col-sm-12
+        = f.input :description, input_html: { size: '100x5', style: 'max-width: 100%;' }
+
+    .appendable
+      = f.simple_fields_for :questions do |builder|
+        = render 'question_fields', f: builder
+    %br/
+    = link_to_add_field 'Add a new Question', f, :questions
+  = f.submit 'Submit', class: 'pull-right btn btn-primary'
+
+:javascript
+  // remove attachment field
+  function removeField(link) {
+    $(link).prev("input[type=hidden]").val("true");
+    tag = $(link).closest(".field")
+    tag.hide('slow');
+  }
+
+  // add attachment field
+  function addField(link, association, content) {
+    var new_id = new Date().getTime();
+    var regexp = new RegExp("new_" + association, "g");
+    var html = $(content.replace(regexp, new_id)).hide();
+    var target = $(link).closest("div.field").find(".appendable").first();
+
+    var last_height = 0
+    html.appendTo(target).slideDown({
+      duration: 'slow',
+      progress: function () {
+        delta = $(this).outerHeight(true) - last_height
+        $(window).scrollTop( $(window).scrollTop() + delta );
+        last_height = $(this).outerHeight(true);
+      },
+      complete: function () {
+        $(this).find('input[type=text]').focus();
+      }});
+    }
