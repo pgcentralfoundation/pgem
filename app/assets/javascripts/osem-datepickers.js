@@ -106,7 +106,8 @@ $(function() {
 		ignoreReadonly: true,
 		useCurrent: false,
 		format: "YYYY-MM-DD",
-		minDate: $("#registration-period-end-datepicker").val() ? $("#registration-period-end-datepicker").val() : today,
+		// end date >= start date, not its own current value (see comment above)
+		minDate: $("#registration-period-start-datepicker").val() ? $("#registration-period-start-datepicker").val() : today,
 		maxDate: $("#registration-period-start-datepicker").attr('end_date'),
 	});
 
