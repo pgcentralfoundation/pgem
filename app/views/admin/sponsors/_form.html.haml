@@ -8,13 +8,13 @@
         = @sponsor.name
 .row
   .col-md-8
-    = semantic_form_for(@sponsor, :url => (@sponsor.new_record? ? admin_sponsors_path : admin_sponsor_path(@sponsor))) do |f|
+    = simple_form_for(@sponsor, url: (@sponsor.new_record? ? admin_sponsors_path : admin_sponsor_path(@sponsor))) do |f|
       = f.input :name
-      = f.input :short_name, :input_html => { :maxlength => 10 }
+      = f.input :short_name, input_html: { maxlength: 10, size: nil }
       = f.input :description
       = image_tag f.object.picture.thumb.url if f.object.picture?
       = f.input :picture
       = f.input :website_url
-      = f.input :users, as: :select, hint: 'The user that can manage this sponsor', collection: @users
+      = f.association :users, as: :select, hint: 'The user that can manage this sponsor', collection: @users || User.all
       %p.text-right
-        = f.action :submit, as: :button, button_html: { class: 'btn btn-primary' }
+        = f.button :submit, class: 'btn btn-primary'
