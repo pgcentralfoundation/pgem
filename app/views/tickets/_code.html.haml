@@ -5,8 +5,8 @@
         %h3{id: 'apply-code-header'}
           Enter Promotional Code
       .modal-body
-        = semantic_form_for('promo_code', url: conference_tickets_path(@conference.short_title), method: :get) do |f|
-          = f.input :pcode, :label => false
-          = f.actions do
-            = f.action :submit, label: 'Apply', :button_html => {class: 'btn btn-primary', id: 'apply_code'}
-            = f.action :cancel, label: 'Cancel', :button_html => {class: 'btn btn-danger', 'data-dismiss'=> 'modal', 'aria-hidden'=>'true'}
+        = simple_form_for('promo_code', url: conference_tickets_path(@conference.short_title), method: :get) do |f|
+          = f.input :pcode, label: false
+          %fieldset.form-actions
+            = f.button :submit, 'Apply', class: 'btn btn-primary', id: 'apply_code'
+            = link_to 'Cancel', 'javascript:history.back()', class: 'btn btn-danger', id: 'promo_code_cancel_action', data: { dismiss: 'modal' }, 'aria-hidden' => 'true'
