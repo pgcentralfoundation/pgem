@@ -144,8 +144,9 @@ SimpleForm.setup do |config|
   # Default priority for time_zone inputs.
   # config.time_zone_priority = nil
 
-  # Default priority for country inputs.
-  # config.country_priority = nil
+  # Default priority for country inputs. Matches formtastic's own gem default
+  # (Formtastic::FormBuilder's priority_countries), not an app-specific override.
+  config.country_priority = %w[AU CA GB US]
 
   # When false, do not use translations for labels.
   # config.translate_labels = true
