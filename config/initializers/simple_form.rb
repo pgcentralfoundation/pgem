@@ -179,3 +179,25 @@ SimpleForm.setup do |config|
   # config.input_field_valid_class = 'is-valid'
   # config.input_field_error_class = 'is-invalid'
 end
+
+# Match formtastic's Formtastic::FormBuilder.include_blank_for_select_by_default = false
+# (config/initializers/formtastic.rb): simple_form has no equivalent config option — its
+# CollectionInput always defaults include_blank to true unless a field explicitly passes
+# prompt/include_blank/default/selected. Without this, every plain `f.input :x, as: :select`
+# across the app gains an unwanted blank option that wasn't there under formtastic. A field
+# that *wants* a blank/prompt option can still pass `include_blank: true`/`prompt: '...'`
+# explicitly — same opt-in formtastic itself required.
+module SimpleForm
+  module Inputs
+    class CollectionInput
+      module SkipBlankByDefault
+        private
+
+        def skip_include_blank?
+          true
+        end
+      end
+      prepend SkipBlankByDefault
+    end
+  end
+end

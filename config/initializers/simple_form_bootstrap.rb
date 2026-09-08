@@ -38,11 +38,26 @@ SimpleForm.setup do |config|
   end
 
   # Single checkbox/boolean input (BS3 renders these as `.checkbox > label > input`,
-  # matching config.boolean_label_class in simple_form.rb).
+  # matching config.boolean_label_class in simple_form.rb). Uses the combined :label_input
+  # component (not separate :input + :label) so the checkbox and its label text sit inside
+  # ONE <label>, same as formtastic — separate components each render their own nested label,
+  # producing two redundant <label> tags around the same checkbox.
   config.wrappers :vertical_boolean, tag: 'div', class: 'checkbox', error_class: 'has-error' do |b|
     b.use :html5
+    b.use :label_input
+    b.use :full_error, wrap_with: { tag: 'span', class: 'help-block' }
+    b.use :hint, wrap_with: { tag: 'p', class: 'help-block' }
+  end
+
+  # File input — no `form-control` class. Formtastic never added one (bare `<input type="file">`),
+  # and Bootstrap 3's `.form-control` styling doesn't do anything useful on file inputs anyway
+  # (the browser renders its own native file-picker widget regardless of width/padding CSS) —
+  # so the class was pure unstyled clutter versus formtastic's original output.
+  config.wrappers :vertical_file, tag: 'div', class: 'form-group', error_class: 'has-error' do |b|
+    b.use :html5
+    b.optional :readonly
+    b.use :label, class: 'control-label'
     b.use :input
-    b.use :label
     b.use :full_error, wrap_with: { tag: 'span', class: 'help-block' }
     b.use :hint, wrap_with: { tag: 'p', class: 'help-block' }
   end
@@ -64,6 +79,7 @@ SimpleForm.setup do |config|
   config.wrapper_mappings = {
     boolean: :vertical_boolean,
     check_boxes: :vertical_collection,
-    radio_buttons: :vertical_collection
+    radio_buttons: :vertical_collection,
+    file: :vertical_file
   }
 end
