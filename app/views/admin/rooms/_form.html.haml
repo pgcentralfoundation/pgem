@@ -8,12 +8,12 @@
         = @room.name
 .row
   .col-md-8
-    = semantic_form_for(@room, :url => (@room.new_record? ? admin_conference_venue_rooms_path : admin_conference_venue_room_path(@conference.short_title, @room))) do |f|
+    = simple_form_for(@room, url: (@room.new_record? ? admin_conference_venue_rooms_path : admin_conference_venue_room_path(@conference.short_title, @room))) do |f|
       = f.input :name, input_html: { autofocus: true}
-      = f.input :size, :input_html => {:size => 5}
-      = f.input :room_location_id, as: :select, :collection => @room_locations.all.map { |location| [location.description, location.id] }
+      = f.input :size, input_html: { size: 5 }
+      = f.input :room_location_id, as: :select, collection: @room_locations.all.map { |location| [location.description, location.id] }
       = f.input :start_date, as: :string, input_html: { class: 'room-start-date-datepicker'}, label: 'Start Date'
       = f.input :end_date, as: :string, input_html: { class: 'room-end-date-datepicker'}, label: 'End Date'
 
       %p.text-right
-        = f.action :submit, as: :button, button_html: { class: 'btn btn-primary' }
+        = f.button :submit, class: 'btn btn-primary'
