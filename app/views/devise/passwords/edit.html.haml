@@ -6,11 +6,11 @@
           %h3.panel-title
             Change your password
         .panel-body
-          = semantic_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f|
+          = simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f|
             = f.hidden_field :reset_password_token
-            = f.input :password, input_html: { autofocus: true, required: true, autocomplete: "off"}, label: 'New password'
-            = f.input :password_confirmation, input_html: { required: true, autocomplete: "off" }, label: 'New password confirmation'
+            = f.input :password, autofocus: true, html5: false, maxlength: true, input_html: { required: true, autocomplete: "off", size: nil }, label: 'New password'
+            = f.input :password_confirmation, html5: false, input_html: { required: true, autocomplete: "off" }, label: 'New password confirmation'
             %p.text-right
-              = f.action :submit, as: :button, label: 'Change my password', button_html: { class: 'btn btn-success' }
+              = f.button :submit, 'Change my password', class: 'btn btn-success'
 
           = render partial: 'devise/shared/help'
