@@ -12,7 +12,7 @@
 .row
   .col-md-12
     - if @policies.any?
-      = semantic_form_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
+      = simple_form_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
         %table.table.table-hover#policies
           %th Show in this conference
           %th Global
