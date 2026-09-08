@@ -28,6 +28,15 @@ module Admin
       end
     end
 
+    def destroy
+      if @sponsorship_info.destroy
+        redirect_to admin_conference_sponsorship_info_path, notice: 'Sponsorship Info was successfully destroyed.'
+      else
+        redirect_to admin_conference_sponsorship_info_path, error: 'An error prohibited this Sponsorship Info from being destroyed: '\
+        "#{@sponsorship_info.errors.full_messages.join('. ')}."
+      end
+    end
+
 
     private
 
