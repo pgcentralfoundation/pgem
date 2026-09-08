@@ -36,19 +36,21 @@
             Thank you for participating in our call for papers. If you do not have an account please fill in the information below, otherwise please
             =link_to('#signin-form', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab') do
               sign in
-          = semantic_form_for(@event, url: @url) do |f|
+          = simple_form_for(@event, url: @url) do |f|
 
             = render partial: 'devise/shared/sign_up_form_embedded'
 
-            = f.inputs name: 'Proposal Information' do
+            %fieldset.inputs
+              %legend
+                %span Proposal Information
               = f.input :title, as: :string, required: true, input_html: { required: true }
-              = f.input :track, as: :select, required: true, collection: @program.tracks, input_html: { class: 'select-help-toggle' }
+              = f.association :track, required: true, collection: @program.tracks, input_html: { class: 'select-help-toggle' }
               = f.input :event_type_id, as: :select,
                 collection: @program.event_types.map {|type| ["#{type.title} - #{show_time(type.length)}", type.id,
                 data: { min_words: type.minimum_abstract_length, max_words: type.maximum_abstract_length }]},
                 include_blank: false, label: 'Type', input_html: { class: 'select-help-toggle' }
 
-              = f.input :difficulty_level, as: :select, collection: @conference.program.difficulty_levels, input_html: { class: 'select-help-toggle' },
+              = f.association :difficulty_level, as: :select, collection: @conference.program.difficulty_levels, input_html: { class: 'select-help-toggle' },
                 include_blank: '(Please select)' if @conference.program.difficulty_levels.any?
 
               - if @program.languages.present?
@@ -63,7 +65,7 @@
               = f.input :abstract, required: true, input_html: { rows: 5, data: { provide: 'markdown-editable' } },
                 hint: markdown_hint(link_to('Tips to improve your presentations.', 'http://blog.hubspot.com/blog/tabid/6307/bid/5975/10-Rules-to-Instantly-Improve-Your-Presentations.aspx'))
 
-              = f.input :document, label: 'Presentation Slides', :hint => "Upload PDF file containing the slides for your presentation"
+              = f.input :document, label: 'Presentation Slides', hint: "Upload PDF file containing the slides for your presentation"
               %p
                 You have used
                 %span#abstract-count #{@event.abstract_word_count}
@@ -79,8 +81,9 @@
                 - if current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference }
                   = f.input :require_registration, label: 'Require participants to register to your event'
 
-              = f.input :speakers_pending, as: :radio,
-                collection: [['I am the speaker', false, {:checked => true}], ['I am submitting this proposal on behalf of another person', true]],
+              = f.input :speakers_pending, as: :radio_buttons,
+                collection: [['I am the speaker', false], ['I am submitting this proposal on behalf of another person', true]],
+                checked: false,
                 label: 'My role in this proposal'
 
               %p.text-right

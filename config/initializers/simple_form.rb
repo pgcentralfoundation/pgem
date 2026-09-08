@@ -212,6 +212,24 @@ module SimpleForm
   end
 end
 
+# The fix above doesn't cover collection inputs (:select/:radio_buttons/:check_boxes): Rails'
+# own collection_select/collection_radio_buttons/collection_check_boxes helpers independently
+# add a `required` attribute when given `required: true` in their (non-html) options hash, which
+# simple_form passes straight through from a top-level `f.input required: true`. Strip it there
+# too, so only an explicit input_html: { required: ... } can ever produce the attribute.
+module SimpleForm
+  module Inputs
+    class CollectionInput
+      module NeverPromoteRequiredToSelectOptions
+        def input_options
+          super.except(:required)
+        end
+      end
+      prepend NeverPromoteRequiredToSelectOptions
+    end
+  end
+end
+
 # Match formtastic's default_text_area_height = 20 (its gem default). SimpleForm's textareas
 # have no rows unless input_html: { rows: N } is given explicitly.
 module SimpleForm
