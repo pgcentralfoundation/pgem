@@ -210,3 +210,19 @@ module SimpleForm
     end
   end
 end
+
+# Match formtastic's default_text_area_height = 20 (its gem default). SimpleForm's textareas
+# have no rows unless input_html: { rows: N } is given explicitly.
+module SimpleForm
+  module Inputs
+    class TextInput
+      module DefaultRows
+        def input(wrapper_options = nil)
+          input_html_options[:rows] ||= 20
+          super
+        end
+      end
+      prepend DefaultRows
+    end
+  end
+end
