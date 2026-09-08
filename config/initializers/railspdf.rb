@@ -3,8 +3,9 @@ module RailsPDFPatches
     module RendererPatch
         def render(&block)
             controller = ActionController::Base.new
-            view = ActionView::Base.new(ActionController::Base.view_paths, {}, controller)
-            params = { file: @file, layout: @layout }
+            lookup_context = ActionView::LookupContext.new(ActionController::Base.view_paths)
+            view = ActionView::Base.with_empty_template_cache.new(lookup_context, {}, controller)
+            params = { template: @file.sub(/\.html\.\w+\z/, ''), layout: @layout }
             params = params.merge(locals: @locals) if @locals.present?
             content = view.render(params)
 
