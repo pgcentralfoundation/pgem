@@ -64,6 +64,9 @@ $(function() {
 		ignoreReadonly: true,
 		useCurrent: false,
 		format: "YYYY-MM-DD",
+		// keep in sync with #conference-start-datepicker's own minDate floor above, so the
+		// widget can't offer an end date earlier than that floor in the first place
+		minDate: $("#conference-start-datepicker").val() ? $("#conference-start-datepicker").val() : today,
 	});
 
 	$("#campaign-start-datepicker").datetimepicker({
