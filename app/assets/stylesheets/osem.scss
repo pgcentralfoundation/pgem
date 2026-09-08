@@ -729,3 +729,15 @@ p.comment-body {
     }
   }
 }
+
+// Admin > Program > Event Types index table. Same wrap-under-a-long-Description-
+// column issue as #questions above, same fix.
+#event_types {
+  td.actions {
+    white-space: nowrap;
+
+    .btn-group {
+      display: flex;
+    }
+  }
+}
