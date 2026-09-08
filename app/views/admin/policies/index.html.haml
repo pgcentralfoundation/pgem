@@ -30,11 +30,13 @@
                 = policy.title
               %td
                 .btn-group
+                  - edit_disabled = policy.global? || !(can? :update, policy)
+                  - delete_disabled = policy.global? || !(can? :destroy, policy)
                   = link_to 'Show', admin_conference_policy_path(@conference.short_title, policy), class: 'btn btn-success'
                   = link_to 'Edit', edit_admin_conference_policy_path(@conference.short_title, policy),
-                            class: 'btn btn-primary', disabled: !(can? :update, policy)
+                            class: "btn btn-primary#{' disabled' if edit_disabled}", disabled: edit_disabled
                   = link_to 'Delete', admin_conference_policy_path(@conference.short_title, policy),
-                    method: :delete, class: 'btn btn-danger', disabled: !(can? :update, policy),
+                    method: :delete, class: "btn btn-danger#{' disabled' if delete_disabled}", disabled: delete_disabled,
                     data: { confirm: "Do you really want to delete #{policy.title}?" }
 
         - if can? :update, Policy.new(conference_id: @conference.id)
