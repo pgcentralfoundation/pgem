@@ -1,6 +1,30 @@
 require 'redcarpet/render_strip'
 
 module ApplicationHelper
+  # True when the screen opted into the Bootstrap 5 bundle via
+  # `- content_for :bs5, 'true'` in its view (or @bs5 in a controller).
+  def bs5?
+    @bs5 || content_for?(:bs5)
+  end
+
+  BS5_WRAPPER_MAPPINGS = {
+    boolean: :bs5_vertical_boolean, check_boxes: :bs5_vertical_collection,
+    radio_buttons: :bs5_vertical_collection, file: :bs5_vertical_file,
+    select: :bs5_vertical_select, date: :bs5_vertical_multi_select,
+    datetime: :bs5_vertical_multi_select, time: :bs5_vertical_multi_select,
+    range: :bs5_vertical_range
+  }.freeze
+
+  # simple_form_for with the Bootstrap 5 wrappers; checkboxes use the inline style
+  # those wrappers expect (the BS3 forms use :nested globally).
+  def simple_form_bs5_for(record, options = {}, &block)
+    options = options.merge(
+      wrapper: :bs5_vertical_form, wrapper_mappings: BS5_WRAPPER_MAPPINGS,
+      defaults: { boolean_style: :inline }.merge(options[:defaults] || {})
+    )
+    simple_form_for(record, options, &block)
+  end
+
   ##
   # Checks if the voting has already started, or if it has already ended
   #

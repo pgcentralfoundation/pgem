@@ -5,8 +5,9 @@
     %title= content_for?(:title) ? yield(:title) : (ENV['OSEM_NAME'] || 'OSEM')
     %meta{content: content_for?(:meta_description) ? yield(:meta_description) : "Postgres Conference, the largest PostgreSQL education and advocacy platform.", name: "description"}
     %meta{:content => "", :name => "author"}
-    = stylesheet_link_tag "application", :media => "all"
-    = javascript_include_tag "application"
+    - bundle = bs5? ? 'application_bs5' : 'application'
+    = stylesheet_link_tag bundle, :media => "all"
+    = javascript_include_tag bundle
 
     = csrf_meta_tags
     = content_for(:script_head)
@@ -31,8 +32,8 @@
 
 
     = yield(:head)
-  %body
-    = render 'layouts/navigation'
+  %body{ class: ('d-flex flex-column min-vh-100' if bs5?) }
+    = render(bs5? ? 'layouts/navigation_bs5' : 'layouts/navigation')
 
     -# Admin area
     - if controller.class.name.split("::").first=="Admin"
@@ -43,37 +44,40 @@
       - unless content_for? :splash_nav
         #messages
           .container
-            = render 'layouts/messages'
+            = render(bs5? ? 'layouts/messages_bs5' : 'layouts/messages')
       #content
         = yield
     - if controller.class.name.split("::").first!="Admin"
-      #footer{class: content_for?(:splash_base) ? 'navbar-static-bottom splash-footer' : 'navbar-static-bottom' }
-        .muted.text-center
-          - if @conference
-            - if @conference.policies.any?
-              .policy
-                - @conference.policies.each_slice(6) do |slice|
-                  - slice.each do |policy|
-                    %a{ href: '#', data: { toggle: 'modal', target: "##{policy.code}" }, class: 'policy' }
-                      = policy.title
+      - if bs5?
+        = render 'layouts/footer_bs5'
+      - else
+        #footer{class: content_for?(:splash_base) ? 'navbar-static-bottom splash-footer' : 'navbar-static-bottom' }
+          .muted.text-center
+            - if @conference
+              - if @conference.policies.any?
+                .policy
+                  - @conference.policies.each_slice(6) do |slice|
+                    - slice.each do |policy|
+                      %a{ href: '#', data: { toggle: 'modal', target: "##{policy.code}" }, class: 'policy' }
+                        = policy.title
 
-                    .modal.fade{ id: "#{policy.code}" }
-                      .modal-dialog
-                        .modal-content
-                          .modal-header
-                            %button.close{ data: { dismiss: 'modal' } }
-                              x
-                          .modal-body.text-center
-                            = render partial: 'layouts/policy_listing', locals: { policy: policy }
+                      .modal.fade{ id: "#{policy.code}" }
+                        .modal-dialog
+                          .modal-content
+                            .modal-header
+                              %button.close{ data: { dismiss: 'modal' } }
+                                x
+                            .modal-body.text-center
+                              = render partial: 'layouts/policy_listing', locals: { policy: policy }
 
-              %br
-          %small
-            This tool is
-            =link_to "free software,", "http://www.gnu.org/philosophy/free-sw.html"
-            released under the
-            =link_to "MIT license.", "http://opensource.org/licenses/MIT"
-            You can run, copy, distribute, study, change and improve it.
-            The source code and the developers are on
-            =link_to "github.", "https://github.com/PostgresConf/pgem"
+                %br
+            %small
+              This tool is
+              =link_to "free software,", "http://www.gnu.org/philosophy/free-sw.html"
+              released under the
+              =link_to "MIT license.", "http://opensource.org/licenses/MIT"
+              You can run, copy, distribute, study, change and improve it.
+              The source code and the developers are on
+              =link_to "github.", "https://github.com/PostgresConf/pgem"
     = content_for(:script_body)
     / = piwik_tracking_tag

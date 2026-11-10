@@ -1,0 +1,30 @@
+// App-level styles for Bootstrap 5 screens. Port rules from the BS3 osem*.scss
+// files here only as migrated screens need them.
+
+// BS3 build used a fluid 90%-wide .container with 15px gutters; keep that look.
+.container { width: 90%; max-width: none; padding-left: 15px; padding-right: 15px; }
+
+#content { padding-top: 2rem; padding-bottom: 2rem; }
+
+.navbar-solid {
+  padding: 0;
+  background-color: #fcfcfc;
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.17);
+  // Stretch (not center) so links fill the navbar height and hover has no gaps.
+  > .container, .navbar-collapse { align-items: stretch; }
+  .navbar-nav .nav-item { display: flex; }
+  .navbar-nav .nav-link { display: flex; align-items: center; gap: 0.25rem; }
+  .navbar-brand { padding: 0; margin-right: 1rem; }
+  .navbar-brand img { max-height: 50px; filter: brightness(33%); }
+  .navbar-nav .nav-link {
+    border-bottom: 2px solid transparent;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    &:hover, &:focus { background-color: whitesmoke; border-bottom-color: #ccc; }
+  }
+}
+
+// Tab triggers styled as plain links: hide the one for the pane already shown.
+.signin-switch > .active { display: none; }
