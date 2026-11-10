@@ -1,49 +1,41 @@
+- content_for :bs5, 'true'
 .container
   .row
-    .col-md-6.col-md-offset-3
-      .panel.panel-default
-        .panel-heading
-          %h3.panel-title
-            Sign In
-        .panel-body
+    .col-md-6.offset-md-3
+      .card
+        .card-header Sign In
+        .card-body
+          -# Plain links, not visible tabs: only the link to the inactive pane shows.
+          .signin-switch.mb-3{ role: 'tablist' }
+            %a.active{ href: '#signin-email', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with email
+            %a{ href: '#signin', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with password
           .tab-content
-            .tab-pane{role: 'tabpanel', id: 'signin'}
-              = link_to('#signin-email', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab', 'class' => 'text-info') do
-                Sign-in with email
-
-              = simple_form_for(resource, as: :user, url: session_path(:user)) do |f|
+            #signin.tab-pane.fade{ role: 'tabpanel' }
+              = simple_form_bs5_for(resource, as: :user, url: session_path(:user)) do |f|
                 = f.input :login
                 = f.input :password, maxlength: true, input_html: { size: nil }
-                .row
-                  .col-md-9
-                    %p.text-left
-                      Don't have an account?
-                      = link_to 'Sign Up', new_registration_path('user')
-                  .col-md-3
-                    %p.text-right
-                      = f.button :submit, '  Sign In  ', class: 'btn btn-success btn-block'
-                    %p.text-right
-                      - if devise_mapping.rememberable?
-                        = f.label 'Remember me'
-                        = f.check_box :remember_me
+                - if devise_mapping.rememberable?
+                  .form-check.mb-3
+                    = f.check_box :remember_me, class: 'form-check-input'
+                    = f.label :remember_me, 'Remember me', class: 'form-check-label'
+                %p.text-end
+                  = f.button :submit, 'Sign In', class: 'btn btn-success'
 
-            .tab-pane.active{role: 'tabpanel', id: 'signin-email'}
-              = link_to('#signin', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab', 'class' => 'text-info') do
-                Sign-in with password
-              = simple_form_for(resource, as: :passwordless_user, url: passwordless_user_session_path) do |f|
+            #signin-email.tab-pane.fade.show.active{ role: 'tabpanel' }
+              = simple_form_bs5_for(resource, as: :passwordless_user, url: passwordless_user_session_path) do |f|
                 = f.input :email
-                .row
-                  .col-md-9
-                    %p.text-left
-                      Don't have an account?
-                      = link_to 'Sign Up', new_registration_path('user')
-                  .col-md-3
-                    %p.text-right
-                      = f.button :submit, '  Sign In  ', class: 'btn btn-success btn-block'
-                    %p.text-right
-                      - if devise_mapping.rememberable?
-                        = f.label 'Remember me'
-                        = f.check_box :remember_me
+                - if devise_mapping.rememberable?
+                  .form-check.mb-3
+                    = f.check_box :remember_me, class: 'form-check-input'
+                    = f.label :remember_me, 'Remember me', class: 'form-check-label'
+                %p.text-end
+                  = f.button :submit, 'Sign In', class: 'btn btn-success'
 
           = render partial: 'devise/shared/openid'
-          = render partial: 'devise/shared/help'
+          .d-flex.justify-content-between.align-items-center
+            %span
+              Don't have an account?
+              = link_to 'Sign Up', new_registration_path('user')
+            %a.small.btn.btn-outline-secondary.btn-sm{ href: '#devise-help', data: { 'bs-toggle': 'collapse' } } Need Help?
+          #devise-help.collapse.mt-2
+            = render 'devise/shared/links'
