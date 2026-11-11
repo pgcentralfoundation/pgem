@@ -1,19 +1,19 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @lodging.new_record?
-          New
-        Lodging
-        = @lodging.name
+    %h1.mb-4
+      - if @lodging.new_record?
+        New
+      Lodging
+      = @lodging.name
 .row
   .col-md-8
-    = simple_form_for(@lodging, url: (@lodging.new_record? ? admin_conference_lodgings_path : admin_conference_lodging_path(@conference.short_title, @lodging))) do |f|
+    = simple_form_bs5_for(@lodging, url: (@lodging.new_record? ? admin_conference_lodgings_path : admin_conference_lodging_path(@conference.short_title, @lodging))) do |f|
       = f.input :name
       = f.input :website_link
       = f.input :description, input_html: { rows: 5, cols: 20, data: { provide: 'markdown-editable' } }, hint: markdown_hint
       - if @lodging.picture?
         = image_tag @lodging.picture.thumb.url
       = f.input :picture
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'

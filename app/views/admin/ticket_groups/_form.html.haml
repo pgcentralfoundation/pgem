@@ -1,16 +1,16 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @ticket_group.new_record?
-          New
-        Ticket Group
-        = @ticket_group.name
+    %h1.mb-4
+      - if @ticket_group.new_record?
+        New
+      Ticket Group
+      = @ticket_group.name
 .row
   .col-md-8
-    = simple_form_for(@ticket_group, url: (@ticket_group.new_record? ? admin_conference_ticket_groups_path : admin_conference_ticket_group_path(@conference.short_title, @ticket_group))) do |f|
+    = simple_form_bs5_for(@ticket_group, url: (@ticket_group.new_record? ? admin_conference_ticket_groups_path : admin_conference_ticket_group_path(@conference.short_title, @ticket_group))) do |f|
       = f.input :name
       = f.input :description
       = f.input :additional_details, hint: markdown_hint('This will show at the bottom of the ticket groups page.'), input_html: { rows: 8, data: { provide: 'markdown-editable' } }
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'
