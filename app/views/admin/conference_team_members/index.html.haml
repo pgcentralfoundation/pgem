@@ -13,14 +13,12 @@
           %caption.visually-hidden Team members
           %thead
             %tr
-              %th{ scope: 'col' } Name
               %th{ scope: 'col' } Position
+              %th{ scope: 'col' } Name
               %th.text-end{ scope: 'col' } Actions
           %tbody
             - @conference.conference_team_members.each_with_index do |conference_team_member, index|
               %tr
-                %td
-                  = conference_team_member.fullname
                 %td
                   .d-flex.align-items-center.gap-2
                     %span= conference_team_member.position
@@ -29,6 +27,8 @@
                         %i.fa.fa-chevron-up
                       = link_to(down_admin_conference_conference_team_member_path(@conference.short_title, conference_team_member.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move down', 'aria-label': 'Move down') do
                         %i.fa.fa-chevron-down
+                %td
+                  = conference_team_member.fullname
                 %td.text-end
                   .btn-group.btn-group-sm{role: "group"}
                     = link_to 'Delete', admin_conference_conference_team_member_path(@conference.short_title, conference_team_member.id),

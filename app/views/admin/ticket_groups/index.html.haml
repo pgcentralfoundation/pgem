@@ -13,14 +13,12 @@
           %caption.visually-hidden Ticket groups
           %thead
             %tr
-              %th{ scope: 'col' } Name
               %th{ scope: 'col' } Position
+              %th{ scope: 'col' } Name
               %th.text-end{ scope: 'col' } Actions
           %tbody
             - @conference.ticket_groups.each_with_index do |ticket_group, index|
               %tr
-                %td
-                  = ticket_group.name
                 %td
                   .d-flex.align-items-center.gap-2
                     %span= ticket_group.position
@@ -29,6 +27,8 @@
                         %i.fa.fa-chevron-up
                       = link_to(down_admin_conference_ticket_group_path(@conference.short_title, ticket_group.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move down', 'aria-label': 'Move down') do
                         %i.fa.fa-chevron-down
+                %td
+                  = ticket_group.name
                 %td.text-end
                   .btn-group.btn-group-sm{role: "group"}
                     = link_to 'Edit', edit_admin_conference_ticket_group_path(@conference.short_title, ticket_group.id),

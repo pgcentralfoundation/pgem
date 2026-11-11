@@ -13,14 +13,12 @@
           %caption.visually-hidden Sponsorship levels
           %thead
             %tr
-              %th{ scope: 'col' } Title
               %th{ scope: 'col' } Position
+              %th{ scope: 'col' } Title
               %th.text-end{ scope: 'col' } Actions
           %tbody
             - @conference.sponsorship_levels.each_with_index do |sponsorship_level, index|
               %tr
-                %td
-                  = sponsorship_level.title
                 %td
                   .d-flex.align-items-center.gap-2
                     %span= sponsorship_level.position
@@ -29,6 +27,8 @@
                         %i.fa.fa-chevron-up
                       = link_to(down_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move down', 'aria-label': 'Move down') do
                         %i.fa.fa-chevron-down
+                %td
+                  = sponsorship_level.title
                 %td.text-end
                   .btn-group.btn-group-sm{role: "group"}
                     = link_to 'Edit', edit_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id),
