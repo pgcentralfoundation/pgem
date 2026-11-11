@@ -1,44 +1,43 @@
-= simple_form_for [:admin, @user] do |f|
-  %fieldset.inputs
-    %legend
-      %span Basic Information
-    - unless @user.new_record?
-      .pull-right
-        %b
-          Confirmed?
-        - if can? :toggle_confirmation, @user
-          = check_box_tag @user.id, @user.id, @user.confirmed?,
-            method: :patch,
-            url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=",
-            class: 'switch-checkbox',
-            readonly: false,
-            data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' }
-        - else
-          = check_box_tag @user.id, @user.id, @user.confirmed?,
-            method: :patch,
-            url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=",
-            class: 'switch-checkbox',
-            readonly: true,
-            data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' }
-    = f.input :is_admin, hint: 'An admin can create a new conference, manage users and make other users admins.'
-    = f.input :name, as: :string
-    = f.input :first_name, as: :string
-    = f.input :last_name, as: :string
-    = f.input :nickname, as: :string, label: "Social Media Handle", hint: 'Nickname part from your social profile URL: https://x.com/nickname ; https://github.com/nickname etc. '
-    = f.input :nickname_type, as: :select, collection: User.nickname_types.keys, label: "Social Media Type"
-    = f.input :title, as: :string
-    = f.input :username, as: :string
-    = f.input :email
-    = f.input :mobile
-    = f.input :password, maxlength: true, input_html: { size: nil }
-    = f.input :affiliation, as: :string
-    = f.input :title, as: :string, label: 'Job Title'
-    = f.input :avatar, label: 'Local Avatar'
-    - if f.object.avatar?
-      = image_tag f.object.avatar.medium.url
-      = f.input :remove_avatar, as: :boolean, hint: "Tick this if you want to delete your local avatar"
+- content_for :bs5, 'true'
+.row
+  .col-md-8
+    %h1.mb-4
+      - if @user.new_record?
+        New User
+      - else
+        Edit User
+        = @user.name
+    = simple_form_bs5_for [:admin, @user] do |f|
+      %fieldset.inputs
+        .d-flex.justify-content-between.align-items-center.mb-3
+          %legend.h5.mb-0.w-auto Basic Information
+          - unless @user.new_record?
+            .d-flex.align-items-center.gap-2
+              %label.form-check-label.fw-semibold{ for: "user_#{@user.id}_confirmed" } Confirmed?
+              .form-check.form-switch.mb-0
+                = check_box_tag @user.id, @user.id, @user.confirmed?, id: "user_#{@user.id}_confirmed",
+                  method: :patch, url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=",
+                  class: 'form-check-input js-switch', role: 'switch', autocomplete: 'off',
+                  disabled: !(can? :toggle_confirmation, @user)
+        = f.input :is_admin, hint: 'An admin can create a new conference, manage users and make other users admins.'
+        = f.input :name, as: :string
+        = f.input :first_name, as: :string
+        = f.input :last_name, as: :string
+        = f.input :nickname, as: :string, label: "Social Media Handle", hint: 'Nickname part from your social profile URL: https://x.com/nickname ; https://github.com/nickname etc. '
+        = f.input :nickname_type, as: :select, collection: User.nickname_types.keys, label: "Social Media Type"
+        = f.input :title, as: :string
+        = f.input :username, as: :string
+        = f.input :email
+        = f.input :mobile
+        = f.input :password, maxlength: true, input_html: { size: nil }
+        = f.input :affiliation, as: :string
+        = f.input :title, as: :string, label: 'Job Title'
+        = f.input :avatar, label: 'Local Avatar'
+        - if f.object.avatar?
+          %p= image_tag f.object.avatar.medium.url, alt: ''
+          = f.input :remove_avatar, as: :boolean, hint: "Tick this if you want to delete your local avatar"
 
-    = f.input :biography, input_html: { rows: 10, data: { provide: 'markdown-editable' } },
-      hint: markdown_hint
-  %fieldset.form-actions
-    = f.button :submit, class: 'btn btn-primary'
+        = f.input :biography, input_html: { rows: 10, data: { provide: 'markdown-editable' } },
+          hint: markdown_hint
+      %p.text-end
+        = f.button :submit, class: 'btn btn-primary'
