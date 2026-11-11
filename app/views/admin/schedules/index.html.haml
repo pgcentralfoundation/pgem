@@ -1,33 +1,34 @@
 - content_for :bs5, 'true'
-.d-flex.justify-content-between.align-items-start.mb-4
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
   %div
     %h1 Schedules
     %p.text-muted.mb-1
       The schedules for your conference
     %p.text-danger.mb-0
       Please make sure that you have selected a correct time zone for this conference before creating any schedules!
-  = link_to 'Add Schedule', admin_conference_schedules_path(@conference.short_title), method: :post, class: 'btn btn-primary text-nowrap ms-3'
+  = link_to 'Add Schedule', admin_conference_schedules_path(@conference.short_title), method: :post, class: 'btn btn-primary text-nowrap ms-auto'
 .row
   .col-md-12
-    %table.table.table-hover.align-middle#schedules
-      %caption.visually-hidden Schedules
-      %thead
-        %tr
-          %th{ scope: 'col' } Schedule
-          %th{ scope: 'col' } Selected
-          %th.text-end{ scope: 'col' } Actions
-      %tbody
-        - @schedules.each do |schedule|
+    .table-responsive
+      %table.table.table-hover.align-middle#schedules
+        %caption.visually-hidden Schedules
+        %thead
           %tr
-            %td
-              Schedule
-              = schedule.id
-            %td
-              = selected_scheduled?(schedule)
-            %td.text-end
-              .btn-group.btn-group-sm{role: "group"}
-                = link_to 'Show', admin_conference_schedule_path(@conference.short_title, schedule.id),
-                class: 'btn btn-outline-primary'
-                = link_to 'Delete', admin_conference_schedule_path(@conference.short_title, schedule.id),
-                method: :delete, class: 'btn btn-outline-danger',
-                data: { confirm: "Do you really want to delete Schedule #{schedule.id}?" }
+            %th{ scope: 'col' } Schedule
+            %th{ scope: 'col' } Selected
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @schedules.each do |schedule|
+            %tr
+              %td
+                Schedule
+                = schedule.id
+              %td
+                = selected_scheduled?(schedule)
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Show', admin_conference_schedule_path(@conference.short_title, schedule.id),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_conference_schedule_path(@conference.short_title, schedule.id),
+                  method: :delete, class: 'btn btn-outline-danger',
+                  data: { confirm: "Do you really want to delete Schedule #{schedule.id}?" }
