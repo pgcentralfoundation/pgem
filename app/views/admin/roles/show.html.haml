@@ -1,25 +1,23 @@
+- content_for :bs5, 'true'
 .unobtrusive-flash-container
-.row
-  .col-md-12
-    .page-header
-      %h2
-        Role
-        = @role.name.titleize
-        - if can? :edit, @role
-          = link_to 'Edit', edit_admin_conference_role_path(@conference.short_title, @role.name), class: 'btn btn-primary pull-right'
-      .text-muted
-        = @role.description
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1
+      Role
+      = @role.name.titleize
+    %p.text-muted.mb-0
+      = @role.description
+  - if can? :edit, @role
+    = link_to 'Edit', edit_admin_conference_role_path(@conference.short_title, @role.name), class: 'btn btn-primary text-nowrap ms-auto'
 
-.row.col-md-3
-  - if ( can? :toggle_user, @role ) && !@role.new_record?
-
-    = simple_form_for :user, url: toggle_user_admin_conference_role_path(@conference.short_title, @role.name), method: :post do |u|
-
-      = u.label 'Add user by email: ', required: false
-      .input-group
-        = u.input :email, label: false, placeholder: "User's email"
-        .input-group-btn
-          = u.submit 'Add', id: 'user-add', class: 'btn btn-primary'
+- if ( can? :toggle_user, @role ) && !@role.new_record?
+  .row.mb-4
+    .col-md-6.col-xl-4
+      = form_tag toggle_user_admin_conference_role_path(@conference.short_title, @role.name), method: :post do
+        = label_tag 'user_email', 'Add user by email:', class: 'form-label'
+        .input-group
+          = text_field_tag 'user[email]', nil, id: 'user_email', placeholder: "User's email", class: 'form-control'
+          = submit_tag 'Add', id: 'user-add', class: 'btn btn-primary'
 
 .row
   .col-md-12

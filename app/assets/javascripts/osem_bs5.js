@@ -16,3 +16,20 @@ $(function () {
     window.prompt('Copy to clipboard: Ctrl+C, Enter', $(this).data('url'))
   })
 })
+
+// Switch checkboxes (.form-switch > input.js-switch) call the checkbox's url + state
+// with its method and run the script response.
+$(document).on('change', 'input.js-switch', function () {
+  var $switch = $(this)
+  $.ajax({ url: $switch.attr('url') + this.checked, type: $switch.attr('method'), dataType: 'script' })
+})
+
+// Flash messages sent with ajax responses (unobtrusive_flash) rendered as BS5 alerts.
+$(window).on('rails:flash', function (_event, params) {
+  var types = { notice: 'info', alert: 'warning', error: 'danger' }
+  var $alert = $('<div class="alert alert-dismissible fade show" role="alert"></div>')
+    .addClass('alert-' + (types[params.type] || params.type))
+    .append($('<span></span>').text(params.message))
+    .append('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>')
+  $('.unobtrusive-flash-container').first().prepend($alert)
+})

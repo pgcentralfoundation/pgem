@@ -3,4 +3,5 @@
 //= require jquery
 //= require jquery_ujs
 //= require bs5/bootstrap.bundle
+//= require unobtrusive_flash
 //= require osem_bs5
