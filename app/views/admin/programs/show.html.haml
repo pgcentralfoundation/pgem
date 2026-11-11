@@ -1,77 +1,67 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Program
-- if @program
-  .row
-    .col-md-12
-      %dl.dl-horizontal
-        - if @cfp
-          %dt
-            Start Date:
-          %dd#start_date
-            = @cfp.start_date.strftime('%A, %B %-d. %Y')
-          %dt
-            End Date:
-          %dd#end_date
-            = @cfp.end_date.strftime('%A, %B %-d. %Y')
-          %dt
-            Days Left:
-          %dd
-            = pluralize(@cfp.remaining_days, 'day')
-        %dt
-          Event types:
-        %dd
-          = event_types(@conference)
-        %dt
-          Tracks:
-        %dd
-          = tracks(@conference)
-        %dt
-          Difficulty Levels:
-        %dd
-          = difficulty_levels(@conference)
-        %dt
-          Languages:
-        %dd
-          = @program.languages
-        %dt
-          Public Schedule
-        %dd#schedule_public
-          - if @program.schedule_public
-            Yes
-          - else
-            No
-        %dt
-          Schedule changeable?
-        %dd#schedule_changes
-          - if @program.schedule_fluid
-            Yes
-          - else
-            No
-
-        %h3 Voting Options
-        %hr
-        %dt
-          Rating Levels
-        %dd#rating
-          = @program.rating
-
-        %dt Blind Voting
-        %dd#blind_voting
-          = @program.blind_voting
-
-        %dt Voting Start Date
-        %dd= format_datetime(@program.voting_start_date)
-
-        %dt Voting End Date
-        %dd= format_datetime(@program.voting_end_date)
-
-  .row
-    .col-md-12.text-right
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %h1 Program
+  - if @program
+    .d-flex.flex-wrap.gap-2.ms-auto
       - if can? :edit, @program
-        = link_to edit_admin_conference_program_path(@conference.short_title), class: 'btn btn-primary' do
+        = link_to edit_admin_conference_program_path(@conference.short_title), class: 'btn btn-primary text-nowrap' do
           Edit
       - if can? :destroy, @program
-        = link_to admin_conference_program_path(@conference.short_title), method: 'delete', class: 'btn btn-danger', data: { confirm: 'Are you sure you want to delete this program?' } do
+        = link_to admin_conference_program_path(@conference.short_title), method: 'delete', class: 'btn btn-outline-danger text-nowrap', data: { confirm: 'Are you sure you want to delete this program?' } do
           Delete
+- if @program
+  .row
+    .col-md-8
+      %table.table.align-middle
+        %tbody
+          - if @cfp
+            %tr
+              %th.attr-label{ scope: 'row' } Start Date:
+              %td#start_date= @cfp.start_date.strftime('%A, %B %-d. %Y')
+            %tr
+              %th.attr-label{ scope: 'row' } End Date:
+              %td#end_date= @cfp.end_date.strftime('%A, %B %-d. %Y')
+            %tr
+              %th.attr-label{ scope: 'row' } Days Left:
+              %td= pluralize(@cfp.remaining_days, 'day')
+          %tr
+            %th.attr-label{ scope: 'row' } Event types:
+            %td= event_types(@conference)
+          %tr
+            %th.attr-label{ scope: 'row' } Tracks:
+            %td= tracks(@conference)
+          %tr
+            %th.attr-label{ scope: 'row' } Difficulty Levels:
+            %td= difficulty_levels(@conference)
+          %tr
+            %th.attr-label{ scope: 'row' } Languages:
+            %td= @program.languages
+          %tr
+            %th.attr-label{ scope: 'row' } Public Schedule
+            %td#schedule_public
+              - if @program.schedule_public
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Schedule changeable?
+            %td#schedule_changes
+              - if @program.schedule_fluid
+                Yes
+              - else
+                No
+      %h2.h5.mt-4 Voting Options
+      %table.table.align-middle
+        %tbody
+          %tr
+            %th.attr-label{ scope: 'row' } Rating Levels
+            %td#rating= @program.rating
+          %tr
+            %th.attr-label{ scope: 'row' } Blind Voting
+            %td#blind_voting= @program.blind_voting
+          %tr
+            %th.attr-label{ scope: 'row' } Voting Start Date
+            %td= format_datetime(@program.voting_start_date)
+          %tr
+            %th.attr-label{ scope: 'row' } Voting End Date
+            %td= format_datetime(@program.voting_end_date)

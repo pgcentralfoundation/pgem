@@ -1,14 +1,14 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @ticket.new_record?
-          New
-        = @ticket.title
-        Ticket
+    %h1.mb-4
+      - if @ticket.new_record?
+        New
+      = @ticket.title
+      Ticket
 .row
   .col-md-8
-    = simple_form_for(@ticket, url: (@ticket.new_record? ? admin_conference_tickets_path : admin_conference_ticket_path(@conference.short_title, @ticket))) do |f|
+    = simple_form_bs5_for(@ticket, url: (@ticket.new_record? ? admin_conference_tickets_path : admin_conference_ticket_path(@conference.short_title, @ticket))) do |f|
       = f.input :title
       = f.input :short_title, input_html: { maxlength: 18, size: nil }
       = f.input :description, input_html: { rows: 5, data: { provide: "markdown-editable" } }
@@ -21,7 +21,7 @@
       = f.input :hidden
       = f.association :ticket_group
       = f.input :ticket_type, as: :select, collection: Ticket.ticket_types.keys
-      = f.input :start_date, as: :string, input_html: { class: 'ticket-start-date-datepicker'}, label: 'Start Date (Set if the ticket type is date range)'
-      = f.input :end_date, as: :string, input_html: { class: 'ticket-end-date-datepicker'}, label: 'End Date (Set if the ticket type is date range)'
-      %p.text-right
+      = f.input :start_date, as: :string, input_html: { class: 'ticket-start-date-datepicker', readonly: 'readonly' }, label: 'Start Date (Set if the ticket type is date range)'
+      = f.input :end_date, as: :string, input_html: { class: 'ticket-end-date-datepicker', readonly: 'readonly' }, label: 'End Date (Set if the ticket type is date range)'
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'

@@ -10,7 +10,7 @@ module ApplicationHelper
   BS5_WRAPPER_MAPPINGS = {
     boolean: :bs5_vertical_boolean, check_boxes: :bs5_vertical_collection,
     radio_buttons: :bs5_vertical_collection, file: :bs5_vertical_file,
-    select: :bs5_vertical_select, date: :bs5_vertical_multi_select,
+    select: :bs5_vertical_select, time_zone: :bs5_vertical_select, date: :bs5_vertical_multi_select,
     datetime: :bs5_vertical_multi_select, time: :bs5_vertical_multi_select,
     range: :bs5_vertical_range
   }.freeze

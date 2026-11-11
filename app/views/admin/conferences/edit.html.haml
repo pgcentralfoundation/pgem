@@ -1,12 +1,11 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Basics
-      %p.text-muted
-        The most basic settings of your conference
+- content_for :bs5, 'true'
+.mb-4
+  %h1 Basics
+  %p.text-muted.mb-0
+    The most basic settings of your conference
 .row
   .col-md-8
-    = simple_form_for(@conference, url: admin_conference_path(@conference.short_title), html: { multipart: true }) do |f|
+    = simple_form_bs5_for(@conference, url: admin_conference_path(@conference.short_title), html: { multipart: true }) do |f|
       = f.input :title, hint: "The full title of the conference, e.g. 'openSUSE Conference 2014'"
       = f.input :short_title, hint: "A short title, e.g. 'oSC14', to be used in URLs"
       = f.input :description, hint: markdown_hint('A description of the conference.'), input_html: { rows: 5, data: { provide: 'markdown-editable' } }
@@ -15,41 +14,35 @@
       = f.input :sticky, hint: "Keep this conference shown first in the conference list (has precedence over conference start date)"
       = f.input :digital, hint: "Mark this conference as 'Digital'"
       = f.association :conference_group, include_blank: true
-      = f.label 'Conference Logo'
-      %br
       - if @conference.picture?
-        = image_tag @conference.picture.thumb.url
-      = f.input :picture, label: false, hint: "The conference logo will be shown on the conference tile and conference splashpage. Transparent PNG is preferred"
+        %p.mb-2= image_tag @conference.picture.thumb.url, class: 'img-thumbnail'
+      = f.input :picture, label: 'Conference Logo', hint: "The conference logo will be shown on the conference tile and conference splashpage. Transparent PNG is preferred"
       = f.hidden_field :picture_cache
 
-      = f.label 'Conference Splashpage Background Image'
-      %br
       - if @conference.background?
-        = image_tag @conference.background.thumb.url
-      = f.input :background, label: false, hint: "This image will be used as the splashpage background."
+        %p.mb-2= image_tag @conference.background.thumb.url, class: 'img-thumbnail'
+      = f.input :background, label: 'Conference Splashpage Background Image', hint: "This image will be used as the splashpage background."
       = f.hidden_field :background_cache
 
       = f.input :ticket_layout, as: :select, collection: Conference.ticket_layouts.keys, hint: "Layout type for tickets of the conference."
 
-      %fieldset.inputs
-        %legend
-          %span Scheduling
+      %fieldset.inputs.mt-4
+        %legend.h5.mb-3 Scheduling
         = f.input :timezone, as: :time_zone, prompt: '-------------', hint: "The conference time zone. WARNING: Changing the conference timezone WILL DESTROY all entries in the selected schedule!"
         = f.input :start_date, as: :string, input_html: { id: "conference-start-datepicker", readonly: "readonly" }
         = f.input :end_date, as: :string, input_html: { id: "conference-end-datepicker", readonly: "readonly" }
         = f.input :start_hour, input_html: { size: 2, type: 'number', min: 0, max: 23 }
         = f.input :end_hour, input_html: { size: 2, type: 'number', min: 1, max: 24 }
-      %fieldset.inputs
-        %legend
-          %span Registrations
+      %fieldset.inputs.mt-4
+        %legend.h5.mb-3 Registrations
         = f.input :registration_limit, as: :integer, input_html: { min: 0, max: 9999 }, hint: "Limit the number of registrations to the conference (0 no limit)"
         = f.input :require_itinerary, label: "Require the attendee's itinerary at registrion time"
-      %br
-      = f.button :submit, class: 'btn btn-primary'
-      - if @conference.deleted?
-        = link_to 'Unarchive Conference', admin_conference_unarchive_path(@conference.short_title),
-          class: 'btn btn-default pull-right'
-      - else
-        = link_to 'Archive Conference', admin_conference_archive_path(@conference.short_title),
-          class: 'btn btn-warning pull-right',
-          data: { confirm: "Do you want to archive #{@conference.short_title}?" }
+      .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.mt-4
+        - if @conference.deleted?
+          = link_to 'Unarchive Conference', admin_conference_unarchive_path(@conference.short_title),
+            class: 'btn btn-outline-secondary'
+        - else
+          = link_to 'Archive Conference', admin_conference_archive_path(@conference.short_title),
+            class: 'btn btn-outline-warning',
+            data: { confirm: "Do you want to archive #{@conference.short_title}?" }
+        = f.button :submit, class: 'btn btn-primary'

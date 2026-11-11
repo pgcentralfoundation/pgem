@@ -1,10 +1,10 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1 Program
+    %h1.mb-4 Program
 .row
   .col-md-8
-    = simple_form_for(@program, url: admin_conference_program_path(@conference.short_title), html: {multipart: true}) do |f|
+    = simple_form_bs5_for(@program, url: admin_conference_program_path(@conference.short_title), html: {multipart: true}) do |f|
       = f.input :schedule_public, label: "Show Schedule on the home and splash page"
       = f.input :schedule_fluid, label: "Allow submitters to change their event after it is scheduled"
       = f.input :rating, hint: 'Enter the number of different rating levels you want to have for voting on proposals. Enter 0 if you do not want to vote on proposals.'
@@ -12,5 +12,5 @@
       = f.input :blind_voting, hint: 'Enable this feature if you do not want to show voting results and voters prior to user submitting a vote. For the feature to work you need to set the voting dates below as well'
       = f.input :voting_start_date, as: :string, input_html: { id: 'voting-start-datepicker', readonly: true, value: (f.object.voting_start_date.strftime('%Y-%m-%d') unless f.object.voting_start_date.nil?) }
       = f.input :voting_end_date, as: :string, input_html: { id: 'voting-end-datepicker', readonly: true, value: (f.object.voting_end_date.strftime('%Y-%m-%d') unless f.object.voting_end_date.nil?) }
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'
