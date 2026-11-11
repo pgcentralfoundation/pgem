@@ -1,14 +1,14 @@
+- content_for :bs5, 'true'
 .row
   .col-md-8
-    .page-header
-      %h1
-        = @sponsorship_levels_benefit.sponsorship_level.title
-        = @sponsorship_levels_benefit.benefit.name
+    %h1.mb-4
+      = @sponsorship_levels_benefit.sponsorship_level.title
+      = @sponsorship_levels_benefit.benefit.name
 .row
   .col-md-6
-    = simple_form_for(@sponsorship_levels_benefit, url: (@sponsorship_levels_benefit.new_record? ? admin_conference_sponsorship_levels_benefits_path : admin_conference_sponsorship_levels_benefit_path(@conference.short_title, @sponsorship_levels_benefit))) do |f|
+    = simple_form_bs5_for(@sponsorship_levels_benefit, url: (@sponsorship_levels_benefit.new_record? ? admin_conference_sponsorship_levels_benefits_path : admin_conference_sponsorship_levels_benefit_path(@conference.short_title, @sponsorship_levels_benefit))) do |f|
       = f.association :code_type
       = f.input :max_uses
       = f.input :discount
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'
