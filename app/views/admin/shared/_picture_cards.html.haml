@@ -1,0 +1,22 @@
+-# Album-style card grid for admin lists of items with a name, picture and description.
+-# locals: items, icon (placeholder Font Awesome name), noun, edit_path / delete_path (lambdas)
+.row.row-cols-1.row-cols-sm-2.row-cols-xl-3.g-3
+  - items.each do |item|
+    .col
+      .card.shadow-sm.h-100
+        - if item.picture?
+          = image_tag item.picture.url, class: 'card-img-top card-img-cover', alt: ''
+        - else
+          .card-img-top.card-img-cover.bg-body-secondary.d-flex.align-items-center.justify-content-center
+            %i.fa.fa-5x.text-body-tertiary{ class: "fa-#{icon}" }
+        .card-body.d-flex.flex-column
+          %h5.card-title= item.name
+          - if item.description.present?
+            .card-text.mb-3= markdown(item.description)
+          .d-flex.justify-content-between.align-items-center.mt-auto
+            - if item.respond_to?(:website_link) && item.website_link.present?
+              = link_to 'Website', item.website_link, class: 'small'
+            .btn-group.btn-group-sm.ms-auto{ role: 'group' }
+              = link_to 'Edit', edit_path.call(item), class: 'btn btn-outline-primary'
+              = link_to 'Delete', delete_path.call(item), method: :delete, class: 'btn btn-outline-danger',
+                data: { confirm: "Do you really want to delete the #{noun} #{item.name}?" }

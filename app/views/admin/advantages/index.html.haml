@@ -1,31 +1,10 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Advantages 
-      %p.text-muted
-        Why would someone want to addend the conferenc over other conferences
-
-- @conference.advantages.each_slice(3) do |slice|
-  .row
-    - slice.each do |advantage|
-      .col-md-4
-        .thumbnail
-          - unless advantage.picture?
-            %p.text-center
-              %i.fa.fa-home.fa-5x
-          - else
-            = image_tag advantage.picture.thumb.url, class: 'img-responsive img-lodging'
-          .caption
-            %h3.text-center
-              = advantage.name
-            -if advantage.description.present?
-              = markdown(advantage.description)
-          .actions.text-right
-            = link_to 'Edit', edit_admin_conference_advantage_path(@conference.short_title, advantage), class: 'btn btn-primary'
-            = link_to 'Delete', admin_conference_advantage_path(@conference.short_title, advantage),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the advantage #{advantage.name}?" }
-
-
-.row
-  .col-md-12.text-right
-    = link_to 'Add Advanatge', new_admin_conference_advantage_path(@conference.short_title), class: 'btn btn-primary'
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Advantages
+    %p.text-muted.mb-0
+      Why would someone want to addend the conferenc over other conferences
+  = link_to 'Add Advanatge', new_admin_conference_advantage_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+= render 'admin/shared/picture_cards', items: @conference.advantages, icon: 'home', noun: 'advantage',
+  edit_path: ->(item) { edit_admin_conference_advantage_path(@conference.short_title, item) },
+  delete_path: ->(item) { admin_conference_advantage_path(@conference.short_title, item) }

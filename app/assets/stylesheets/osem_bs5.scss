@@ -28,6 +28,9 @@
 
 .userpic img { border-radius: 50%; }
 
+// Album-style card images: fixed height, cropped to fill.
+.card-img-cover { width: 100%; height: 225px; object-fit: cover; }
+
 // One hover surface across the app: table rows use the same grey as sidebar links.
 .table-hover { --bs-table-hover-bg: var(--bs-secondary-bg); }
 
