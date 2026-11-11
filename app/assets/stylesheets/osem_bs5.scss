@@ -47,6 +47,15 @@
 // DataTables paging buttons wrap on narrow screens instead of widening the page.
 .dataTables_wrapper .pagination { flex-wrap: wrap; }
 
+// Markdown quotes (editor preview and rendered text); Bootstrap 5 resets blockquote to plain text.
+blockquote {
+  margin: 0 0 1rem;
+  padding: 0.25rem 1rem;
+  border-left: 0.25rem solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
+}
+blockquote > :last-child { margin-bottom: 0; }
+
 // One hover surface across the app: table rows use the same grey as sidebar links.
 .table-hover { --bs-table-hover-bg: var(--bs-secondary-bg); }
 

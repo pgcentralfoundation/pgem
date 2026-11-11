@@ -5,5 +5,7 @@
 //= require bs5/bootstrap.bundle
 //= require bs5/jquery.dataTables
 //= require bs5/dataTables.bootstrap5
+//= require bs5/markdown
+//= require bs5/bootstrap-markdown
 //= require unobtrusive_flash
 //= require osem_bs5
