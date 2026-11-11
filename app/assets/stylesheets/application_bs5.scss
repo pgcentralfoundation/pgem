@@ -2,6 +2,7 @@
  * Parallel Bootstrap 5 bundle, used only by screens that opt in (see bs5? helper).
  * Sources are vendored under vendor/assets/stylesheets/bs5 until we switch to the gem.
  *= require font-awesome
+ *= require bs5/dataTables.bootstrap5
  */
 @import "bs5/bootstrap";
 @import "osem_bs5";
