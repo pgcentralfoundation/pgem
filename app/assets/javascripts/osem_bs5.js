@@ -33,3 +33,18 @@ $(window).on('rails:flash', function (_event, params) {
     .append('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>')
   $('.unobtrusive-flash-container').first().prepend($alert)
 })
+
+// Revision history: the "View Changes" button label follows its collapsed changeset.
+$(document).on('show.bs.collapse hide.bs.collapse', '.changeset', function (event) {
+  $('.show-changeset[data-bs-target="#' + this.id + '"]').text(event.type === 'show' ? 'Hide Changes' : 'View Changes')
+})
+
+// Sortable, searchable, paged tables (.datatable); per-table options go in data-* attributes.
+$(function () {
+  $('.datatable').DataTable({
+    stateSave: true,
+    autoWidth: false,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']]
+  })
+})

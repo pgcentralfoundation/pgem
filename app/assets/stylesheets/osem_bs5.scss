@@ -31,6 +31,15 @@
 // Album-style card images: fixed height, cropped to fill.
 .card-img-cover { width: 100%; height: 225px; object-fit: cover; }
 
+// Revision history actions: fixed button widths so rows line up with or without a dropdown.
+.show-changeset.changelog-btn { width: 7.5rem; }
+.changelog-revert { width: 5rem; }
+// Reserved ID column width so it does not shift between table pages.
+.changelog-id { width: 4rem; min-width: 4rem; }
+
+// DataTables paging buttons wrap on narrow screens instead of widening the page.
+.dataTables_wrapper .pagination { flex-wrap: wrap; }
+
 // One hover surface across the app: table rows use the same grey as sidebar links.
 .table-hover { --bs-table-hover-bg: var(--bs-secondary-bg); }
 

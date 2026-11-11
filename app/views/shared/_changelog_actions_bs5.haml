@@ -1,0 +1,17 @@
+.btn-group.btn-group-sm{role: 'group'}
+  %button.btn.btn-outline-secondary.show-changeset.changelog-btn{type: 'button', data: { 'bs-toggle': 'collapse', 'bs-target': "#changeset-#{version.id}" }, 'aria-controls': "changeset-#{version.id}"} View Changes
+  - if can? :revert_object, version
+    .btn-group.btn-group-sm{role: 'group'}
+      %button.btn.btn-outline-danger.dropdown-toggle.changelog-btn.changelog-revert{'data-bs-toggle' => 'dropdown', type: 'button', 'aria-expanded': 'false'} Revert
+      %ul.dropdown-menu.dropdown-menu-end
+        %li= link_to 'All Changes', admin_revision_history_revert_object_path(id: version.id), class: 'dropdown-item', data: { confirm: 'Are you sure you want to revert this change?' }
+
+        - if can? :revert_attribute, version
+          %li
+            %hr.dropdown-divider
+          - changeset = safe_changeset version
+          - if changeset
+            - changeset.reject{ |_, values| values[0].blank? && values[1].blank? }.each do |attribute, values|
+              %li= link_to attribute, admin_revision_history_revert_attribute_path(id: version.id, attribute: attribute), class: 'dropdown-item', data: { confirm: "Are you sure you want to revert #{attribute}?" }
+  - else
+    %button.btn.btn-outline-danger.disabled.changelog-btn.changelog-revert{type: 'button', disabled: true} Revert

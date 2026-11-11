@@ -8,7 +8,7 @@
           %th{ scope: 'col' } Name
           %th{ scope: 'col' } Email
           - if ( can? :toggle_user, @role )
-            %th.text-end{ scope: 'col' } Actions
+            %th.text-end{ scope: 'col', data: { orderable: 'false' } } Actions
       %tbody
         - users.each do |user|
           %tr

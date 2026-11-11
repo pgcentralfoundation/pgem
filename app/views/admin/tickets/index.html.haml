@@ -26,7 +26,7 @@
               %th{ scope: 'col' } Early Bird
               %th{ scope: 'col' } Sold
               %th{ scope: 'col' } Turnover
-              %th.text-end{ scope: 'col' } Actions
+              %th.text-end{ scope: 'col', data: { orderable: 'false' } } Actions
           %tbody
             - @conference.tickets.each do |ticket|
               %tr
