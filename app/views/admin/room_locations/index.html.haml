@@ -4,7 +4,7 @@
     %h1 Room Locations
     %p.text-muted.mb-0
       The room locations in your venue
-  = link_to 'Add Room Location', new_admin_conference_venue_room_location_path(@conference.short_title), class: 'btn btn-primary'
+  = link_to 'Add Room Location', new_admin_conference_venue_room_location_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-3'
 - if @room_locations.any?
   .row
     .col-md-12

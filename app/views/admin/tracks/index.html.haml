@@ -4,7 +4,7 @@
     %h1 Tracks
     %p.text-muted.mb-0
       Categorize events in your conference
-  = link_to 'New Track', new_admin_conference_program_track_path(@conference.short_title), class: 'btn btn-primary'
+  = link_to 'New Track', new_admin_conference_program_track_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-3'
 .row
   .col-md-12
     %table.table.table-hover.align-middle#tracks

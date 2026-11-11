@@ -6,7 +6,7 @@
       The schedules for your conference
     %p.text-danger.mb-0
       Please make sure that you have selected a correct time zone for this conference before creating any schedules!
-  = link_to 'Add Schedule', admin_conference_schedules_path(@conference.short_title), method: :post, class: 'btn btn-primary'
+  = link_to 'Add Schedule', admin_conference_schedules_path(@conference.short_title), method: :post, class: 'btn btn-primary text-nowrap ms-3'
 .row
   .col-md-12
     %table.table.table-hover.align-middle#schedules

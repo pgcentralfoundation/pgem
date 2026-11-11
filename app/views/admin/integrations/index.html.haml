@@ -4,7 +4,7 @@
     %h1 Integrations
     %p.text-muted.mb-0
       Configuration setting for different external integrations
-  = link_to 'Add Integration', new_admin_conference_integration_path(@conference.short_title), class: 'btn btn-primary'
+  = link_to 'Add Integration', new_admin_conference_integration_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-3'
 - if @integrations.any?
   .row
     .col-md-12
