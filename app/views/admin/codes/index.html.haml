@@ -1,34 +1,37 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Promo Codes
-      %p.text-muted
-        Discount and access codes for your tickets
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Promo Codes
+    %p.text-muted.mb-0
+      Discount and access codes for your tickets
+  = link_to 'New Promo Code', new_admin_conference_code_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
 - if @conference.codes.any?
   .row
     .col-md-12
-      %table.table.table-hover#codes
-        %thead
-          %th Name
-          %th Type
-          %th Discount Percentage
-          %th Max Uses
-        %tbody
-          - @conference.codes.each_with_index do |code|
+      .table-responsive
+        %table.table.table-hover.align-middle#codes
+          %caption.visually-hidden Promo codes
+          %thead
             %tr
-              %td
-                = code.name
-              %td
-                = code.code_type.title
-              %td
-                = number_to_percentage(code.discount, precision: 0)
-              %td
-                = code.max_uses
-              %td
-                = link_to 'Edit', edit_admin_conference_code_path(@conference.short_title, code),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_code_path(@conference.short_title, code),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the promo code #{code.name}?" }
-.row
-  .col-md-12
-    = link_to 'New Promo Code', new_admin_conference_code_path(@conference.short_title), class: 'btn btn-success pull-right'
+              %th{ scope: 'col' } Name
+              %th{ scope: 'col' } Type
+              %th{ scope: 'col' } Discount Percentage
+              %th{ scope: 'col' } Max Uses
+              %th.text-end{ scope: 'col' } Actions
+          %tbody
+            - @conference.codes.each_with_index do |code|
+              %tr
+                %td
+                  = code.name
+                %td
+                  = code.code_type.title
+                %td
+                  = number_to_percentage(code.discount, precision: 0)
+                %td
+                  = code.max_uses
+                %td.text-end
+                  .btn-group.btn-group-sm{role: "group"}
+                    = link_to 'Edit', edit_admin_conference_code_path(@conference.short_title, code),
+                    class: 'btn btn-outline-primary'
+                    = link_to 'Delete', admin_conference_code_path(@conference.short_title, code),
+                    method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the promo code #{code.name}?" }

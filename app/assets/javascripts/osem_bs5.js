@@ -9,3 +9,10 @@ $(function () {
     $('#archive_label').text(function (_, text) { return text.includes('Show More') ? 'Show Less' : 'Show More' })
   })
 })
+
+// Campaign index: "Copy link" shows the campaign URL in a prompt to copy.
+$(function () {
+  $('.copyLink').on('click', function () {
+    window.prompt('Copy to clipboard: Ctrl+C, Enter', $(this).data('url'))
+  })
+})

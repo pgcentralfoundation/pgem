@@ -1,14 +1,14 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        -if @sponsor.new_record?
-          New
-        Sponsor
-        = @sponsor.name
+    %h1.mb-4
+      -if @sponsor.new_record?
+        New
+      Sponsor
+      = @sponsor.name
 .row
   .col-md-8
-    = simple_form_for(@sponsor, url: (@sponsor.new_record? ? admin_sponsors_path : admin_sponsor_path(@sponsor))) do |f|
+    = simple_form_bs5_for(@sponsor, url: (@sponsor.new_record? ? admin_sponsors_path : admin_sponsor_path(@sponsor))) do |f|
       = f.input :name
       = f.input :short_name, input_html: { maxlength: 10, size: nil }
       = f.input :description
@@ -16,5 +16,5 @@
       = f.input :picture
       = f.input :website_url
       = f.association :users, as: :select, hint: 'The user that can manage this sponsor', collection: @users || User.all
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'

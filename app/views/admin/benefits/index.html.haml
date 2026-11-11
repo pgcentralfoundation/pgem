@@ -1,35 +1,36 @@
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Benefits
+    %p.text-muted.mb-0
+      Benefits for conference sponsorships
+  = link_to 'Add Benefit', new_admin_conference_benefit_path, class: 'btn btn-primary text-nowrap ms-auto'
 .row
-  .col-md-8
-    .page-header
-      %h1 Benefits
-      %p.text-muted
-        Benefits for conference sponsorships
-
-.row
-  .col-md-8
-    %table.table.table-hover#benefits
-      %thead
-        %th Name
-        %th Category
-        %th Type
-        %th Due Date
-      %tbody
-        - @conference.benefits.each do |benefit|
+  .col-md-12
+    .table-responsive
+      %table.table.table-hover.align-middle#benefits
+        %caption.visually-hidden Benefits
+        %thead
           %tr
-            %td
-              = benefit.name
-            %td
-              = benefit.category
-            %td
-              = benefit.value_type
-            %td
-              = benefit.due_date.strftime("%b %d, %Y")
-            %td
-              .btn-group
-                = link_to 'Edit', edit_admin_conference_benefit_path(@conference.short_title, benefit),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_benefit_path(@conference.short_title, benefit),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the benefit #{benefit.name}?" }
-.row
-  .col-md-8
-    = link_to 'Add Benefit', new_admin_conference_benefit_path, class: 'btn btn-primary pull-right'
+            %th{ scope: 'col' } Name
+            %th{ scope: 'col' } Category
+            %th{ scope: 'col' } Type
+            %th{ scope: 'col' } Due Date
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @conference.benefits.each do |benefit|
+            %tr
+              %td
+                = benefit.name
+              %td
+                = benefit.category
+              %td
+                = benefit.value_type
+              %td
+                = benefit.due_date.strftime("%b %d, %Y")
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_conference_benefit_path(@conference.short_title, benefit),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_conference_benefit_path(@conference.short_title, benefit),
+                  method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the benefit #{benefit.name}?" }

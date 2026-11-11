@@ -1,43 +1,49 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 
-        Policies 
-        .pull-right
-          - if can? :create, Policy.new(conference_id: @conference.id)
-            = link_to 'New Policy', new_admin_conference_policy_path(@conference.short_title), class: 'btn btn-success'
-      %p.text-muted
-        Conference policies and procedures. These will show up in the footer of the conference
-
-.row
-  .col-md-12
-    - if @policies.any?
-      = simple_form_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
-        %table.table.table-hover#policies
-          %th Show in this conference
-          %th Global
-          %th Policy
-          %th Actions
-          - @policies.each do |policy|
-            %tr
-              %td
-                = hidden_field_tag "conference[policy_ids][]", nil
-                = check_box_tag "conference[policy_ids][]", policy.id,
-                                @conference.policy_ids.include?(policy.id), id: dom_id(policy)
-              %td
-                = policy.global
-              %td
-                = policy.title
-              %td
-                .btn-group
-                  - edit_disabled = policy.global? || !(can? :update, policy)
-                  - delete_disabled = policy.global? || !(can? :destroy, policy)
-                  = link_to 'Show', admin_conference_policy_path(@conference.short_title, policy), class: 'btn btn-success'
-                  = link_to 'Edit', edit_admin_conference_policy_path(@conference.short_title, policy),
-                            class: "btn btn-primary#{' disabled' if edit_disabled}", disabled: edit_disabled
-                  = link_to 'Delete', admin_conference_policy_path(@conference.short_title, policy),
-                    method: :delete, class: "btn btn-danger#{' disabled' if delete_disabled}", disabled: delete_disabled,
-                    data: { confirm: "Do you really want to delete #{policy.title}?" }
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Policies
+    %p.text-muted.mb-0
+      Conference policies and procedures. These will show up in the footer of the conference
+  - if can? :create, Policy.new(conference_id: @conference.id)
+    = link_to 'New Policy', new_admin_conference_policy_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+- if @policies.any?
+  .row
+    .col-md-12
+      = simple_form_bs5_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
+        .table-responsive
+          %table.table.table-hover.align-middle#policies
+            %caption.visually-hidden Policies
+            %thead
+              %tr
+                %th{ scope: 'col' } Show in this conference
+                %th{ scope: 'col' } Global
+                %th{ scope: 'col' } Policy
+                %th.text-end{ scope: 'col' } Actions
+            %tbody
+              - @policies.each do |policy|
+                %tr
+                  %td
+                    = hidden_field_tag "conference[policy_ids][]", nil
+                    = check_box_tag "conference[policy_ids][]", policy.id,
+                                    @conference.policy_ids.include?(policy.id), id: dom_id(policy),
+                                    class: 'form-check-input', 'aria-label': "Show #{policy.title} in this conference"
+                  %td
+                    = policy.global
+                  %td
+                    = policy.title
+                  %td.text-end
+                    - edit_disabled = policy.global? || !(can? :update, policy)
+                    - delete_disabled = policy.global? || !(can? :destroy, policy)
+                    .btn-group.btn-group-sm{role: "group"}
+                      = link_to 'Show', admin_conference_policy_path(@conference.short_title, policy),
+                                class: 'btn btn-outline-primary'
+                      = link_to 'Edit', edit_admin_conference_policy_path(@conference.short_title, policy),
+                                class: "btn btn-outline-primary#{' disabled' if edit_disabled}",
+                                aria: { disabled: edit_disabled }, tabindex: (-1 if edit_disabled)
+                      = link_to 'Delete', admin_conference_policy_path(@conference.short_title, policy),
+                                method: :delete, class: "btn btn-outline-danger#{' disabled' if delete_disabled}",
+                                aria: { disabled: delete_disabled }, tabindex: (-1 if delete_disabled),
+                                data: { confirm: "Do you really want to delete #{policy.title}?" }
 
         - if can? :update, Policy.new(conference_id: @conference.id)
-          = f.submit "Save Policy Selection", class: 'btn btn-secondary pull-left'
+          = f.submit "Save Policy Selection", class: 'btn btn-secondary'

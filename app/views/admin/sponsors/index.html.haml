@@ -1,39 +1,39 @@
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Sponsors
+    %p.text-muted.mb-0
+      People supporting your organization
+  = link_to 'Add Sponsor', new_admin_sponsor_path, class: 'btn btn-primary text-nowrap ms-auto'
 .row
   .col-md-12
-    .page-header
-      %h1 Sponsors
-      %p.text-muted
-        People supporting your organization
-
-.row
-  .col-md-12
-    %table.table.table-hover#sponsors
-      %thead
-        %th Logo
-        %th Name
-        %th Short Name
-        %th Description
-        %th URL
-        %th Actions
-      %tbody
-        - @sponsors.order(:name).each do |sponsor|
+    .table-responsive
+      %table.table.table-hover.align-middle#sponsors
+        %caption.visually-hidden Sponsors
+        %thead
           %tr
-            %td
-              = image_tag(sponsor.picture.thumb.url, width: '20%')
-            %td
-              = sponsor.name
-            %td
-              = sponsor.short_name
-            %td
-              = truncate(sponsor.description)
-            %td
-              = sponsor.website_url
-            %td
-              .btn-group
-                = link_to 'Edit', edit_admin_sponsor_path(sponsor),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_sponsor_path(sponsor),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the sponsor #{sponsor.name}?" }
-.row
-  .col-md-12
-    = link_to 'Add Sponsor', new_admin_sponsor_path, class: 'btn btn-primary pull-right'
+            %th{ scope: 'col' } Logo
+            %th{ scope: 'col' } Name
+            %th{ scope: 'col' } Short Name
+            %th{ scope: 'col' } Description
+            %th{ scope: 'col' } URL
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @sponsors.order(:name).each do |sponsor|
+            %tr
+              %td
+                = image_tag(sponsor.picture.thumb.url, width: 48)
+              %td
+                = sponsor.name
+              %td
+                = sponsor.short_name
+              %td
+                = truncate(sponsor.description)
+              %td
+                = sponsor.website_url
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_sponsor_path(sponsor),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_sponsor_path(sponsor),
+                  method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the sponsor #{sponsor.name}?" }

@@ -1,13 +1,13 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        -if @sponsorship.new_record?
-          New
+    %h1.mb-4
+      -if @sponsorship.new_record?
+        New
 .row
   .col-md-8
-    = simple_form_for(@sponsorship, url: (@sponsorship.new_record? ? admin_conference_sponsorships_path : admin_conference_sponsorship_path(@conference.short_title, @sponsorship))) do |f|
+    = simple_form_bs5_for(@sponsorship, url: (@sponsorship.new_record? ? admin_conference_sponsorships_path : admin_conference_sponsorship_path(@conference.short_title, @sponsorship))) do |f|
       = f.association :sponsor, collection: @sponsors || Sponsor.all
       = f.association :sponsorship_level, collection: @conference.sponsorship_levels
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'

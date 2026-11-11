@@ -1,35 +1,33 @@
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Targets
+    %p.text-muted.mb-0
+      Set up goals for your conference
+  = link_to 'New Target', new_admin_conference_target_path, class: 'btn btn-primary text-nowrap ms-auto'
 .row
   .col-md-12
-    .page-header
-      %h1 Targets
-      %p.text-muted
-        Set up goals for your conference
-.row
-  .col-md-12
-    %table.table.table-hover#targets
-      %thead
-        %tr
-          %th Due Date
-          %th Target Count
-          %th Unit
-          %th Actions
-      %tbody
-        - @targets.each do |target|
+    .table-responsive
+      %table.table.table-hover.align-middle#targets
+        %caption.visually-hidden Targets
+        %thead
           %tr
-            %td{'id'=> "due_date_#{target.id}"}
-              = target.due_date
-            %td{'id'=> "count#{target.id}"}
-              = target.target_count
-            %td{'id'=> "unit_#{target.id}"}
-              = target.unit
-            %td
-              .btn-group
-                = link_to 'Edit',
-                edit_admin_conference_target_path(@conference.short_title, target.id),
-                class: 'btn btn-primary'
-                = link_to 'Delete',
-                admin_conference_target_path(@conference.short_title, target.id),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete this target?" }
-.row
-  .col-md-12
-    = link_to 'New Target', new_admin_conference_target_path, class: 'btn btn-success pull-right'
+            %th{ scope: 'col' } Due Date
+            %th{ scope: 'col' } Target Count
+            %th{ scope: 'col' } Unit
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @targets.each do |target|
+            %tr
+              %td{'id'=> "due_date_#{target.id}"}
+                = target.due_date
+              %td{'id'=> "count#{target.id}"}
+                = target.target_count
+              %td{'id'=> "unit_#{target.id}"}
+                = target.unit
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_conference_target_path(@conference.short_title, target.id),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_conference_target_path(@conference.short_title, target.id),
+                  method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete this target?" }
