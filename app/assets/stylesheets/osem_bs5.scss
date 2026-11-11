@@ -35,7 +35,7 @@
 .show-changeset.changelog-btn { width: 7.5rem; }
 .changelog-revert { width: 5rem; }
 // Reserved ID column width so it does not shift between table pages.
-.changelog-id { width: 4rem; min-width: 4rem; }
+.id-col { width: 4rem; min-width: 4rem; }
 
 // DataTables paging buttons wrap on narrow screens instead of widening the page.
 .dataTables_wrapper .pagination { flex-wrap: wrap; }
