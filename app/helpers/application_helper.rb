@@ -182,6 +182,11 @@ module ApplicationHelper
     end
   end
 
+  # BS5 puts .active on the .nav-link itself, not on the <li>.
+  def bs5_nav_link_class(link)
+    current_page?(link) ? 'nav-link active' : 'nav-link'
+  end
+
   def active_nav_li(link)
     if current_page?(link)
       return 'active'
@@ -346,6 +351,13 @@ module ApplicationHelper
   # given color. Useful to print text in a coloured background.
   # hexcolor is a hex color of 7 characters, being the first one '#'.
   # Reference: https://24ways.org/2010/calculating-color-contrast
+  # Small round colour swatch; the hex code stays available as tooltip and aria-label.
+  def color_dot(hex, label: hex)
+    tag.span(class: 'd-inline-block rounded-circle align-middle',
+             style: "width: 1.25rem; height: 1.25rem; background-color: #{hex}",
+             title: label, role: 'img', 'aria-label': label)
+  end
+
   def contrast_color(hexcolor)
     r = hexcolor[1..2].to_i(16)
     g = hexcolor[3..4].to_i(16)

@@ -1,16 +1,16 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @difficulty_level.new_record?
-          New
-        Difficulty Level
-        = @difficulty_level.title
+    %h1.mb-4
+      - if @difficulty_level.new_record?
+        New
+      Difficulty Level
+      = @difficulty_level.title
 .row
   .col-md-4
-    = simple_form_for(@difficulty_level, url: (@difficulty_level.new_record? ? admin_conference_program_difficulty_levels_path : admin_conference_program_difficulty_level_path(@conference.short_title, @difficulty_level))) do |f|
+    = simple_form_bs5_for(@difficulty_level, url: (@difficulty_level.new_record? ? admin_conference_program_difficulty_levels_path : admin_conference_program_difficulty_level_path(@conference.short_title, @difficulty_level))) do |f|
       = f.input :title, required: true
-      = f.input :description, input_html: { rows: 3, class: "span6" }
+      = f.input :description, input_html: { rows: 3 }
       = f.input :color, input_html: { size: 6, type: "color" }
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'

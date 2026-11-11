@@ -1,0 +1,24 @@
+-# Dropdown items shared by both admin sidebars; `allow_new` gates the New Conference item.
+- max_conferences = 10
+%li
+  = link_to admin_conferences_path, class: 'dropdown-item' do
+    %span.fa.fa-home
+    All Conferences
+- @conferences.each_with_index do |conference, idx|
+  - if can? :show, conference
+    - hidden = conference.deleted? || idx > max_conferences
+    %li{ class: ('hidable d-none' if hidden) }
+      = link_to admin_conference_path(conference.short_title), class: "dropdown-item #{'text-muted' if conference.deleted?}" do
+        %span.fa{ class: conference.deleted? ? 'fa-archive' : 'fa-cog' }
+        Manage
+        = conference.short_title
+- if @conferences.count > max_conferences || @conferences.any?(&:deleted?)
+  %li
+    %a#expand_archive.dropdown-item{ href: '#' }
+      %span.fa.fa-ellipsis-h
+      %span#archive_label Show More
+- if allow_new
+  %li
+    = link_to new_admin_conference_path, class: 'dropdown-item' do
+      %span.fa.fa-plus
+      New Conference

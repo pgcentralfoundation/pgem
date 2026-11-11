@@ -37,7 +37,7 @@
 
     -# Admin area
     - if controller.class.name.split("::").first=="Admin"
-      = render 'layouts/admin'
+      = render(bs5? ? 'layouts/admin_bs5' : 'layouts/admin')
     - elsif controller.class.name.split("::").first=="Portal"
       = render 'layouts/portal'
     - else

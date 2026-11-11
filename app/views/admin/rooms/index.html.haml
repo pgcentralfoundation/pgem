@@ -1,21 +1,23 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Rooms
-      %p.text-muted
-        The rooms of your conference venue
-
+- content_for :bs5, 'true'
+.d-flex.justify-content-between.align-items-start.mb-4
+  %div
+    %h1 Rooms
+    %p.text-muted.mb-0
+      The rooms of your conference venue
+  = link_to 'Add Room', new_admin_conference_venue_room_path(@conference.short_title), class: 'btn btn-primary'
 - if @rooms.any?
   .row
     .col-md-12
-      %table.table.table-hover#rooms
+      %table.table.table-hover.align-middle#rooms
+        %caption.visually-hidden Rooms
         %thead
-          %th Location
-          %th Name
-          %th Size
-          %th Actions
+          %tr
+            %th{ scope: 'col' } Location
+            %th{ scope: 'col' } Name
+            %th{ scope: 'col' } Size
+            %th.text-end{ scope: 'col' } Actions
         %tbody
-          - @rooms.each_with_index do |room, index|
+          - @rooms.each do |room|
             %tr
               %td
                 - unless room.room_location.nil?
@@ -24,12 +26,10 @@
                 = room.name
               %td
                 = room.size
-              %td
-                = link_to 'Edit', edit_admin_conference_venue_room_path(@conference.short_title, room.id),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_venue_room_path(@conference.short_title, room.id),
-                method: :delete, class: 'btn btn-danger',
-                data: { confirm: "Do you really want to delete #{room.name}? Attention: This room will be removed from all Events that have it set"}
-.row
-  .col-md-12.text-right
-    = link_to 'Add Room', new_admin_conference_venue_room_path(@conference.short_title), class: 'btn btn-primary'
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_conference_venue_room_path(@conference.short_title, room.id),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_conference_venue_room_path(@conference.short_title, room.id),
+                  method: :delete, class: 'btn btn-outline-danger',
+                  data: { confirm: "Do you really want to delete #{room.name}? Attention: This room will be removed from all Events that have it set" }

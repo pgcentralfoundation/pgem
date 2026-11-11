@@ -1,14 +1,14 @@
+- content_for :bs5, 'true'
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @event_type.new_record?
-          New
-        Event Type
-        = @event_type.title
+    %h1.mb-4
+      - if @event_type.new_record?
+        New
+      Event Type
+      = @event_type.title
 .row
   .col-md-4
-    = simple_form_for(@event_type, url: (@event_type.new_record? ? admin_conference_program_event_types_path : admin_conference_program_event_type_path(@conference.short_title, @event_type))) do |f|
+    = simple_form_bs5_for(@event_type, url: (@event_type.new_record? ? admin_conference_program_event_types_path : admin_conference_program_event_type_path(@conference.short_title, @event_type))) do |f|
       = f.input :title
       = f.input :length, input_html: { size: 3, type: 'number', step: EventType::LENGTH_STEP, min: EventType::LENGTH_STEP }
       = f.input :description
@@ -18,5 +18,5 @@
       = f.input :internal_event, input_html: { type: 'checkbox' }
       %p
         Tick the internal event checkbox to hide the event from splashpage (useful for coffeebreaks etc)
-      %p.text-right
+      %p.text-end
         = f.button :submit, class: 'btn btn-primary'
