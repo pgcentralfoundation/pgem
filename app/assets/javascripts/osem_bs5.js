@@ -48,3 +48,26 @@ $(function () {
     lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']]
   })
 })
+
+// Admin users list: server-side DataTable fed by the JSON source in data-source.
+$(function () {
+  var $users = $('.datatable-users')
+  if (!$users.length) return
+  $users.DataTable({
+    ajax: $users.data('source'),
+    serverSide: true,
+    stateSave: true,
+    autoWidth: true,
+    processing: true,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, 250], [25, 50, 100, 250]],
+    columns: [
+      { data: 'id' },
+      { data: 'confirmed', searchable: false, orderable: false },
+      { data: 'email' },
+      { data: 'name' },
+      { data: 'roles' },
+      { data: 'dt_actions', searchable: false, orderable: false, className: 'text-end' }
+    ]
+  })
+})

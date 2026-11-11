@@ -1,23 +1,21 @@
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %h1
+    Users
+    - if @users
+      = "(#{@users.count})"
+  - if can?(:create, User) && ENV['OSEM_ICHAIN_ENABLED'] != 'true'
+    = link_to 'Add User', new_admin_user_path, class: 'btn btn-primary text-nowrap ms-auto'
 .row
   .col-md-12
-    .page-header
-      %h1
-        Users
-        - if @users
-          = "(#{@users.length})"
-
-        - if can? :create, User && ENV['OSEM_ICHAIN_ENABLED'] != 'true'
-          .pull-right
-            = link_to 'Add User', new_admin_user_path, :class => 'button btn btn-default btn-info'
-.row
-  .col-md-12.table-responsive
-    %table.table.table-striped.table-bordered.table-hover.datatable-users{ data: {source: admin_users_url(format: :json)} }
+    %table.table.table-hover.align-middle.datatable-users{ data: { source: admin_users_url(format: :json) } }
+      %caption.visually-hidden Users
       %thead
-        %th ID
-        %th Confirmed?
-        %th Email
-        %th Name
-        %th Roles
-        %th View
-        %th Edit
+        %tr
+          %th{ scope: 'col' } ID
+          %th{ scope: 'col' } Confirmed?
+          %th{ scope: 'col' } Email
+          %th{ scope: 'col' } Name
+          %th{ scope: 'col' } Roles
+          %th.text-end{ scope: 'col' } Actions
       %tbody

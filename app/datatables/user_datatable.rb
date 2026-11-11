@@ -15,8 +15,7 @@ class UserDatatable < AjaxDatatablesRails::ActiveRecord
       email: { source: "User.email", cond: :like },
       name: { source: "User.name", cond: :like },
       roles: { source: "User.get_roles", searchable: false },
-      dt_action_view: { source: "User.id", searchable: false, orderable: false },
-      dt_action_edit: { source: "User.id", searchable: false, orderable: false }
+      dt_actions: { source: "User.id", searchable: false, orderable: false }
     }
   end
 
@@ -24,32 +23,32 @@ class UserDatatable < AjaxDatatablesRails::ActiveRecord
     records.map do |record|
       {
         id: record.id,
-        confirmed: check_box_tag(record.id,
-            record.id,
-            record.confirmed?,
-            method: :patch,
-            url: "/admin/users/#{record.id}/toggle_confirmation?user[to_confirm]=",
-            class: 'switch-checkbox',
-            readonly: !@view.can?(:toggle_confirmation, record),
-            data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' }
-            ),
+        confirmed: confirmed_switch(record),
         email: record.email,
         name: record.name,
         roles: self.format_roles(record.get_roles),
-        dt_action_view: dt_action_view(record),
-        dt_action_edit: dt_action_edit(record)
+        dt_actions: dt_actions(record)
       }
     end
   end
 
-  def dt_action_view(record)
-    link_to('View', admin_user_path(record), class: 'btn btn-success')
+  def confirmed_switch(record)
+    @view.content_tag(:div, class: 'form-check form-switch mb-0') do
+      check_box_tag(record.id, record.id, record.confirmed?,
+                    method: :patch,
+                    url: "/admin/users/#{record.id}/toggle_confirmation?user[to_confirm]=",
+                    class: 'form-check-input js-switch', role: 'switch',
+                    disabled: !@view.can?(:toggle_confirmation, record),
+                    'aria-label': "#{record.email} confirmed")
+    end
   end
 
-  def dt_action_edit(record)
-    link_to('Edit', edit_admin_user_path(record), class: 'btn btn-primary')
+  def dt_actions(record)
+    @view.content_tag(:div, class: 'btn-group btn-group-sm', role: 'group') do
+      link_to('View', admin_user_path(record), class: 'btn btn-outline-primary') +
+        link_to('Edit', edit_admin_user_path(record), class: 'btn btn-outline-primary')
+    end
   end
-
 
   def get_raw_records
     User.all.includes(:roles)
