@@ -14,9 +14,7 @@ module Admin
         EventUser.set_is_highlight(@program, @speaker, speaker_params[:is_highlight])
       end
 
-      if request.xhr?
-        render js: 'index'
-      end
+      head :no_content if request.xhr?
     end
 
 
