@@ -8,4 +8,7 @@
 //= require bs5/markdown
 //= require bs5/bootstrap-markdown
 //= require unobtrusive_flash
+//= require bs5/popper
+//= require bs5/tempus-dominus
+//= require osem_datepickers_bs5
 //= require osem_bs5
