@@ -7,6 +7,9 @@
 //= require bs5/dataTables.bootstrap5
 //= require bs5/markdown
 //= require bs5/bootstrap-markdown
+//= require bs5/selectize
+//= require chartkick
+//= require Chart.bundle
 //= require unobtrusive_flash
 //= require bs5/popper
 //= require bs5/tempus-dominus
