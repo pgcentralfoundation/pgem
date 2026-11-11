@@ -37,6 +37,13 @@
 // Reserved ID column width so it does not shift between table pages.
 .id-col { width: 4rem; min-width: 4rem; }
 
+// Average-rating stars in lists (images are shared with the BS3 stylesheets).
+.avgrating { background: image-url("star.png") 0 0; margin-right: -2px; width: 24px; height: 24px; display: inline-block; }
+.avgrating.bright { background-image: image-url("star-bright.png"); }
+
+// Attribute tables: the label column is only as wide as its longest label.
+.attr-label { width: 1%; min-width: 12rem; white-space: nowrap; padding-right: 2rem; }
+
 // DataTables paging buttons wrap on narrow screens instead of widening the page.
 .dataTables_wrapper .pagination { flex-wrap: wrap; }
 

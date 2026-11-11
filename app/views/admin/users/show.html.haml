@@ -1,56 +1,47 @@
+- content_for :bs5, 'true'
+- has_submissions = @user.events.present?
+- active_tab = if params[:tab] == 'submissions-content' && has_submissions then 'submissions-content'
+-             elsif ['event_registrations', 'event_registrations-content'].include?(params[:tab]) then 'event_registrations'
+-             else 'user-info-content'
+- tabs = [['user-info-content', 'User Info']]
+- tabs << ['submissions-content', 'Submissions'] if has_submissions
+- tabs << ['event_registrations', 'Event Registrations']
 .row
   .col-md-12
-    .tabbable
-      %ul.nav.nav-tabs
-        %li{class: "#{'active' unless params[:tab] == 'submissions-content'}"}
-          = link_to 'User Info', '#user-info-content', 'data-toggle'=>'tab'
-        - unless @user.events.blank?
-          %li{class: "#{'active' if params[:tab] == 'submissions-content'}"}
-            = link_to 'Submissions', '#submissions-content', 'data-toggle'=>'tab'
-        %li{class: "#{'active' if params[:tab] == 'event_registrations-content'}"}
-          = link_to 'Event Registrations', '#event_registrations', 'data-toggle'=>'tab'
-      .tab-content
-        #user-info-content.tab-pane{class: "#{'active' unless params[:tab] == 'submissions-content'}"}
-          - if can? :edit, @user
-            .pull-right
-              = link_to 'Edit', edit_admin_user_path(@user), class: 'btn btn-primary'
-          %table.table
+    %ul.nav.nav-tabs.mb-4{ role: 'tablist' }
+      - tabs.each do |id, label|
+        %li.nav-item{ role: 'presentation' }
+          %button.nav-link{ class: ('active' if id == active_tab), type: 'button', role: 'tab', id: "#{id}-tab",
+                            data: { 'bs-toggle': 'tab', 'bs-target': "##{id}" }, 'aria-controls': id,
+                            'aria-selected': (id == active_tab).to_s }= label
+    .tab-content
+      #user-info-content.tab-pane.fade{ class: ('show active' if active_tab == 'user-info-content'), role: 'tabpanel', 'aria-labelledby': 'user-info-content-tab' }
+        - if can? :edit, @user
+          .d-flex.justify-content-end.mb-3
+            = link_to 'Edit', edit_admin_user_path(@user), class: 'btn btn-primary'
+        %table.table.align-middle
+          %tbody
             - @show_attributes.each do |attr|
               %tr
-                %td.col-md-2
-                  %b
-                    = attr.capitalize.gsub('_', ' ')
+                %th.attr-label{ scope: 'row' }= attr.capitalize.gsub('_', ' ')
                 - if attr == 'roles'
-                  %td
-                    = show_roles(@user.get_roles)
+                  %td= show_roles(@user.get_roles)
                 - elsif attr == 'biography'
-                  %td
-                    = markdown(@user.biography)
+                  %td= markdown(@user.biography)
                 - elsif attr == 'email'
-                  %td 
-                    = @user.send(attr)
+                  %td= @user.send(attr)
                   %tr
+                    %th.attr-label{ scope: 'row' } Confirmed?
                     %td
-                      %b
-                        Confirmed?
-                    %td
-                      - if can? :toggle_confirmation, @user
-                        = check_box_tag @user.id, @user.id, @user.confirmed?, 
-                          method: :patch, 
-                          url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=", 
-                          class: 'switch-checkbox', 
-                          readonly: false,
-                          data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' } 
-                      - else
-                        = check_box_tag @user.id, @user.id, @user.confirmed?, 
-                          method: :patch, 
-                          url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=", 
-                          class: 'switch-checkbox', 
-                          readonly: true,
-                          data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' }
+                      .form-check.form-switch.mb-0
+                        = check_box_tag @user.id, @user.id, @user.confirmed?, id: "user_#{@user.id}_confirmed",
+                          method: :patch, url: "/admin/users/#{@user.id}/toggle_confirmation?user[to_confirm]=",
+                          class: 'form-check-input js-switch', role: 'switch', autocomplete: 'off',
+                          disabled: !(can? :toggle_confirmation, @user), 'aria-label': 'Confirmed'
                 - else
                   %td= @user.send(attr)
-        #submissions-content.tab-pane{class: "#{'active' if params[:tab] == 'submissions-content'}"}
+      - if has_submissions
+        #submissions-content.tab-pane.fade{ class: ('show active' if active_tab == 'submissions-content'), role: 'tabpanel', 'aria-labelledby': 'submissions-content-tab' }
           = render 'submissions'
-        #event_registrations.tab-pane{class: "#{'active' if params[:tab] == 'event_registrations'}"}
-          = render 'event_registrations'
+      #event_registrations.tab-pane.fade{ class: ('show active' if active_tab == 'event_registrations'), role: 'tabpanel', 'aria-labelledby': 'event_registrations-tab' }
+        = render 'event_registrations'
