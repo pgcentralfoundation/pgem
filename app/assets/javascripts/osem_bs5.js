@@ -71,3 +71,11 @@ $(function () {
     ]
   })
 })
+
+// Campaign list on the conference dashboard: more / less toggle.
+$(function () {
+  $('.show_targets').click(function () {
+    $(this).text($(this).text().trim() == 'more' ? 'less' : 'more')
+    $('#' + $(this).data('name')).toggle()
+  })
+})

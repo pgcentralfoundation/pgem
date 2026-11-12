@@ -14,4 +14,5 @@
 //= require bs5/popper
 //= require bs5/tempus-dominus
 //= require osem_datepickers_bs5
+//= require osem-dashboard
 //= require osem_bs5

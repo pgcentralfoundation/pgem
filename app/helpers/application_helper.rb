@@ -139,23 +139,10 @@ module ApplicationHelper
     end
   end
 
-  def label_for(event_state)
-    result = ''
-    case event_state
-    when 'new'
-      result = 'label label-primary'
-    when 'withdrawn'
-      result = 'label label-danger'
-    when 'unconfirmed'
-      result = 'label label-success'
-    when 'confirmed'
-      result = 'label label-success'
-    when 'rejected'
-      result = 'label label-warning'
-    when 'canceled'
-      result = 'label label-danger'
-    end
-    result
+  def state_badge_class(event_state)
+    color = { 'new' => 'primary', 'withdrawn' => 'danger', 'unconfirmed' => 'success',
+              'confirmed' => 'success', 'rejected' => 'warning', 'canceled' => 'danger' }[event_state] || 'secondary'
+    "badge text-bg-#{color}"
   end
 
   def icon_for_todo(bool)
