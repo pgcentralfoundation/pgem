@@ -73,9 +73,6 @@ Osem::Application.routes.draw do
         member do
           patch :toggle_attendance
         end
-        collection do
-          patch :sync_all
-        end
       end
 
       # Singletons
@@ -132,7 +129,6 @@ Osem::Application.routes.draw do
       resources :activities, except: [:show]
       resources :advantages, except: [:show]
       resources :benefits, except: [:show]
-      resources :boomset_ticket_configs, except: [:show]
       resources :integrations, except: [:show]
       resources :sponsorship_levels_benefits, except: [:show]
       resources :targets, except: [:show]

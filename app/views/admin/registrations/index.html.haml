@@ -8,7 +8,6 @@
       All the people who registered to your event
   - if can? :read, Registration
     .btn-group.ms-auto
-      = link_to 'Sync All', sync_all_admin_conference_registrations_path(@conference.short_title), method: :patch, class: 'btn btn-outline-primary'
       = link_to 'Export CSV', admin_conference_registrations_path(@conference.short_title, format: :csv), class: 'btn btn-outline-primary'
       = link_to 'Export PDF', admin_conference_registrations_path(@conference.short_title, format: :pdf), class: 'btn btn-outline-primary'
       = link_to 'Export XLS', {format: :xlsx}, class: 'btn btn-outline-primary'

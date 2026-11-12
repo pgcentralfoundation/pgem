@@ -210,11 +210,6 @@
       = link_to(admin_conference_integrations_path(@conference.short_title)) do
         %span.fa.fa-cloud-upload
         Integrations
-      %ul
-        - if Integration.has_boomset?(@conference)
-          %li{class: active_nav_li(admin_conference_boomset_ticket_configs_path(@conference.short_title))}
-            = link_to 'Boomset Tickets', admin_conference_boomset_ticket_configs_path(@conference.short_title)
-
 
   - if can? :update, @conference.email_settings
     %li{:class=> active_nav_li(admin_conference_emails_path(@conference.short_title))}
