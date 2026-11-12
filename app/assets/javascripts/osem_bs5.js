@@ -135,3 +135,14 @@ $(function () {
     }, 200))
   })
 })
+
+// Registrations: show a registration's pre-registration answers in a modal.
+$(document).ready(function () {
+  $('.question-btn').click(function () {
+    var id = $(this).data('id')
+    $('#question-modal-body').empty()
+    $('#question-modal-body').html($('.question' + id).clone().show())
+    $('#question-modal-header').text('Questions for ' + $(this).data('name'))
+    $('#questions').modal('show')
+  })
+})

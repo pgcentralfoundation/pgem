@@ -1,17 +1,18 @@
-.row
-  .col-md-12
-    .page-header
-      %h1
-        Registrations
-        = "(#{@registrations.length})" if @registrations
-        .btn-group.pull-right
-          - if can? :read, Registration
-            = link_to 'Sync All', sync_all_admin_conference_registrations_path(@conference.short_title), method: :patch, class: 'btn btn-success' 
-            = link_to 'Export CSV', admin_conference_registrations_path(@conference.short_title, format: :csv), class: 'btn btn-success'
-            = link_to 'Export PDF', admin_conference_registrations_path(@conference.short_title, format: :pdf), class: 'btn btn-success'
-            = link_to 'Export XLS', {format: :xlsx}, class: 'btn btn-success'
-      %p.text-muted
-        All the people who registered to your event
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1
+      Registrations
+      = "(#{@registrations.length})" if @registrations
+    %p.text-muted.mb-0
+      All the people who registered to your event
+  - if can? :read, Registration
+    .btn-group.ms-auto
+      = link_to 'Sync All', sync_all_admin_conference_registrations_path(@conference.short_title), method: :patch, class: 'btn btn-outline-primary'
+      = link_to 'Export CSV', admin_conference_registrations_path(@conference.short_title, format: :csv), class: 'btn btn-outline-primary'
+      = link_to 'Export PDF', admin_conference_registrations_path(@conference.short_title, format: :pdf), class: 'btn btn-outline-primary'
+      = link_to 'Export XLS', {format: :xlsx}, class: 'btn btn-outline-primary'
+.row.g-3
   .col-md-4
     = render partial: 'admin/conferences/doughnut_chart', locals: {title: 'Affiliation', data: @affiliation_distribution}
   - unless @conference.pending?
@@ -19,11 +20,11 @@
       = render partial: 'admin/conferences/doughnut_chart', locals: {title: 'Attended registrations', data: @registration_distribution}
 .row
   .col-md-12
-    %div.margin-event-table
-      %table.table.table-hover.datatable#registrations
+    %div.mt-4
+      %table.table.table-hover.align-middle.datatable#registrations
         %thead
           %tr
-            %th ID#
+            %th.id-col ID#
             %th Name
             %th E-Mail
             - if @conference.require_itinerary
@@ -32,7 +33,7 @@
             - if @conference.questions.any?
               %th Questions
             %th Attended
-            %th Actions
+            %th.text-end Actions
         %tbody
           - @registrations.each_with_index do |registration, index|
             %tr
@@ -42,7 +43,7 @@
                 = registration.name.present? ? registration.name : registration.username
                 %br
                 - registration.user.roles.where(resource: @conference).each do |role|
-                  %span.label.label-info
+                  %span.badge.text-bg-info
                     = role.name.titleize
               %td
                 = registration.email
@@ -59,30 +60,28 @@
                     n/a
               -if @conference.questions.any?
                 %td
-                  = link_to 'Questions','#', class: 'btn btn-success question-btn', 'data-id' => index, 'data-name' => registration.name
+                  = link_to 'Questions','#', class: 'btn btn-sm btn-outline-primary question-btn', 'data-id' => index, 'data-name' => registration.name
               %td.text-center{'data-order' => "#{registration.attended}"}
-                = check_box_tag "#{@conference.short_title}_#{registration.id}", registration.id, registration.attended,
-                  class: 'switch-checkbox', method: :patch,
-                  url: toggle_attendance_admin_conference_registration_path(@conference.short_title, id: registration.id)+"?attended=",
-                  data: { size: 'small',
-                          on_color: 'success',
-                          off_color: 'warning',
-                          on_text: 'Yes',
-                          off_text: 'No' }
-              %td
-                .btn-group
+                .form-check.form-switch.d-flex.justify-content-center.mb-0
+                  = check_box_tag "#{@conference.short_title}_#{registration.id}", registration.id, registration.attended,
+                    class: 'form-check-input js-switch', role: 'switch', method: :patch,
+                    url: toggle_attendance_admin_conference_registration_path(@conference.short_title, id: registration.id)+"?attended=",
+                    'aria-label': "#{registration.name} attended"
+              %td.text-end
+                .btn-group.btn-group-sm{ role: 'group' }
                   = link_to 'Edit', edit_admin_conference_registration_path(@conference.short_title, id: registration),
-                  method: :get, class: 'btn btn-primary'
+                  method: :get, class: 'btn btn-outline-primary'
                   = link_to 'Delete', admin_conference_registration_path(@conference.short_title, registration),
-                  method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the Registration for #{registration.name}?" }
+                  method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the Registration for #{registration.name}?" }
   - @registrations.each_with_index do |registration, index|
     .questions{class: "question#{index}", style: 'display:none;'}
       = render partial: 'questions', locals: { registration: registration }
 
-.modal.fade{ id: 'questions', 'role' => 'dialog', 'aria-hidden' => 'true' }
+.modal.fade{ id: 'questions', 'role' => 'dialog', 'aria-hidden' => 'true', tabindex: -1 }
   .modal-dialog
     .modal-content
       .modal-header
-        %h3{id: 'question-modal-header'}
+        %h3.modal-title.fs-5{id: 'question-modal-header'}
           Questions for Foobar
+        %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
       .modal-body#question-modal-body
