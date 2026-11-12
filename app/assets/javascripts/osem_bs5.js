@@ -176,3 +176,45 @@ $(function () {
   $('.comment-reply').hide()
   $('#comments-div').hide()
 })
+
+// Event/proposal form: help text per selected option, and abstract word count limits per type.
+function word_count(text, divId, maxcount) {
+  var r = 0
+  var input = text.value.replace(/\s/g, ' ')
+  var word_array = input.split(' ')
+  for (var i = 0; i < word_array.length; i++) {
+    if (word_array[i].length > 0) r++
+  }
+
+  $('#' + divId).text(r)
+  if (r > maxcount) {
+    $('#' + divId).css('color', 'red')
+  } else {
+    $('#' + divId).css('color', '#333')
+  }
+}
+
+$(document).ready(function () {
+  $('.select-help-toggle').change(function () {
+    var id = $(this).attr('id')
+    $('.' + id).collapse('hide')
+
+    $('#' + $(this).val() + '-help.' + id).collapse('show')
+  })
+
+  $('#event_event_type_id').change(function () {
+    var $selected = $('#event_event_type_id option:selected')
+    var max = $selected.data('max-words')
+    var min = $selected.data('min-words')
+
+    $('#abstract-maximum-word-count').text(max)
+    $('#abstract-minimum-word-count').text(min)
+    word_count($('#event_abstract').get(0), 'abstract-count', max)
+  }).trigger('change')
+
+  $('#event_abstract').bind('change keyup paste input', function () {
+    var $selected = $('#event_event_type_id option:selected')
+    var max = $selected.data('max-words')
+    word_count(this, 'abstract-count', max)
+  })
+})
