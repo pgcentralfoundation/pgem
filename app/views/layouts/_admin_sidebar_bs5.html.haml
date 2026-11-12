@@ -29,8 +29,6 @@
           %li.nav-item= link_to 'Policies', admin_conference_policies_path(sc), class: bs5_nav_link_class(admin_conference_policies_path(sc))
         - if can? :update, @conference
           %li.nav-item= link_to 'Payment Method', admin_conference_payment_method_path(sc), class: bs5_nav_link_class(admin_conference_payment_method_path(sc))
-        - if can? :update, Poll.new(conference_id: @conference.id)
-          %li.nav-item= link_to 'Poll', admin_conference_poll_path(sc), class: bs5_nav_link_class(admin_conference_poll_path(sc))
         - if can? :update, @conference
           %li.nav-item= link_to 'Splashpage', admin_conference_splashpage_path(sc), class: bs5_nav_link_class(edit_admin_conference_splashpage_path(sc))
           %li.nav-item= link_to 'Sponsorship Information', admin_conference_sponsorship_info_path(sc), class: bs5_nav_link_class(admin_conference_sponsorship_info_path(sc))
@@ -122,7 +120,7 @@
         %span.fa.fa-list
         Reports
       %ul.nav.flex-column
-        - [['Attendees', :admin_conference_reports_attendees_path], ['Code Usage Summary', :admin_conference_reports_codes_path], ['Duplicate Tickets', :admin_conference_reports_duplicate_tickets_path], ['Payments', :admin_conference_reports_payments_path], ['Poll Results', :admin_conference_reports_poll_results_path], ['Pre-registration Question Results', :admin_conference_reports_question_results_path], ['Tickets', :admin_conference_reports_tickets_path], ['Purchases', :admin_conference_reports_purchases_path], ['Unregistered Speakers', :admin_conference_reports_unregistered_speakers_path]].each do |label, helper|
+        - [['Attendees', :admin_conference_reports_attendees_path], ['Code Usage Summary', :admin_conference_reports_codes_path], ['Duplicate Tickets', :admin_conference_reports_duplicate_tickets_path], ['Payments', :admin_conference_reports_payments_path], ['Pre-registration Question Results', :admin_conference_reports_question_results_path], ['Tickets', :admin_conference_reports_tickets_path], ['Purchases', :admin_conference_reports_purchases_path], ['Unregistered Speakers', :admin_conference_reports_unregistered_speakers_path]].each do |label, helper|
           - path = send(helper, sc)
           %li.nav-item= link_to label, path, class: bs5_nav_link_class(path)
 

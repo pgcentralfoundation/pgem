@@ -64,9 +64,6 @@
         - if can? :update, @conference
           %li{:class=> active_nav_li(admin_conference_payment_method_path(@conference.short_title))}
             = link_to 'Payment Method', admin_conference_payment_method_path(@conference.short_title)
-        - if can? :update, Poll.new(conference_id: @conference.id)
-          %li{ class: active_nav_li(admin_conference_poll_path(@conference.short_title)) }
-            = link_to 'Poll', admin_conference_poll_path(@conference.short_title)
         - if can? :update, @conference
           %li{:class=> active_nav_li(edit_admin_conference_splashpage_path(@conference.short_title))}
             = link_to 'Splashpage', admin_conference_splashpage_path(@conference.short_title)
@@ -198,8 +195,6 @@
           = link_to 'Duplicate Tickets', admin_conference_reports_duplicate_tickets_path(@conference.short_title)
         %li{class: active_nav_li(admin_conference_reports_payments_path(@conference.short_title))}
           = link_to 'Payments', admin_conference_reports_payments_path(@conference.short_title)
-        %li{class: active_nav_li(admin_conference_reports_poll_results_path(@conference.short_title))}
-          = link_to 'Poll Results', admin_conference_reports_poll_results_path(@conference.short_title)
         %li{class: active_nav_li(admin_conference_reports_question_results_path(@conference.short_title))}
           = link_to 'Pre-registration Question Results', admin_conference_reports_question_results_path(@conference.short_title)
         %li{class: active_nav_li(admin_conference_reports_tickets_path(@conference.short_title))}

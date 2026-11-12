@@ -261,9 +261,6 @@ gem 'simple_calendar', "~> 2.4.3"
 #for carousel
 gem 'jquery-slick-rails'
 
-#for survey
-gem 'survey', git: 'https://github.com/mes/survey'
-
 #for iCal schedules
 gem 'icalendar'
 

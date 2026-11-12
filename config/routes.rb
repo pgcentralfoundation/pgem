@@ -89,9 +89,6 @@ Osem::Application.routes.draw do
       resource :registration_period
       resource :sponsorship_info
       resource :payment_method
-      resource :poll do
-        resource :survey
-      end
       resource :program do
         resource :cfp
         resources :tracks
@@ -198,7 +195,6 @@ Osem::Application.routes.draw do
         resources :codes, only: [:index]
         resources :duplicate_tickets, only: [:index]
         resources :payments, only: [:index]
-        resources :poll_results, only: [:index]
         resources :question_results, only: [:index]
         resources :tickets, only: [:index]
         resources :purchases, only: [:index]
@@ -261,9 +257,6 @@ Osem::Application.routes.draw do
     resource :prospectus, only: [:show]
     resource :about, only: [:show], :controller => 'about'
     resource :buytickets, only: [:show], :controller => 'ticket_groups'
-    resource :poll do
-      resource :attempts, only: [:create, :new, :show]
-    end
 
     resource :schedule, only: [:show] do
       member do
