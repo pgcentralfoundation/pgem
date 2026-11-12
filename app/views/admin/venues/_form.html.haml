@@ -1,18 +1,16 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Venue
-.tabbable
-  %ul.nav.nav-tabs
-    %li.active
-      = link_to 'Details', '#details-content', 'data-toggle' => 'tab'
-    %li
-      = link_to 'Commercials', '#commercials-content', 'data-toggle' => 'tab'
+- content_for :bs5, 'true'
+%h1.mb-4 Venue
+%ul.nav.nav-tabs.mb-3{ role: 'tablist' }
+  %li.nav-item
+    = link_to 'Details', '#details-content', class: 'nav-link active', role: 'tab', 'data-bs-toggle' => 'tab'
+  %li.nav-item
+    = link_to 'Commercials', '#commercials-content', class: 'nav-link', role: 'tab', 'data-bs-toggle' => 'tab'
 
-  .tab-content
-    #details-content.tab-pane.active
+.tab-content
+  #details-content.tab-pane.show.active{ role: 'tabpanel' }
+    .row
       .col-md-8
-        = simple_form_for(@venue, url: admin_conference_venue_path(@conference.short_title)) do |f|
+        = simple_form_bs5_for(@venue, url: admin_conference_venue_path(@conference.short_title)) do |f|
           %fieldset.inputs
             = f.input :name
             = f.input :website
@@ -31,36 +29,38 @@
 
           = f.button :submit, class: 'btn btn-primary'
 
-    #commercials-content.tab-pane
-      - if can? :create, @venue.commercial and @venue.id
-        - if @venue.commercial.nil?
-          .row
-            .col-md-6
-              #resource-content
-              #resource-placeholder{ style: 'background-color:#d3d3d3; float: left; width: 400px; height: 250px; margin: 5px; border-width: 1px; border-style: solid; border-color: rgba(0,0,0,.2);' }
+  #commercials-content.tab-pane{ role: 'tabpanel' }
+    - if can? :create, @venue.commercial and @venue.id
+      - if @venue.commercial.nil?
+        .row
+          .col-md-6
+            #resource-content
+            #resource-placeholder{ style: 'background-color:#d3d3d3; float: left; width: 400px; height: 250px; margin: 5px; border-width: 1px; border-style: solid; border-color: rgba(0,0,0,.2);' }
 
+        .row
+          .col-md-6
+            = simple_form_bs5_for(Commercial.new, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title)) do |f|
+              = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
+              hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Instagram, Flickr.'
+              = f.button :submit, class: 'btn btn-primary float-end', disabled: true, id: 'commercial_submit_action'
+        %hr
+      - else
+        - if @venue.commercial.persisted?
           .row
-            .col-md-6
-              = simple_form_for(Commercial.new, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title)) do |f|
-                = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
-                hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Instagram, Flickr.'
-                = f.button :submit, class: 'btn btn-primary pull-right', disabled: true, id: 'commercial_submit_action'
-          %hr
-        - else
-          - if @venue.commercial.persisted?
             .col-md-4
-              .thumbnail
+              .card
                 .flexvideo{ id: "resource-content-#{@venue.commercial.id}"}
                   = render partial: 'shared/media_item', locals: { commercial: @venue.commercial }
-                .caption
+                .card-body
                   - if can? :update, @venue.commercial
-                    = simple_form_for @venue.commercial, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id) do |f|
+                    = simple_form_bs5_for @venue.commercial, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id) do |f|
                       = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{@venue.commercial.id}", required: 'required' }, hint: 'Just paste the url of your video/photo provider'
-                      = f.button :submit, 'Update', class: 'btn btn-success'
-                      - if can? :destroy, @venue.commercial
-                        = link_to 'Delete', admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id),
-                          method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
-            %hr
+                      .d-flex.gap-2
+                        = f.button :submit, 'Update', class: 'btn btn-success'
+                        - if can? :destroy, @venue.commercial
+                          = link_to 'Delete', admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id),
+                            method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
+          %hr
 
-      - else
-        First Create Venue, then update commercial
+    - else
+      First Create Venue, then update commercial

@@ -11,6 +11,9 @@
 //= require chartkick
 //= require Chart.bundle
 //= require cocoon
+//= require waypoints/jquery.waypoints
+//= require leaflet
+//= require holderjs
 //= require unobtrusive_flash
 //= require bs5/popper
 //= require bs5/tempus-dominus
