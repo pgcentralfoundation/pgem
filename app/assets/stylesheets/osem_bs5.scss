@@ -110,3 +110,7 @@ blockquote > :last-child { margin-bottom: 0; }
 
 // Dashboard stat icons: three quarters of the number's size.
 .stat-icon { font-size: 75%; }
+
+// Comments page: space between comment groups and after each comment.
+.card-body .notifications { padding-bottom: 20px; }
+.card-body .notifications p { padding-bottom: 20px; }
