@@ -57,7 +57,7 @@ $(function () {
     ajax: $users.data('source'),
     serverSide: true,
     stateSave: true,
-    autoWidth: true,
+    autoWidth: false,
     processing: true,
     pagingType: 'full_numbers',
     lengthMenu: [[25, 50, 100, 250], [25, 50, 100, 250]],
@@ -66,7 +66,7 @@ $(function () {
       { data: 'confirmed', searchable: false, orderable: false },
       { data: 'email' },
       { data: 'name' },
-      { data: 'roles' },
+      { data: 'roles', orderable: false },
       { data: 'dt_actions', searchable: false, orderable: false, className: 'text-end' }
     ]
   })

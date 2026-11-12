@@ -36,6 +36,10 @@
 .changelog-revert { width: 5rem; }
 // Reserved ID column width so it does not shift between table pages.
 .id-col { width: 4rem; min-width: 4rem; }
+// Users table: fixed layout so column widths do not change between pages.
+.datatable-users { table-layout: fixed; overflow-wrap: anywhere; }
+.datatable-users .confirmed-col { width: 8rem; }
+.datatable-users .actions-col { width: 10rem; }
 
 // Average-rating stars in lists (images are shared with the BS3 stylesheets).
 .avgrating { background: image-url("star.png") 0 0; margin-right: -2px; width: 24px; height: 24px; display: inline-block; }

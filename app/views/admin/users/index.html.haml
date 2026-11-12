@@ -8,14 +8,14 @@
     = link_to 'Add User', new_admin_user_path, class: 'btn btn-primary text-nowrap ms-auto'
 .row
   .col-md-12
-    %table.table.table-hover.align-middle.datatable-users{ data: { source: admin_users_url(format: :json) } }
+    %table.table.table-hover.align-middle.w-100.datatable-users{ data: { source: admin_users_url(format: :json) } }
       %caption.visually-hidden Users
       %thead
         %tr
           %th.id-col{ scope: 'col' } ID
-          %th{ scope: 'col' } Confirmed?
+          %th.confirmed-col{ scope: 'col' } Confirmed?
           %th{ scope: 'col' } Email
           %th{ scope: 'col' } Name
           %th{ scope: 'col' } Roles
-          %th.text-end{ scope: 'col' } Actions
+          %th.actions-col.text-end{ scope: 'col' } Actions
       %tbody
