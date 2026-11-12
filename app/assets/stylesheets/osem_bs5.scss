@@ -114,3 +114,7 @@ blockquote > :last-child { margin-bottom: 0; }
 // Comments page: space between comment groups and after each comment.
 .card-body .notifications { padding-bottom: 20px; }
 .card-body .notifications p { padding-bottom: 20px; }
+
+// Responsive 16:9 box for embedded commercials (video/slides iframes fill it).
+.flexvideo { position: relative; padding-bottom: 56.25%; padding-top: 25px; height: 0; }
+.flexvideo iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }

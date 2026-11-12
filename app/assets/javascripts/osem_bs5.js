@@ -103,3 +103,35 @@ $(function () {
   $('.send_on_radio').click(function () { toggleRequiredForMailSubjects($(this)) })
   $('.send_on_radio').each(function () { toggleRequiredForMailSubjects($(this)) })
 })
+
+// Commercials: preview the pasted URL, enable submit only for a valid one.
+$(function () {
+  $('#commercial_url').bind('paste keyup', function () {
+    clearTimeout($(this).data('timeout'))
+
+    $(this).data('timeout', setTimeout(function () {
+      var url = $('#new_commercial').attr('action')
+      url = url + '/render_commercial'
+      $.ajax({
+        method: 'GET',
+        url: url,
+        data: { url: $('#commercial_url').val() },
+        error: function (xhr) {
+          $('#commercial_submit_action').prop('disabled', true)
+          $('#resource-content').hide()
+          $('#resource-placeholder').show()
+          $('#commercial_error').hide()
+          $('#commercial_url').addClass('is-invalid')
+          $('<span id="commercial_error" class="invalid-feedback">' + xhr.responseText + '</span>').insertAfter('#commercial_url')
+        },
+        success: function (msg) {
+          $('#commercial_submit_action').prop('disabled', false)
+          $('#commercial_url').removeClass('is-invalid')
+          $('#commercial_error').hide()
+          $('#resource-placeholder').hide()
+          $('#resource-content').html(msg).show()
+        }
+      })
+    }, 200))
+  })
+})
