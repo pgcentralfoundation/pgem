@@ -1,13 +1,12 @@
-.row
-  .col-md-12
-    .page-header
-      %h2
-        Role
-        = @role.name.titleize
-      .text-muted
-        = @role.description
+- content_for :bs5, 'true'
+.mb-4
+  %h1
+    Role
+    = @role.name.titleize
+  %p.text-muted.mb-0
+    = @role.description
 
-= simple_form_for @role, url: admin_conference_role_path(@conference.short_title, @role.name) do |f|
+= simple_form_bs5_for @role, url: admin_conference_role_path(@conference.short_title, @role.name) do |f|
   .row
     .col-md-5
       = f.input :description
