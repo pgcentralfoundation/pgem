@@ -1,26 +1,24 @@
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Duplicate Tickets
+    %p.text-muted.mb-0
+      Purchased tickets for the conference that have not been assigned to another person
+  .btn-group.ms-auto
+    = link_to 'Export PDF', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :pdf), class: 'btn btn-outline-primary'
+    = link_to 'Export CSV', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :csv), class: 'btn btn-outline-primary'
+    = link_to 'Export XLS', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :xlsx), class: 'btn btn-outline-primary'
 .row
   .col-md-12
-    .page-header
-      %h1
-        Duplicate Tickets
-        .btn-group.pull-right.export-buttons
-          = link_to 'Export PDF', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :pdf), class: 'btn btn-success'
-          = link_to 'Export CSV', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :csv), class: 'btn btn-success'
-          = link_to 'Export XLS', admin_conference_reports_duplicate_tickets_path(@conference.short_title, @event, format: :xlsx), class: 'btn btn-success'
-
-      %p.text-muted
-        Purchased tickets for the conference that have not been assigned to another person
-
-.row
-  .col-md-12
-    %table.table.table-hover.datatable
+    %table.table.table-hover.align-middle.datatable
       %thead
-        %th #
-        %th Ticket Owner
-        %th Owner Email
-        %th Ticket
-        %th Quantity
-        %th Pending Assignments
+        %tr
+          %th #
+          %th Ticket Owner
+          %th Owner Email
+          %th Ticket
+          %th Quantity
+          %th Pending Assignments
       %tbody
         - @duplicates.each_with_index do |dup, index|
           %tr
