@@ -160,3 +160,19 @@ $(function () {
   // osem-event-bulkops binds only inputs whose class is exactly "event-checkbox"; ours also carry form-check-input.
   $('input.event-checkbox').on('click', handle_change)
 })
+
+// Event page comments: show/hide the comment thread and the reply forms.
+$(function () {
+  $('.comment-reply-link').click(function () {
+    $('.comment-reply', $(this).parent()).toggle()
+    return false
+  })
+
+  $('#event-comment-link').click(function () {
+    $('#comments-div').toggle()
+    return false
+  })
+
+  $('.comment-reply').hide()
+  $('#comments-div').hide()
+})

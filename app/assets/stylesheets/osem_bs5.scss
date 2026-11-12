@@ -134,3 +134,10 @@ blockquote > :last-child { margin-bottom: 0; }
 .events-table-wrap .dataTables_wrapper > .row > * { padding-left: 0; padding-right: 0; }
 // Room for the 0.25rem focus rings of the search box and page-size select, which the scroll container would clip.
 .events-table-wrap { padding: 0.25rem; }
+
+// Star rating widget on the event page (star images shared with the BS3 stylesheets).
+.myrating, .othersrating { background: image-url("star.png") 0 0; width: 24px; height: 24px; float: left; }
+.myrating.bright, .othersrating.bright { background-image: image-url("star-bright.png"); }
+.myrating.glow { background-image: image-url("star-glow.png"); }
+// Optional to-do item on the event tasks tab.
+.todolist-optional .fa { color: var(--bs-warning); }

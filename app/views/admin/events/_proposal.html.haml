@@ -1,159 +1,140 @@
-.row
-  .col-md-12
-    %h3
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h2
       = @event.title
-      %br
-      %small
+    - if @event.subtitle.present?
+      %p.text-muted.mb-0
         = @event.subtitle
-      .btn-group.pull-right
-        = link_to 'Registrations', registrations_admin_conference_program_event_path(@conference.short_title, @event), class: 'btn btn-success'
-        = link_to 'Edit', edit_admin_conference_program_event_path(@conference.short_title, @event), class: 'btn btn-mini btn-primary'
+  .btn-group.ms-auto
+    = link_to 'Registrations', registrations_admin_conference_program_event_path(@conference.short_title, @event), class: 'btn btn-outline-primary'
+    = link_to 'Edit', edit_admin_conference_program_event_path(@conference.short_title, @event), class: 'btn btn-primary'
 
 .row
   .col-md-12
-    %table.table
+    %table.table.align-middle
       %tr
-        %td.col-md-2
-          %b Tags
+        %th.attr-label{ scope: 'row' } Tags
         %td
           - @event.tag_list.each do |tag|
-            = link_to tag, tagged_admin_conference_program_events_path(tag: tag), class: 'badge'
+            = link_to tag, tagged_admin_conference_program_events_path(tag: tag), class: 'badge text-bg-secondary text-decoration-none'
 
       %tr
-        %td.col-md-2
-          %b Type
+        %th.attr-label{ scope: 'row' } Type
         %td
           .dropdown
-            = link_to '#', class: 'dropdown-toggle', id: 'type-dropdown', 'data-toggle': 'dropdown' do
+            = link_to '#', class: 'dropdown-toggle', id: 'type-dropdown', role: 'button', 'data-bs-toggle': 'dropdown' do
               - if @event.event_type.nil?
                 Event Type
               - else
                 = @event.event_type.title
-              <b class='caret'></b>
             %ul.dropdown-menu
               - @event_types.each do |type|
                 %li= link_to type.title,
                 admin_conference_program_event_path(@conference.short_title,
                                             @event,
                                             event: { event_type_id: type.id }),
-                method: :patch
+                method: :patch, class: 'dropdown-item'
       %tr
+        %th.attr-label{ scope: 'row' } Highlight
         %td
-          %b Highlight
-        %td
-          = check_box_tag @conference.short_title, @event.id, @event.is_highlight,
-            method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{@event.id}?event[is_highlight]=",
-            class: 'switch-checkbox', data: { size: 'small',
-                                              off_color: 'warning',
-                                              on_text: 'Yes',
-                                              off_text: 'No' }
+          .form-check.form-switch.mb-0
+            = check_box_tag @conference.short_title, @event.id, @event.is_highlight,
+              id: "event_#{@event.id}_is_highlight",
+              method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{@event.id}?event[is_highlight]=",
+              class: 'form-check-input js-switch', role: 'switch', 'aria-label': 'Highlight'
 
       %tr
-        %td
-          %b State
+        %th.attr-label{ scope: 'row' } State
         %td
           .dropdown
-            = link_to '#', class: 'dropdown-toggle', 'data-toggle': 'dropdown' do
+            = link_to '#', class: 'dropdown-toggle', role: 'button', 'data-bs-toggle': 'dropdown' do
               = @event.state.humanize
-              <b class='caret'></b>
             %ul.dropdown-menu
               = render 'change_state_dropdown', event: @event
       %tr
-        %td
-          %b Track
+        %th.attr-label{ scope: 'row' } Track
         %td
           .dropdown
-            = link_to '#', class: 'dropdown-toggle', id: 'track-dropdown', 'data-toggle': 'dropdown' do
+            = link_to '#', class: 'dropdown-toggle', id: 'track-dropdown', role: 'button', 'data-bs-toggle': 'dropdown' do
               - if @event.track.nil?
                 Track
               - else
                 = @event.track.name
-              <b class="caret"></b>
             %ul.dropdown-menu
               - @tracks.each do |track|
                 %li= link_to track.name,
                 admin_conference_program_event_path(@conference.short_title,
                                             @event,
                                             event: { track_id: track.id }),
-                method: :patch
+                method: :patch, class: 'dropdown-item'
       %tr
-        %td
-          %b Difficulty
+        %th.attr-label{ scope: 'row' } Difficulty
         %td
           .dropdown
-            = link_to '#', class: 'dropdown-toggle', id: 'difficulty-dropdown', 'data-toggle': 'dropdown' do
+            = link_to '#', class: 'dropdown-toggle', id: 'difficulty-dropdown', role: 'button', 'data-bs-toggle': 'dropdown' do
               - if @event.difficulty_level.nil?
                 Difficulty Level
               - else
                 = @event.difficulty_level.title
-              <b class="caret"></b>
             %ul.dropdown-menu
               - @difficulty_levels.each do |difficulty|
                 %li= link_to difficulty.title, admin_conference_program_event_path(@conference.short_title,
                                             @event,
                                             event: { difficulty_level_id: difficulty.id }),
-                method: :patch
+                method: :patch, class: 'dropdown-item'
       %tr
+        %th.attr-label{ scope: 'row' } Requires Registration
         %td
-          %b Requires Registration
-        %td
-          = check_box_tag @conference.short_title, @event.id, @event.require_registration,
-            method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{@event.id}?event[require_registration]=",
-            class: 'switch-checkbox', data: { size: 'small',
-                                              off_color: 'warning',
-                                              on_text: 'Yes',
-                                              off_text: 'No' }
-          - if @event.require_registration
-            = registered_text(@event)
+          .d-flex.align-items-center.gap-3
+            .form-check.form-switch.mb-0
+              = check_box_tag @conference.short_title, @event.id, @event.require_registration,
+                id: "event_#{@event.id}_require_registration",
+                method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{@event.id}?event[require_registration]=",
+                class: 'form-check-input js-switch', role: 'switch', 'aria-label': 'Requires Registration'
+            - if @event.require_registration
+              = registered_text(@event)
 
       %tr
-        %td
-          %b Ticket Required
+        %th.attr-label{ scope: 'row' } Ticket Required
         %td
           .dropdown
-            = link_to '#', class: 'dropdown-toggle', id: 'ticket-dropdown', 'data-toggle': 'dropdown' do
+            = link_to '#', class: 'dropdown-toggle', id: 'ticket-dropdown', role: 'button', 'data-bs-toggle': 'dropdown' do
               - if @event.ticket.nil?
                 Ticket
               - else
                 = @event.ticket.title
-              <b class="caret"></b>
             %ul.dropdown-menu
               - @tickets.each do |ticket|
                 %li= link_to ticket.title, admin_conference_program_event_path(@conference.short_title,
                                             @event,
                                             event: { ticket_id: ticket.id }),
-                method: :patch
+                method: :patch, class: 'dropdown-item'
 
       -if @program.languages.present?
         %tr
-          %td
-            %b Language
+          %th.attr-label{ scope: 'row' } Language
           %td
             = @event.language
 
       - unless @event.room.nil?
         %tr
-          %td
-            %b Room
+          %th.attr-label{ scope: 'row' } Room
           %td
             = @event.room.name
       - unless @event.time.nil?
         %tr
-          %td
-            %b Scheduled time
+          %th.attr-label{ scope: 'row' } Scheduled time
           %td
             = @event.time
       %tr
-        %td
-          %b Submitter
+        %th.attr-label{ scope: 'row' } Submitter
         %td
           = link_to @event.submitter.name, admin_user_path(@event.submitter)
           (
           = link_to @event.submitter.email, "mailto: #{@event.submitter.email}"
           )
       %tr
-        %td
-          %b Speakers
+        %th.attr-label{ scope: 'row' } Speakers
         %td
           - @event.speakers.each do |speaker|
             %div
@@ -162,8 +143,7 @@
               = link_to speaker.email, "mailto: #{speaker.email}"
               )
       %tr
-        %td
-          %b Biographies
+        %th.attr-label{ scope: 'row' } Biographies
         %td
           - @event.speakers.each do |speaker|
             - unless speaker.biography.blank?
@@ -171,43 +151,36 @@
                 = speaker.name
               = markdown(speaker.biography)
       %tr
-        %td
-          %b Submitted on
+        %th.attr-label{ scope: 'row' } Submitted on
         %td= @event.created_at
       %tr
-        %td
-          %b Last updated on
+        %th.attr-label{ scope: 'row' } Last updated on
         %td= @event.updated_at
       %tr
-        %td
-          %b Abstract
+        %th.attr-label{ scope: 'row' } Abstract
         %td= markdown(@event.abstract)
       %tr
-        %td
-          %b Description
+        %th.attr-label{ scope: 'row' } Description
         %td= simple_format(@event.description)
 
       - if @event.document?
         %tr
-          %td
-            %b Presentation Slides
+          %th.attr-label{ scope: 'row' } Presentation Slides
           %td= link_to @event.document.filename, @event.document_url
 
       - if @conference.program && @conference.program.rating && @conference.program.rating > 0
         = render partial: 'voting'
 
-.row
+.mt-3
   = link_to "Comments (#{@comment_count})", '#', id: 'event-comment-link'
   #comments-div
     %hr
-    %ul.media
+    .comments
       %div
-        .row-fluid
-          = simple_form_for :comment, url: comment_admin_conference_program_event_path(@conference.short_title, @event.id), method: :post do |f|
-            = f.input :body, input_html: { required: true }
-            = f.submit 'Add Comment', class: 'btn btn-primary pull-right'
-        %br
-        %br
+        = simple_form_bs5_for :comment, url: comment_admin_conference_program_event_path(@conference.short_title, @event.id), method: :post do |f|
+          = f.input :body, input_html: { required: true }
+          .d-flex.justify-content-end.mb-4
+            = f.submit 'Add Comment', class: 'btn btn-primary'
         - @comments.each do |comment|
           %div
             = render partial: 'nested_comments', locals: { comment: comment, padding: 0}
