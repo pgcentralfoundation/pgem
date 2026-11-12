@@ -1,19 +1,18 @@
-.row
-  .col-md-8
-    .page-header
-      %h1 Payment Method
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %h1 Payment Method
+  .d-flex.flex-wrap.gap-2.ms-auto
+    - if @payment_method
+      - if can? :update, @payment_method
+        = link_to 'Edit', edit_admin_conference_payment_method_path, class: 'btn btn-primary text-nowrap'
+    - else
+      - if can? :update, @conference
+        = link_to 'Create Payment Method', new_admin_conference_payment_method_path, class: 'btn btn-primary text-nowrap'
 - unless @payment_method.blank?
   .row
     .col-md-8
-      %h3
-        Gateway
-      %p.text-muted
-        = @payment_method.gateway
-.row
-  .col-md-8.text-right
-    - if @payment_method
-      - if can? :update, @payment_method
-        = link_to 'Edit', edit_admin_conference_payment_method_path, class: 'btn btn-primary'
-    - else
-      - if can? :update, @conference
-        = link_to 'Create Payment Method', new_admin_conference_payment_method_path, class: 'btn btn-primary'
+      %table.table.align-middle
+        %tbody
+          %tr
+            %th.attr-label{ scope: 'row' } Gateway
+            %td= @payment_method.gateway

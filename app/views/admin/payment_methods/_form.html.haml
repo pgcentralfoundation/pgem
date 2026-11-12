@@ -1,3 +1,4 @@
+- content_for :bs5, 'true'
 :javascript
   $(document).ready(function() {
     hide_fields();
@@ -30,13 +31,10 @@
     }
   }
 
+%h1.mb-4 Payment Method
 .row
   .col-md-8
-    .page-header
-      %h1 Payment Method
-.row
-  .col-md-8
-    = simple_form_for(@payment_method, url: admin_conference_payment_method_path(@conference.short_title)) do |f|
+    = simple_form_bs5_for(@payment_method, url: admin_conference_payment_method_path(@conference.short_title)) do |f|
       = f.input :gateway, as: :select, collection: PaymentMethod::GATEWAYS, input_html: { onchange: "hide_fields();"}
       %div#braintree
         = f.input :braintree_environment, as: :select, collection: PaymentMethod::BRAINTREE_ENVS
@@ -54,5 +52,5 @@
       %div#stripe
         = f.input :stripe_publishable_key, label: 'Publishable Key'
         = f.input :stripe_secret_key, label: 'Secret Key'
-      %p.text-right
+      %p.text-end
         = f.submit 'Save Payment Method', class: 'btn btn-primary'

@@ -1,12 +1,11 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Contact
-      %p.text-muted
-        How people can contact you
+- content_for :bs5, 'true'
+%div.mb-4
+  %h1 Contact
+  %p.text-muted.mb-0
+    How people can contact you
 .row
   .col-md-8
-    = simple_form_for(@contact, url: admin_conference_contact_path(@conference.short_title), html: { multipart: true }) do |f|
+    = simple_form_bs5_for(@contact, url: admin_conference_contact_path(@conference.short_title), html: { multipart: true }) do |f|
       %fieldset.inputs
         %legend
           %span Mail
