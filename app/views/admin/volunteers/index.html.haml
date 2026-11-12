@@ -1,14 +1,15 @@
+- content_for :bs5, 'true'
 .row
   .col-md-8
-    = simple_form_for(@conference, url: admin_conference_volunteers_update_path(@conference.short_title)) do |f|
+    = simple_form_bs5_for(@conference, url: admin_conference_volunteers_update_path(@conference.short_title)) do |f|
       = f.button :submit, class: "btn btn-primary"
       %br
       %br
       = f.input :use_volunteers, label: "Enable Volunteering"
       .row
         .col-md-6
-          = f.input :use_vdays, label: false
+          = f.input :use_vdays, label: "Enable volunteer days"
           = dynamic_association :vdays, "Volunteer Days", f
         .col-md-6
-          = f.input :use_vpositions, label: false
+          = f.input :use_vpositions, label: "Enable volunteer positions"
           = dynamic_association :vpositions, "Volunteer positions", f

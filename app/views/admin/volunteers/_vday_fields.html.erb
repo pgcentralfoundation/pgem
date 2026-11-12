@@ -1,6 +1,8 @@
 <div class="nested-fields">
     <fieldset class="inputs">
-        <%= f.date_select :day %>
+        <div class="d-flex gap-2 mb-3">
+            <%= f.date_select :day, {}, { class: "form-select w-auto" } %>
+        </div>
         <%= f.input :description, input_html: { rows: "2", class: "col-md-8" } %>
         <%= remove_association_link :vday, f %>
     </fieldset>
