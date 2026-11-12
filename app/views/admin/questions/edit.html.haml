@@ -1,8 +1,9 @@
+- content_for :bs5, 'true'
 %h2
   Edit Question
 %h3
   "#{@question.title}"
-= simple_form_for(@question, url: admin_conference_question_path(@conference.short_title, @question.id)) do |f|
+= simple_form_bs5_for(@question, url: admin_conference_question_path(@conference.short_title, @question.id)) do |f|
 
   = render partial: 'form', locals: {f: f}
 

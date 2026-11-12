@@ -10,6 +10,7 @@
 //= require bs5/selectize
 //= require chartkick
 //= require Chart.bundle
+//= require cocoon
 //= require unobtrusive_flash
 //= require bs5/popper
 //= require bs5/tempus-dominus
