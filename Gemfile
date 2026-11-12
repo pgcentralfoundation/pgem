@@ -323,6 +323,7 @@ group :test do
   gem 'database_cleaner'
   gem 'capybara'
   gem 'poltergeist'
+  gem 'cuprite'
   gem 'phantomjs', :require => 'phantomjs/poltergeist'
   # for measuring test coverage
   gem 'coveralls', require: false
