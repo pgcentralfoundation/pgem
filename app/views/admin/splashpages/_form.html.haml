@@ -1,10 +1,8 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Splashpage
+- content_for :bs5, 'true'
+%h1.mb-4 Splashpage
 .row
   .col-md-8
-    = simple_form_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
+    = simple_form_bs5_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
       %fieldset.inputs
         %legend
           %span Components
@@ -27,8 +25,8 @@
       %fieldset.inputs
         %legend
           %span Custom tags
-        = f.input :custom_tags, label: 'Custom HTML/JS to add to the splashpage'
+        = f.input :custom_tags, label: 'Custom HTML/JS to add to the splashpage', input_html: { rows: 6 }
 
 
-      %p.text-right
+      %p.text-end
         = f.submit 'Save Splashpage', class: 'btn btn-primary'
