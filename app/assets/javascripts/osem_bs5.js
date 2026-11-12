@@ -79,3 +79,27 @@ $(function () {
     $('#' + $(this).data('name')).toggle()
   })
 })
+
+// Email settings: template help toggle, "Load Template", and required subject for enabled emails.
+$(function () {
+  $('.template-help').hide()
+  $('.template_help_link').click(function () {
+    $('#' + $(this).data('name')).toggle()
+  })
+
+  $('.load_template').on('click', function () {
+    $('#' + $(this).data('subjectinputname')).val($(this).data('subjecttemplate'))
+    $('#' + $(this).data('bodyinputname')).val($(this).data('bodytemplate'))
+  })
+
+  function toggleRequiredForMailSubjects($this) {
+    var $subject = $('#' + $this.data('name'))
+    if ($this.is(':checked')) {
+      $subject.prop('required', true)
+    } else {
+      $subject.removeAttr('required')
+    }
+  }
+  $('.send_on_radio').click(function () { toggleRequiredForMailSubjects($(this)) })
+  $('.send_on_radio').each(function () { toggleRequiredForMailSubjects($(this)) })
+})
