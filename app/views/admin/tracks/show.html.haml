@@ -1,20 +1,20 @@
+- content_for :bs5, 'true'
+%div.mb-4
+  %h1
+    = @track.name
+    Track
+  %p.text-muted.mb-0
+    Events in this track
 .row
   .col-md-12
-    .page-header
-      %h1
-        = @track.name
-        Track
-      %p.text-muted
-        Events in this track
-.row
-  .col-md-12
-    %table.table.table-hover.datatable
+    %table.table.table-hover.align-middle.datatable
       %thead
-        %th Title
-        %th Type
-        %th Submitter
-        %th State
-        %th Time
+        %tr
+          %th Title
+          %th Type
+          %th Submitter
+          %th State
+          %th Time
       %tbody
         - @track.events.each_with_index do |event|
           %tr
@@ -23,7 +23,10 @@
             %td
               = event.event_type.title
             %td
-              =link_to event.submitter.name, admin_user_path(event.submitter)
+              - if event.submitter
+                =link_to event.submitter.name, admin_user_path(event.submitter)
+              - else
+                Unknown submitter
             %td
               = event.state
             %td

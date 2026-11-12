@@ -1,25 +1,24 @@
+- content_for :bs5, 'true'
+%div.mb-4
+  %h1{ title: @ticket.description }
+    = @ticket.title
+    Ticket
+    %span.badge.text-bg-secondary.fs-6.align-middle
+      = humanized_money_with_symbol @ticket.price
+  %p.text-muted.mb-0
+    People who bought this ticket
 .row
   .col-md-12
-    .page-header
-      %h1
-        %div{"data-placement" => "left", "data-toggle" => "tooltip", :title => @ticket.description}
-          = @ticket.title
-          Ticket
-          %small
-            = humanized_money_with_symbol @ticket.price
-      %p.text-muted
-        People who bought this ticket
-.row
-  .col-md-12
-    %table.table.table-hover.datatable
+    %table.table.table-hover.align-middle.datatable
       %thead
-        %th #
-        %th Name
-        %th Quantity
-        %th E-Mail
-        %th Title
-        %th Affiliation
-        %th Paid
+        %tr
+          %th #
+          %th Name
+          %th Quantity
+          %th E-Mail
+          %th Title
+          %th Affiliation
+          %th Paid
       %tbody
         - @ticket.buyers.each_with_index do |buyer, index|
           %tr
@@ -37,4 +36,3 @@
               = buyer.affiliation
             %td
               = @ticket.paid?(buyer)
-
