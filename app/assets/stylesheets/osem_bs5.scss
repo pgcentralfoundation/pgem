@@ -118,3 +118,19 @@ blockquote > :last-child { margin-bottom: 0; }
 // Responsive 16:9 box for embedded commercials (video/slides iframes fill it).
 .flexvideo { position: relative; padding-bottom: 56.25%; padding-top: 25px; height: 0; }
 .flexvideo iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+// Events table: capped dropdown labels (the caret stays visible) and highlighted selected rows.
+.event-dropdown-toggle { display: inline-flex; align-items: center; max-width: 6.5rem; padding-left: 0; padding-right: 0.25rem; }
+.event-dropdown-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.datatable-events { --dt-row-selected: 255, 243, 215; --dt-row-selected-text: 33, 37, 41; --dt-row-selected-link: 13, 110, 253; }
+// Dense events table: smaller type so the 12 columns fit; titles keep a readable minimum width.
+.datatable-events { font-size: 0.875rem; }
+.datatable-events td:nth-child(3) { min-width: 11rem; }
+// DataTables reserves 26px per header for the sort arrows; 12 columns cannot afford that.
+.datatable-events thead th { padding-right: 1.1rem; }
+.datatable-events th:first-child, .datatable-events td:first-child { width: 2rem; padding-left: 0.5rem; padding-right: 0.25rem; }
+// DataTables rows use negative margins that would make the scroll container overflow by 12px.
+.events-table-wrap .dataTables_wrapper > .row { margin-left: 0; margin-right: 0; }
+.events-table-wrap .dataTables_wrapper > .row > * { padding-left: 0; padding-right: 0; }
+// Room for the 0.25rem focus rings of the search box and page-size select, which the scroll container would clip.
+.events-table-wrap { padding: 0.25rem; }

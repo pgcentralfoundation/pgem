@@ -11,8 +11,8 @@
   %br
 
 - if event.voted?(current_user)
-  %span.label.label-success
+  %span.badge.text-bg-success
     Your rating: #{ event.user_rating(current_user) }
 - else
   -if @program.voting_period?
-    = link_to 'Rate it!', admin_conference_program_event_path(@conference.short_title, event, anchor: 'vote_widget'), class: 'btn btn-xs btn-info btn-outline'
+    = link_to 'Rate it!', admin_conference_program_event_path(@conference.short_title, event, anchor: 'vote_widget'), class: 'btn btn-sm btn-outline-info'

@@ -1,57 +1,51 @@
-.row
-  .col-md-12
-    .page-header
-      %h1
-        Events
-        = "tagged with #{@tag_name}" if @tag_name
-        = "with #{@track_name} track" if @track_name
-        = "with #{@type} type" if @type
-        = "with #{@difficulty} difficulty" if @difficulty
-        = "with #{@state.titleize} status" if @state
-        = "(#{@events.length})" if @events.any?
-
-        .pull-right
-          - if can? :create, Event
-            =link_to 'Add Event', new_admin_conference_program_event_path, :class => 'button btn btn-default btn-info'
-            .btn-group
-              %button.btn.btn-warning.dropdown-toggle.disabled#bulkbtn{"data-toggle" => "dropdown", :type => "button"}
-                Bulk Operations
-                %span.caret
-              %ul.dropdown-menu{:role => "menu"}
-                %li= link_to 'Accept selected', '', id: 'bulk_accept', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'accept')}
-                %li= link_to 'Accept selected (without email)', '', id: 'bulk_accept_silent', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'accept', send_mail: false)}
-                %li= link_to 'Confirm selected', '', id: 'bulk_confirm', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'confirm')}
-                %li= link_to 'Reject selected', '', id: 'bulk_reject', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'reject')}
-                %li= link_to 'Reject selected (without email)','', id: 'bulk_reject_silent', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'reject', send_mail: false)}
-
-          - if can? :read, Event
-            .btn-group
-              %button.btn.btn-default.dropdown-toggle{"data-toggle" => "dropdown", :type => "button", :class => 'btn btn-success'}
-                Export PDF
-                %span.caret
-              %ul.dropdown-menu{:role => "menu"}
-                %li= link_to 'All Events', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'all')
-                %li= link_to 'Confirmed Events', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'confirmed')
-                %li= link_to 'All Events with Comments', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'all_with_comments')
-              .btn-group
-                %button.btn.btn-default.dropdown-toggle{"data-toggle" => "dropdown", :type => "button", :class => 'btn btn-success'}
-                  Export CSV
-                  %span.caret
-                %ul.dropdown-menu{:role => "menu"}
-                  %li= link_to 'All', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'all')
-                  %li= link_to 'Confirmed', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'confirmed')
-                  %li= link_to 'All with Comments', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'all_with_comments')
-              .btn-group
-                %button.btn.btn-default.dropdown-toggle{"data-toggle" => "dropdown", :type => "button",  :class => 'btn btn-success'}
-                  Export XLS
-                  %span.caret
-                %ul.dropdown-menu{:role => "menu"}
-                  %li= link_to 'All', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'all')
-                  %li= link_to 'Confirmed', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'confirmed')
-                  %li= link_to 'All with Comments', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'all_with_comments')
-      %p.text-muted
-        All the submissions of your speakers
-.row
+- content_for :bs5, 'true'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1
+      Events
+      = "tagged with #{@tag_name}" if @tag_name
+      = "with #{@track_name} track" if @track_name
+      = "with #{@type} type" if @type
+      = "with #{@difficulty} difficulty" if @difficulty
+      = "with #{@state.titleize} status" if @state
+      = "(#{@events.length})" if @events.any?
+    %p.text-muted.mb-0
+      All the submissions of your speakers
+  .d-flex.flex-wrap.gap-2.ms-auto
+    - if can? :create, Event
+      = link_to 'Add Event', new_admin_conference_program_event_path, class: 'btn btn-primary'
+      .btn-group
+        %button.btn.btn-warning.dropdown-toggle.disabled#bulkbtn{"data-bs-toggle" => "dropdown", :type => "button"}
+          Bulk Operations
+        %ul.dropdown-menu{:role => "menu"}
+          %li= link_to 'Accept selected', '', id: 'bulk_accept', class: 'dropdown-item', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'accept')}
+          %li= link_to 'Accept selected (without email)', '', id: 'bulk_accept_silent', class: 'dropdown-item', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'accept', send_mail: false)}
+          %li= link_to 'Confirm selected', '', id: 'bulk_confirm', class: 'dropdown-item', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'confirm')}
+          %li= link_to 'Reject selected', '', id: 'bulk_reject', class: 'dropdown-item', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'reject')}
+          %li= link_to 'Reject selected (without email)','', id: 'bulk_reject_silent', class: 'dropdown-item', data: {'href': bulk_state_change_admin_conference_program_events_path(@conference.short_title, state: 'reject', send_mail: false)}
+    - if can? :read, Event
+      .btn-group
+        %button.btn.btn-outline-primary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+          Export PDF
+        %ul.dropdown-menu{:role => "menu"}
+          %li= link_to 'All Events', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'all'), class: 'dropdown-item'
+          %li= link_to 'Confirmed Events', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'confirmed'), class: 'dropdown-item'
+          %li= link_to 'All Events with Comments', admin_conference_program_events_path(@conference.short_title, format: :pdf, event_export_option: 'all_with_comments'), class: 'dropdown-item'
+      .btn-group
+        %button.btn.btn-outline-primary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+          Export CSV
+        %ul.dropdown-menu{:role => "menu"}
+          %li= link_to 'All', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'all'), class: 'dropdown-item'
+          %li= link_to 'Confirmed', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'confirmed'), class: 'dropdown-item'
+          %li= link_to 'All with Comments', admin_conference_program_events_path(@conference.short_title, format: :csv, event_export_option: 'all_with_comments'), class: 'dropdown-item'
+      .btn-group
+        %button.btn.btn-outline-primary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+          Export XLS
+        %ul.dropdown-menu{:role => "menu"}
+          %li= link_to 'All', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'all'), class: 'dropdown-item'
+          %li= link_to 'Confirmed', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'confirmed'), class: 'dropdown-item'
+          %li= link_to 'All with Comments', admin_conference_program_events_path(@conference.short_title, format: :xlsx, event_export_option: 'all_with_comments'), class: 'dropdown-item'
+.row.g-3
   .col-md-3
     = render partial: 'admin/conferences/doughnut_chart', locals: {title: 'Events state', data: @event_distribution}
   .col-md-3
@@ -60,180 +54,157 @@
     = render partial: 'admin/conferences/doughnut_chart', locals: {title: 'Tracks of confirmed events', data: @tracks_distribution_confirmed}
   .col-md-3
     = render partial: 'admin/events/tag_cloud', locals: {title: 'Tags', data: @tags}
-.row
-  .col-md-4.col-md-offset-8
-    %br
-    .h4.pull-left
-      Filter:
-    .btn-group.pull-right
-      %button.btn.btn-info.btn-outline.dropdown-toggle{"data-toggle" => "dropdown", :type => "button"}
-        Track
-        %span.caret
-      %ul.dropdown-menu{:role => "menu"}
-        - @program.tracks.each do |track|
-          %li= link_to track.name, with_track_admin_conference_program_events_path(@conference.short_title, track: track.name)
-
-    .btn-group.pull-right
-      %button.btn.btn-info.btn-outline.dropdown-toggle{"data-toggle" => "dropdown", :type => "button"}
-        Difficulty
-        %span.caret
-      %ul.dropdown-menu{:role => "menu"}
-        - @program.difficulty_levels.each do |level|
-          %li= link_to level.title, with_difficulty_admin_conference_program_events_path(@conference.short_title, difficulty: level.title)
-
-    .btn-group.pull-right
-      %button.btn.btn-info.btn-outline.dropdown-toggle{"data-toggle" => "dropdown", :type => "button"}
-        Type
-        %span.caret
-      %ul.dropdown-menu{:role => "menu"}
-        - @program.event_types.each do |event_type|
-          %li= link_to event_type.title, with_type_admin_conference_program_events_path(@conference.short_title, type: event_type.title)
-
-    .btn-group.pull-right
-      %button.btn.btn-info.btn-outline.dropdown-toggle{"data-toggle" => "dropdown", :type => "button"}
-        Status
-        %span.caret
-      %ul.dropdown-menu{:role => "menu"}
-        - ['new', 'withdrawn', 'unconfirmed', 'confirmed', 'cancelled', 'rejected'].each do |state|
-          %li= link_to state.titleize, with_state_admin_conference_program_events_path(@conference.short_title, state: state)
+.d-flex.justify-content-end.align-items-center.gap-2.mt-3
+  .h5.mb-0
+    Filter:
+  .btn-group
+    %button.btn.btn-outline-secondary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+      Status
+    %ul.dropdown-menu{:role => "menu"}
+      - ['new', 'withdrawn', 'unconfirmed', 'confirmed', 'cancelled', 'rejected'].each do |state|
+        %li= link_to state.titleize, with_state_admin_conference_program_events_path(@conference.short_title, state: state), class: 'dropdown-item'
+  .btn-group
+    %button.btn.btn-outline-secondary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+      Type
+    %ul.dropdown-menu{:role => "menu"}
+      - @program.event_types.each do |event_type|
+        %li= link_to event_type.title, with_type_admin_conference_program_events_path(@conference.short_title, type: event_type.title), class: 'dropdown-item'
+  .btn-group
+    %button.btn.btn-outline-secondary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+      Difficulty
+    %ul.dropdown-menu{:role => "menu"}
+      - @program.difficulty_levels.each do |level|
+        %li= link_to level.title, with_difficulty_admin_conference_program_events_path(@conference.short_title, difficulty: level.title), class: 'dropdown-item'
+  .btn-group
+    %button.btn.btn-outline-secondary.dropdown-toggle{"data-bs-toggle" => "dropdown", :type => "button"}
+      Track
+    %ul.dropdown-menu{:role => "menu"}
+      - @program.tracks.each do |track|
+        %li= link_to track.name, with_track_admin_conference_program_events_path(@conference.short_title, track: track.name), class: 'dropdown-item'
 
 .row
   .col-md-12
-    %div.margin-event-table
-      %table.table.table-striped.table-bordered.table-hover.datatable-events
+    .mt-4.overflow-x-auto.events-table-wrap
+      - popper_fixed = { strategy: 'fixed' }.to_json
+      %table.table.table-sm.table-hover.align-middle.datatable-events
         %thead
-          %th
-            %b Sel. all
-            = check_box_tag "select_all", 1, false
-          %th
-            %b ID
-          %th
-            %b Title
-          - if @program.rating_enabled?
-            %th
-              %b Rating
-          %th
-            %b Submitter
-          %th
-            %b Speakers
-          -if @program.languages.present?
-            %th
-              %b Language
-          %th
-            %b Requires Registration
-          %th
-            %b Highlight
-          %th
-            %b Type
-          %th
-            %b Track
-          %th
-            %b Difficulty
-          %th
-            %b State
-        - @events.each do |event|
           %tr
-            %td
-              = check_box_tag "selected-event-#{event.id}", 1, false, class: 'event-checkbox',  data: {event_id: event.id}
-            %td
-              = event.id
-            %td
-              = link_to event.title, admin_conference_program_event_path(@conference.short_title, event)
-
+            %th
+              = check_box_tag "select_all", 1, false, class: 'form-check-input', title: 'Select all', 'aria-label': 'Select all'
+            %th ID
+            %th Title
             - if @program.rating_enabled?
-              %td{'data-order' => "#{event.average_rating}", style:'min-width: 110px'}
-                = render partial: 'voting_index', locals: { event: event }
-
-            - unregistered = event.state == 'confirmed' && event.submitter && event.submitter.registrations && event.submitter.registrations.count < 1
-
-            %td{style: "background-color: #{unregistered ? '#F7819F' : ''}"}
-              - unless event.submitter.nil?
-                =link_to event.submitter.name, admin_user_path(event.submitter)
-                - if unregistered
-                  (Unregistered!)
-              - else
-                Unknown submitter
-            %td
-              - event.speakers_ordered.each do |speaker|
-                .speaker
-                  = link_to speaker.name, admin_user_path(speaker)
-
+              %th Rating
+            %th Submitter
+            %th Speakers
             -if @program.languages.present?
+              %th Language
+            %th Requires Registration
+            %th Highlight
+            %th Type
+            %th Track
+            %th Difficulty
+            %th State
+        %tbody
+          - @events.each do |event|
+            %tr
               %td
-                = event.language
+                = check_box_tag "selected-event-#{event.id}", 1, false, class: 'event-checkbox form-check-input',  data: {event_id: event.id}
+              %td
+                = event.id
+              %td
+                = link_to event.title, admin_conference_program_event_path(@conference.short_title, event)
 
-            %td.text-center{'data-order' => "#{event.require_registration}"}
-              = check_box_tag @conference.short_title, event.id, event.require_registration,
-                method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{event.id}?event[require_registration]=",
-                class: 'event-switch-checkbox', data: { size: 'small',
-                                                  off_color: 'warning',
-                                                  on_text: 'Yes',
-                                                  off_text: 'No' }
-              - if event.require_registration
-                %br
-                = link_to registered_text(event), registrations_admin_conference_program_event_path(@conference.short_title, event), class: 'btn btn-xs btn-default'
+              - if @program.rating_enabled?
+                %td{'data-order' => "#{event.average_rating}", style:'min-width: 110px'}
+                  = render partial: 'voting_index', locals: { event: event }
 
-            %td.text-center{'data-order' => "#{event.is_highlight}"}
-              = check_box_tag @conference.short_title, event.id, event.is_highlight,
-                method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{event.id}?event[is_highlight]=",
-                class: 'event-switch-checkbox', data: { size: 'small',
-                                                  off_color: 'warning',
-                                                  on_text: 'Yes',
-                                                  off_text: 'No' }
+              - unregistered = event.state == 'confirmed' && event.submitter && event.submitter.registrations && event.submitter.registrations.count < 1
 
-            %td
-              .btn-group
-                %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-toggle"=>"dropdown", title: event.event_type.try(:title)}
-                  - if event.event_type.nil?
-                    Event Type
-                  - else
-                    = event.event_type.title
-                  %span.caret
-                %ul.dropdown-menu
-                  - @event_types.each do |type|
-                    %li= link_to type.title,
-                    admin_conference_program_event_path(@conference.short_title,
-                                                event,
-                                                event: { event_type_id: type.id }),
-                    method: :patch
-            %td
-              .btn-group
-                %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-toggle"=>"dropdown", title: event.track.try(:name)}
-                  - if event.track.nil?
-                    Track
-                  - else
-                    = event.track.name
-                  %span.caret
-                %ul.dropdown-menu
-                  - @tracks.each do |track|
-                    %li= link_to track.name,
-                    admin_conference_program_event_path(@conference.short_title,
-                                                event,
-                                                event: { track_id: track.id }),
-                    method: :patch
-            %td
-              .btn-group
-                %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-toggle"=>"dropdown", title: event.difficulty_level.try(:title)}
-                  - if event.difficulty_level.nil?
-                    Difficulty
-                  - else
-                    = event.difficulty_level.title
-                  %span.caret
-                %ul.dropdown-menu
-                  - @difficulty_levels.each do |difficulty_level|
-                    %li= link_to difficulty_level.title,
-                    admin_conference_program_event_path(@conference.short_title,
-                                                event,
-                                                event: { difficulty_level_id: difficulty_level.id }),
-                    method: :patch
+              %td{style: "background-color: #{unregistered ? '#F7819F' : ''}"}
+                - unless event.submitter.nil?
+                  =link_to event.submitter.name, admin_user_path(event.submitter)
+                  - if unregistered
+                    (Unregistered!)
+                - else
+                  Unknown submitter
+              %td
+                - event.speakers_ordered.each do |speaker|
+                  .speaker
+                    = link_to speaker.name, admin_user_path(speaker)
 
-            %td
-              - if event.state == "withdrawn"
-                Withdrawn
-              - else
+              -if @program.languages.present?
+                %td
+                  = event.language
+
+              %td.text-center{'data-order' => "#{event.require_registration}"}
+                .form-check.form-switch.d-flex.justify-content-center.mb-0
+                  = check_box_tag @conference.short_title, event.id, event.require_registration,
+                    id: "event_#{event.id}_require_registration",
+                    method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{event.id}?event[require_registration]=",
+                    class: 'form-check-input js-switch', role: 'switch', 'aria-label': "#{event.title} requires registration"
+                - if event.require_registration
+                  = link_to registered_text(event), registrations_admin_conference_program_event_path(@conference.short_title, event), class: 'btn btn-sm btn-outline-secondary'
+
+              %td.text-center{'data-order' => "#{event.is_highlight}"}
+                .form-check.form-switch.d-flex.justify-content-center.mb-0
+                  = check_box_tag @conference.short_title, event.id, event.is_highlight,
+                    id: "event_#{event.id}_is_highlight",
+                    method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/events/#{event.id}?event[is_highlight]=",
+                    class: 'form-check-input js-switch', role: 'switch', 'aria-label': "#{event.title} highlight"
+
+              %td
                 .btn-group
-                  %button{:type=>"button", :class=>"btn btn-link dropdown-toggle", "data-toggle"=>"dropdown"}
-                    = event.state.humanize
-                    %span.caret
-                  %ul.dropdown-menu{:role=>"menu"}
-                    = render 'change_state_dropdown', event: event
+                  %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-bs-toggle"=>"dropdown", "data-bs-popper-config"=>popper_fixed, title: event.event_type.try(:title)}
+                    %span
+                      - if event.event_type.nil?
+                        Event Type
+                      - else
+                        = event.event_type.title
+                  %ul.dropdown-menu
+                    - @event_types.each do |type|
+                      %li= link_to type.title,
+                      admin_conference_program_event_path(@conference.short_title,
+                                                  event,
+                                                  event: { event_type_id: type.id }),
+                      method: :patch, class: 'dropdown-item'
+              %td
+                .btn-group
+                  %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-bs-toggle"=>"dropdown", "data-bs-popper-config"=>popper_fixed, title: event.track.try(:name)}
+                    %span
+                      - if event.track.nil?
+                        Track
+                      - else
+                        = event.track.name
+                  %ul.dropdown-menu
+                    - @tracks.each do |track|
+                      %li= link_to track.name,
+                      admin_conference_program_event_path(@conference.short_title,
+                                                  event,
+                                                  event: { track_id: track.id }),
+                      method: :patch, class: 'dropdown-item'
+              %td
+                .btn-group
+                  %button{:type=>"button", :class=>"btn btn-link dropdown-toggle event-dropdown-toggle", "data-bs-toggle"=>"dropdown", "data-bs-popper-config"=>popper_fixed, title: event.difficulty_level.try(:title)}
+                    %span
+                      - if event.difficulty_level.nil?
+                        Difficulty
+                      - else
+                        = event.difficulty_level.title
+                  %ul.dropdown-menu
+                    - @difficulty_levels.each do |difficulty_level|
+                      %li= link_to difficulty_level.title,
+                      admin_conference_program_event_path(@conference.short_title,
+                                                  event,
+                                                  event: { difficulty_level_id: difficulty_level.id }),
+                      method: :patch, class: 'dropdown-item'
+
+              %td
+                - if event.state == "withdrawn"
+                  Withdrawn
+                - else
+                  .btn-group
+                    %button{:type=>"button", :class=>"btn btn-link dropdown-toggle", "data-bs-toggle"=>"dropdown", "data-bs-popper-config"=>popper_fixed}
+                      = event.state.humanize
+                    %ul.dropdown-menu{:role=>"menu"}
+                      = render 'change_state_dropdown', event: event

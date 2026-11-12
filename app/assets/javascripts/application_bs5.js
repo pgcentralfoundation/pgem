@@ -16,4 +16,5 @@
 //= require bs5/tempus-dominus
 //= require osem_datepickers_bs5
 //= require osem-dashboard
+//= require osem-event-bulkops
 //= require osem_bs5

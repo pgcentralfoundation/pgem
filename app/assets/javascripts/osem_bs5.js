@@ -146,3 +146,17 @@ $(document).ready(function () {
     $('#questions').modal('show')
   })
 })
+
+// Events table: first column (checkbox) not sortable; bulk-operation state refreshed on each draw.
+$(function () {
+  $('.datatable-events').DataTable({
+    columnDefs: [{ orderable: false, className: 'select-checkbox', targets: 0 }],
+    stateSave: true,
+    autoWidth: false,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']],
+    fnDrawCallback: function () { handle_change() }
+  })
+  // osem-event-bulkops binds only inputs whose class is exactly "event-checkbox"; ours also carry form-check-input.
+  $('input.event-checkbox').on('click', handle_change)
+})
