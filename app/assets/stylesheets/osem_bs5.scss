@@ -174,7 +174,7 @@ legend + input[type="hidden"] + * { clear: left; }
 
 // Ticket picker descriptions; speaker photos in the event details modal.
 .products .product-description { font-size: 1rem; }
-.all-speaker-pic { padding: 0 0 10px 10px; }
+.all-speaker-pic { margin: 0 0 10px 10px; }
 
 // Ticket page: the four boxes keep the same height.
 .ticket .ticket-box { min-height: 220px; }
@@ -249,3 +249,83 @@ body.user-profile {
   .prev-month, .next-month { background: #1C5380; color: #fff; }
   .has-events { background: #052D4E; }
 }
+
+// Public schedule program (schedules/events): day headings, start times, clickable event cards.
+#program {
+  .date-content { border-bottom: 1px solid #6E6E6E; margin-top: 30px; margin-bottom: 1rem; }
+  .date-title { font-size: 23px; font-weight: bold; padding-bottom: 2px; }
+  .start-time { font-size: 16px; margin-top: 12px; }
+  .new-time-event, .unscheduled-event { margin-bottom: 1rem; }
+  .no-events-day { color: #D8D8D8 !important; }
+  .eventblock { cursor: pointer; }
+  .track { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .all-speaker-pic { margin: 0 0 10px 10px; }
+}
+
+// Public schedule grid (schedules/mobile carousel): rooms x time slots, events tinted, track colour underline.
+#schedule-content {
+  .schedule-table { width: 100%; margin: 0; table-layout: auto; }
+  .schedule-table > :not(caption) > * > * { padding: 2px 1px; }
+  th.date { font-size: 12px; white-space: nowrap; }
+  td.room { width: 15%; max-width: 15%; min-width: 5.5rem; padding: 3px; }
+  .room, .event-title { font-size: 11px; line-height: 17px; overflow: hidden; }
+  .elipsis { text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; }
+  .break-words { overflow-wrap: break-word; word-break: break-word; hyphens: auto; }
+  td.event { --bs-table-bg: #f0f8ff; cursor: pointer; padding: 3px 2px; }
+  td.event:hover { --bs-table-bg: #C9E6FF; }
+  td.no-padding { padding: 0; }
+  a.unstyled-link { text-decoration: none; color: #333; }
+  .speaker-pic { padding: 4px 2px; margin-top: -5px; }
+  .schedule-label { font-size: 7px; padding: 2px; white-space: normal; }
+  .transparent { opacity: 0.1; }
+  .carousel-control-prev, .carousel-control-next { width: 5%; background: rgba(0, 0, 0, 0.25); }
+  @media (min-width: 768px) {
+    .room, .event-title { font-size: 12px; }
+    td.room { width: 12%; max-width: 12%; }
+    th.date { font-size: 13px; }
+    td.event { padding: 3px; }
+  }
+  @media (min-width: 992px) {
+    .room, .event-title { font-size: 13px; }
+    td.room { width: 10%; max-width: 10%; }
+  }
+  @media (min-width: 1200px) {
+    .room, .event-title { font-size: 14px; }
+    td.room { width: 9%; max-width: 9%; }
+    th.date { font-size: 14px; }
+    td.event { padding: 3px 6px; }
+  }
+}
+
+// Public full-day grid (schedules/show, _layout): one row per time slot, one column per room.
+#schedule-content .schedule-table-layout, #sign .schedule-table-layout {
+  margin: 0;
+  > :not(caption) > * > * { padding: 2px 1px; }
+  th.room { font-size: 12px; }
+  td.date-layout { font-size: 12px; width: 100px; height: 40px; white-space: nowrap; }
+  tr.schedule-layout { height: 40px; }
+  td.event { --bs-table-bg: #f0f8ff; cursor: pointer; padding: 3px; }
+  td.event:hover { --bs-table-bg: #C9E6FF; }
+  .room, .event-title { overflow: hidden; }
+  // The helpers' inline pixel widths were sized for BS3's narrower font; fill the cell instead.
+  th.room .room, td.event .event-title { width: auto !important; }
+}
+
+// Room signage screens (layouts/signage): dark blue backdrop, highlighted current time slot.
+#sign {
+  --bs-body-bg: #2c5f7e;
+  background: image-url("sign-background.jpg") 0 0;
+  background-color: #2c5f7e;
+  min-height: 100vh;
+  h1, h3 { color: #fff; }
+  .sign-day { border-bottom: 4px solid #083550; }
+  .eventblock.past { --bs-card-bg: #194A67; color: #022438; }
+  .schedule-table-layout {
+    tr.schedule-layout { height: 20px; }
+    td.date-layout { height: 20px; --bs-table-bg: #2D5E7B; color: #fff; }
+    th.room { --bs-table-bg: #2D5E7B; color: #fff; }
+    td.current-block { --bs-table-bg: #022438; }
+  }
+}
+// Event links on the light event cells of the signage grid.
+#sign a.unstyled-link { text-decoration: none; color: #333; }

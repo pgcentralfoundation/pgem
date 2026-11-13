@@ -1,51 +1,47 @@
+- content_for :bs5, 'true'
 .container
-  = render partial: 'schedule_tabs',  locals: { active: 'mobile_schedule' }
+  = render partial: 'schedule_tabs_bs5', locals: { active: 'mobile_schedule' }
 
   #schedule-content
-    %h1.text-center
+    %h1.text-center.my-4
       Schedule for
       = @conference.title
-    .row
+    .row.g-3.mb-3
       .col-md-6
         .dropdown.schedule-dropdown.dates-dropdown
-          %button{ type: "button", class: "btn btn-default dropdown-toggle dates-dropdown-button", 'data-toggle' => "dropdown" }
+          %button.btn.btn-outline-secondary.dropdown-toggle.dates-dropdown-button.w-100{ type: "button", 'data-bs-toggle' => "dropdown", 'aria-expanded' => 'false' }
             %span.button-label
               = @day
-            %span.caret
-          %ul.dropdown-menu
+          %ul.dropdown-menu.w-100{ role: 'tablist' }
             - @dates.each do |date|
-              %li.li-dropdown-schedule{ class: "#{ 'active' if @day == date }" }
-                = link_to date, "#" + "#{date}", "data-toggle" => "tab", "class" => "date-tab"
+              %li.li-dropdown-schedule
+                = link_to date, "#" + "#{date}", "data-bs-toggle" => "tab", "class" => "dropdown-item date-tab#{' active' if @day == date}", role: 'tab'
 
       .col-md-6
         .dropdown.schedule-dropdown.tracks-dropdown
-          %button{ type: "button", class: "btn btn-default dropdown-toggle tracks-dropdown-button", 'data-toggle' => "dropdown" }
+          %button.btn.btn-outline-secondary.dropdown-toggle.tracks-dropdown-button.w-100{ type: "button", 'data-bs-toggle' => "dropdown", 'aria-expanded' => 'false' }
             %span.button-label
               All Tracks
-            %span.caret
-          %ul.dropdown-menu
-            %li.li-dropdown-schedule-track.active
-              = link_to 'All Tracks', "#", "data-filter" => "", "class" => "track-filter-link"
+          %ul.dropdown-menu.w-100
+            %li.li-dropdown-schedule-track
+              = link_to 'All Tracks', "#", "data-filter" => "", "class" => "dropdown-item track-filter-link"
             - @tracks.each do |track|
               %li.li-dropdown-schedule-track
-                = link_to track.name, "#", "data-filter" => "#{track.id}", "class" => "track-filter-link"
+                = link_to track.name, "#", "data-filter" => "#{track.id}", "class" => "dropdown-item track-filter-link"
+    .legend.d-flex.flex-wrap.gap-1.mb-3
+      - @conference.program.tracks.each do |track|
+        - color = track.try(:color).present? ? track.try(:color) : '#dddddd'
+        %span.badge{ style: "background-color: #{color}; color: #{contrast_color(color)}" }
+          = track.name
     .tab-content
-      .row.legend
-        - @conference.program.tracks.each do |track|
-          - color = track.try(:color).present? ? track.try(:color) : '#dddddd'
-          %span.track
-            %span.label{ style: "background-color: #{color}"}
-              = track.name
       - @dates.each do |date|
-        %div{ class: "tab-pane #{ 'active' if @day == date }", id: "#{ date }" }
-
-          .visible-xs-inline
+        %div{ class: "tab-pane #{ 'active' if @day == date }", id: "#{ date }", role: 'tabpanel' }
+          -# BS3 breakpoints: 1h slides below 768px, 2h up to 991px, 3h from 992px.
+          .d-md-none
             = render partial: 'carousel', locals: { date: date, hrs_per_slide: 1 }
-
-          .visible-sm-inline
+          .d-none.d-md-block.d-lg-none
             = render partial: 'carousel', locals: { date: date, hrs_per_slide: 2 }
-
-          .visible-md-inline.visible-lg-inline
+          .d-none.d-lg-block
             = render partial: 'carousel', locals: { date: date, hrs_per_slide: 3 }
 
 :javascript
@@ -62,13 +58,13 @@
   // hide the right and left controls when neccesary after moving the carousel
   $('.carousel').on('slid.bs.carousel', '',
   function(){
-    $(this).children('.left.carousel-control').show();
-    $(this).children('.right.carousel-control').show();
+    $(this).children('.carousel-control-prev').show();
+    $(this).children('.carousel-control-next').show();
     if($(this).find('.first').hasClass('active')) {
-      $(this).children('.left.carousel-control').hide();
+      $(this).children('.carousel-control-prev').hide();
     }
     if($(this).find('.last').hasClass('active')) {
-      $(this).children('.right.carousel-control').hide();
+      $(this).children('.carousel-control-next').hide();
     }
   });
 
@@ -100,20 +96,13 @@
 
     $('.carousel').each(function() {
       if($(this).find('.first').hasClass('active')) {
-        $(this).children('.left.carousel-control').hide();
+        $(this).children('.carousel-control-prev').hide();
       }
       if($(this).find('.last').hasClass('active')) {
-        $(this).children('.right.carousel-control').hide();
+        $(this).children('.carousel-control-next').hide();
       }
     });
-
-    // carousel swipe
-    $(".carousel-inner").swiperight(function() {
-      $(this).parent().carousel('prev');
-    });
-    $(".carousel-inner").swipeleft(function() {
-      $(this).parent().carousel('next');
-    });
+    // Touch swipe is built into the BS5 carousel.
 
     // filter events if track is in params
     params['track'] && $("a.track-filter-link[data-filter='" + params['track'] +"']").click()
@@ -121,6 +110,6 @@
     // we only go to the date tag in the url if the conference is not taking place now
     if(day === "") {
       // use the date tag in the url to select a tab and the title of the button
-      params['day'] && $('ul a[href="#' + params['day'] + '"]').click()
+      params['day'] && $('a.date-tab[href="#' + params['day'] + '"]').each(function () { this.click() })
     }
   });

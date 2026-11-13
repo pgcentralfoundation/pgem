@@ -1,35 +1,34 @@
 - event_url = url_for(conference_program_proposal_path(@conference.short_title, event.id))
-.panel.panel-default.eventblock{ data: { link: event_url, trackid: event.track.try(:id) } }
-  .panel-body.row
-    .col-md-11
-      %span.h4
+.card.eventblock.mb-3{ data: { link: event_url, trackid: event.track.try(:id) } }
+  .card-body.d-flex.gap-2
+    .flex-grow-1
+      %h4.fs-5
         = event.title
         %br
-        %small
+        %small.text-muted
           by #{event.speaker_names}
-        %br
 
       - event_start = event_schedule.start_time.in_time_zone(@conference.timezone)
       - event_end = event_schedule.end_time.in_time_zone(@conference.timezone)
-      - if @current_time.between?(event_start, event_end)
-        %span.label.label-success
-          live now!
+      .d-flex.flex-wrap.gap-2.align-items-center
+        - if @current_time.between?(event_start, event_end)
+          %span.badge.text-bg-success
+            live now!
+            %span.track
+              %span.fa.fa-clock-o
+              %span
+                #{event_schedule.start_time.in_time_zone(@conference.timezone).strftime('%H:%M')} - #{event_schedule.end_time.in_time_zone(@conference.timezone).strftime('%H:%M')}
+
+        - else
           %span.track
             %span.fa.fa-clock-o
             %span
-              #{event_schedule.start_time.in_time_zone(@conference.timezone).strftime('%H:%M')} - #{event_schedule.end_time.in_time_zone(@conference.timezone).strftime('%H:%M')}
-
-      - else
+              starts in
+              #{distance_of_time_in_words(@current_time, event_start)}
+              = event_schedule.start_time.in_time_zone(@conference.timezone).strftime('(%H:%M)')
         %span.track
-          %span.fa.fa-clock-o
-          %span
-            starts in
-            #{distance_of_time_in_words(@current_time, event_start)}
-            = event_schedule.start_time.in_time_zone(@conference.timezone).strftime('(%H:%M)')
-      %span.track
-        %span.fa.fa-map-marker
-        %span.label{ style: "background-color: grey" }
-          = event_schedule.room.name
-    .col-md-1
-      %span.pull-right
-        = render partial: 'proposals/share_menu', locals: { event: event, event_url: event_url, button_classes: 'btn-md' }
+          %span.fa.fa-map-marker
+          %span.badge.text-bg-secondary
+            = event_schedule.room.name
+    %div
+      = render partial: 'proposals/share_menu_bs5', locals: { event: event, event_url: event_url, button_classes: nil }

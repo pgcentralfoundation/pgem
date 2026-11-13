@@ -2,15 +2,14 @@
 - width = 85 / intervals
 - carousel_number = (@conf_period / hrs_per_slide.to_f).ceil
 .carousel.slide{ id: "carousel-#{ date }-#{ hrs_per_slide }", |
-                     "data-ride" => "carousel", |
-                     "data-wrap" => "false", |
-                     "data-interval" => "false" }
+                     "data-bs-wrap" => "false", |
+                     "data-bs-interval" => "false" }
   / Wrapper for slides
   .carousel-inner
     - start_time = "#{date} #{@conf_start}".in_time_zone(@conference.timezone)
     - (0..carousel_number-1).each do |number|
       %div{ class: "#{ carousel_item_class(number, carousel_number, hrs_per_slide, @hour_column)}" }
-        %table.table.table-bordered.schedule-table#schedule
+        %table.table.table-bordered.schedule-table.schedule
           %tr
             %th
             - td_start_time = start_time
@@ -57,11 +56,13 @@
           - start_time = start_room_time - @step_minutes
 
   / Controls
-  %a.left.carousel-control{ href: "#carousel-#{ date }-#{ hrs_per_slide }", |
-                            role: "button", |
-                            "data-slide" => "prev" }
-    %span.glyphicon.glyphicon-chevron-left
-  %a.right.carousel-control{ href: "#carousel-#{ date }-#{ hrs_per_slide }", |
-                             role: "button", |
-                             "data-slide" => "next" }
-    %span.glyphicon.glyphicon-chevron-right
+  %button.carousel-control-prev{ type: "button", |
+                                 "data-bs-target" => "#carousel-#{ date }-#{ hrs_per_slide }", |
+                                 "data-bs-slide" => "prev" }
+    %span.carousel-control-prev-icon{ 'aria-hidden' => 'true' }
+    %span.visually-hidden Previous
+  %button.carousel-control-next{ type: "button", |
+                                 "data-bs-target" => "#carousel-#{ date }-#{ hrs_per_slide }", |
+                                 "data-bs-slide" => "next" }
+    %span.carousel-control-next-icon{ 'aria-hidden' => 'true' }
+    %span.visually-hidden Next

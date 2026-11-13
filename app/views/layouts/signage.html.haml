@@ -1,12 +1,16 @@
+-# Room signage screens (schedules#room, #now, #today); styles live in osem_bs5.scss under #sign.
+-# Turbo refreshes the page in place (morph) on the timer each view sets in :script_head.
+- turbo_refreshes_with method: :morph, scroll: :preserve
+!!!
 %html{:xmlns => "http://www.w3.org/1999/html"}
   %head
     %meta{:charset => "utf-8"}
     %meta{:name => "viewport", :content => "width=device-width, initial-scale=1, maximum-scale=1"}
-    = stylesheet_link_tag "application", :media => "all"
-    = javascript_include_tag "application"
-    = javascript_include_tag "turbolinks"
+    = stylesheet_link_tag "application_bs5", :media => "all"
+    = javascript_include_tag "application_bs5"
+    = javascript_include_tag "turbo.min", type: "module"
+    = yield :head
     = content_for(:script_head)
-    = stylesheet_link_tag "signage", :media => "all"
 
-  %body#sign
+  %body#sign{ data: { 'bs-theme': 'dark' } }
     = yield

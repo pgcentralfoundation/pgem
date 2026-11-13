@@ -18,7 +18,9 @@ class DaySchedule
     if @time.blank?
       where = '1 = 1'
     else
-      where = "interval_start BETWEEN ('#{@time}'::timestamp - '2 hours'::interval) and ('#{@time}'::timestamp + '2 hours'::interval)"
+      # get_days_schedule returns UTC timestamps without a zone, so compare in UTC.
+      time = @time.to_time.utc.strftime('%Y-%m-%d %H:%M:%S')
+      where = "interval_start BETWEEN ('#{time}'::timestamp - '2 hours'::interval) and ('#{time}'::timestamp + '2 hours'::interval)"
     end
 
     ActiveRecord::Base.connection.execute("SELECT conference_id, interval_start, room_id, event_id, span

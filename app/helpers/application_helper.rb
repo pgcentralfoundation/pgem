@@ -426,7 +426,7 @@ module ApplicationHelper
   end
 
   def carousel_item_class(number, carousel_number, num_cols, col)
-    item_class = 'item'
+    item_class = 'carousel-item'
     item_class += ' first' if number == 0
     item_class += ' last' if number == (carousel_number - 1)
     if (col && ((col / num_cols) == number)) || (!col && number == 0)

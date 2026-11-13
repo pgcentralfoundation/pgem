@@ -9,14 +9,14 @@
           style: "-webkit-line-clamp: #{ event_lines(@rooms) }; height: #{ event_height(@rooms) }px;"} |
 
       - if event.state == 'canceled' || event.state == 'withdrawn'
-        %span.label.label-danger.schedule-label CANCELED
+        %span.badge.text-bg-danger.schedule-label CANCELED
       - elsif event.state == 'confirmed' && (!event_schedule.intersecting_events.canceled.empty? || !event_schedule.intersecting_events.withdrawn.empty?)
-        %span.label.label-info.schedule-label REPLACEMENT
+        %span.badge.text-bg-info.schedule-label REPLACEMENT
 
       = event.title
 
     - event.speakers_ordered.each do |speaker|
-      = image_tag speaker.avatar_url(version: 'xsmall'), :class => "img-circle pull-right speaker-pic", |
+      = image_tag speaker.avatar_url(version: 'xsmall'), :class => "rounded-circle float-end speaker-pic", |
                                         :alt => speaker.name, |
                                         :title => speaker.name, |
                                         :style => "height: #{ speaker_height(@rooms) }px; width: #{ speaker_width(@rooms) }px;"

@@ -268,3 +268,17 @@ $(document).ready(function () {
     word_count(this, 'abstract-count', max)
   })
 })
+
+// Schedule pages keep the selected day and track in the URL hash as "day&track=id".
+function url_to_params (hash) {
+  var parts = hash.substring(1).split('&')
+  return {
+    track: parts[1] ? parts[1].split('=')[1] : '',
+    day: parts[0]
+  }
+}
+
+function params_to_url (day, track) {
+  var trackpart = track ? '&' + 'track=' + track : ''
+  return day + trackpart
+}

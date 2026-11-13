@@ -1,0 +1,46 @@
+.card.eventblock{ data: { link: url_for(conference_program_proposal_path(@conference.short_title, event)), trackid: event.track.try(:id) } }
+  .card-body
+    - event.speakers_ordered.each do |speaker|
+      = image_tag speaker.avatar_url(version: 'medium'), class: "rounded-circle float-end all-speaker-pic", |
+                                        alt: speaker.name, |
+                                        title: speaker.name |
+    %h3
+      = event.title
+      %br
+      %small.fs-5
+        = event.subtitle
+    %h4.fs-5
+      presented by #{event.speaker_names}
+
+    - if !defined? signage
+      - if event.commercials.present?
+        %p.mb-2
+          %span.fa.fa-video-camera
+          = link_to 'video', conference_program_proposal_path(@conference.short_title, event)
+    = markdown(truncate(event.abstract, :length => 400))
+    - if !defined? signage
+      - if event.abstract.length > 400
+        %p= link_to 'more', conference_program_proposal_path(@conference.short_title, event)
+
+    .d-flex.flex-wrap.gap-3.align-items-center
+      - if event.state == 'canceled' || event.state == 'withdrawn'
+        %span.badge.text-bg-danger CANCELED
+      - elsif event.state == 'confirmed' && event_schedule.present? && (!event_schedule.intersecting_events.canceled.empty? || !event_schedule.intersecting_events.withdrawn.empty?)
+        %span.badge.text-bg-info REPLACEMENT
+
+      - if event_schedule.present?
+        %span.track
+          %span.fa.fa-clock-o
+          %span.badge.text-bg-secondary
+            = event_schedule.start_time.in_time_zone(@conference.timezone).strftime('%H:%M')
+            \-
+            = event_schedule.end_time.in_time_zone(@conference.timezone).strftime('%H:%M')
+        %span.track
+          %span.fa.fa-map-marker
+          %span.badge.text-bg-secondary
+            = event_schedule.room.name
+      - if event.track
+        %span.track
+          %span.fa.fa-road
+          %span.badge{ style: "background-color: #{event.track.color}; color: #{ contrast_color(event.track.color) }" }
+            = event.track.name
