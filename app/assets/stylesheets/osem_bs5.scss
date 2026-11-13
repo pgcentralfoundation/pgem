@@ -330,6 +330,15 @@ body.user-profile {
 // Event links on the light event cells of the signage grid.
 #sign a.unstyled-link { text-decoration: none; color: #333; }
 
+// Error pages (layouts/errors): dark slate background, big status code.
+.errbody {
+  --bs-body-bg: #263238;
+  .huge { font-size: 60px; }
+  .primary { color: #fff; }
+  .secondary { color: #546e7a; }
+  .primary a { color: #fff; font-weight: bold; }
+}
+
 // Conference index (conferences#index): full-width sections under the fixed navbar.
 #content:has(> .conferences) { padding-top: 0; padding-bottom: 0; }
 .conferences {
