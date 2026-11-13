@@ -208,15 +208,6 @@ module ApplicationHelper
     render 'shared/dynamic_association', association_name: association_name, title: title, f: form_builder, hint: options[:hint]
   end
 
-  # Same as redirect_to(:back) if there is a valid HTTP referer, otherwise redirect_to()
-  def redirect_back_or_to(options = {}, response_status = {})
-    if request.env['HTTP_REFERER']
-      redirect_back fallback_location:'/'
-    else
-      redirect_to options, response_status
-    end
-  end
-
   def event_types(conference)
     all = conference.program.event_types.map { |et | et.title.pluralize }
     first = all[0...-1]
