@@ -1,17 +1,13 @@
+- content_for :bs5, 'true'
 .container
-  .row
-    .col-md-12
-      .page-header
-        %h1
-          Claim tickets for
-          = @conference.title
+  %h1.mb-4
+    Claim tickets for
+    = @conference.title
   .row
     .col-md-8
-      - unless current_user
-        %legend
       .tab-content
-        .tab-pane.active{role: 'tabpanel', id: 'signup'}
-          = simple_form_for(@physical_ticket, url: assign_conference_physical_ticket_path()) do |f|
+        .tab-pane.show.active{role: 'tabpanel', id: 'signup'}
+          = simple_form_bs5_for(@physical_ticket, url: assign_conference_physical_ticket_path()) do |f|
             = f.input :first_name, required: true, label: "First Name"
             = f.input :last_name, required: true, label: "Last Name"
             = f.input :title, required: true
@@ -21,12 +17,11 @@
             = f.input :password, as: :password, required: true, input_html: { required: 'required', autocomplete: 'off', id: 'password_inline' }
             = f.input :password_confirmation, as: :password, required: true, label: "Password Confirmation"
 
-            .row
-              .col-md-12
-                %p.pull-right
-                  - if @conference.user_registered?(current_user)
-                    = f.button :submit, 'Update Registration', class: 'btn btn-primary'
-                  - else
-                    = f.button :submit, 'Claim', class: 'btn btn-primary', id: 'register'
-        .tab-pane{role: 'tabpanel', id: 'signin'}
-          = render partial: 'devise/shared/sign_in_form_embedded'
+            %p.text-end
+              - if @conference.user_registered?(current_user)
+                = f.button :submit, 'Update Registration', class: 'btn btn-primary'
+              - else
+                = f.button :submit, 'Claim', class: 'btn btn-primary', id: 'register'
+        -# Never shown (nothing links to it); renamed from #signin, which the embedded form also uses.
+        .tab-pane{role: 'tabpanel', id: 'signin-pane'}
+          = render partial: 'devise/shared/sign_in_form_embedded_bs5'

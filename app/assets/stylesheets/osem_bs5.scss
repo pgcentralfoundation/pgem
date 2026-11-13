@@ -175,3 +175,6 @@ legend + input[type="hidden"] + * { clear: left; }
 // Ticket picker descriptions; speaker photos in the event details modal.
 .products .product-description { font-size: 1rem; }
 .all-speaker-pic { padding: 0 0 10px 10px; }
+
+// Ticket page: the four boxes keep the same height.
+.ticket .ticket-box { min-height: 220px; }
