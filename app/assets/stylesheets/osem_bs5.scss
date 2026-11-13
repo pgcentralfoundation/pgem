@@ -178,3 +178,55 @@ legend + input[type="hidden"] + * { clear: left; }
 
 // Ticket page: the four boxes keep the same height.
 .ticket .ticket-box { min-height: 220px; }
+
+// Speaker profile (layouts/userprofile): navy and gold theme on top of BS5 dark mode.
+body.user-profile {
+  --bs-body-bg: #111e34;
+  --bs-body-color: #fff;
+  --profile-accent: #ffcd85;
+  font-family: 'Muli', sans-serif;
+  font-size: 1.1rem;
+
+  .navbar-solid, .footer { background-color: #111e34; }
+  .navbar-solid { box-shadow: none; }
+  .navbar-solid .navbar-brand img { filter: none; }
+  .navbar-solid .navbar-nav .nav-link { color: #fff; &:hover, &:focus { background-color: transparent; border-bottom-color: var(--profile-accent); } }
+  #content { margin-top: 60px; }
+  .user-profile__header { margin-bottom: 60px; }
+  .user-profile__avatar { border: 2px solid #fff; width: 124px; height: 124px; }
+  .user-profile__name { display: flex; align-items: center; color: var(--profile-accent); margin: 0; }
+  .user-profile__affiliation { font-style: italic; margin-bottom: 30px; }
+  .user-profile__main-title { margin: 60px 0 20px; }
+  .user-profile__main-title:first-of-type { margin-top: 0; }
+
+  .user-profile__social {
+    position: relative; margin-left: 20px;
+    &::before { content: ""; width: 1px; height: 32px; position: absolute; top: 50%; transform: translateY(-50%); background-color: var(--profile-accent); }
+    .social-link { display: block; color: var(--profile-accent); span { font-size: 20px; margin-left: 20px; } }
+    .social-link:hover { color: darken(#ffcd85, 20%); }
+  }
+
+  .eventblock {
+    border: 1px solid #fff; padding: 15px; background-color: transparent; color: #fff;
+    .title { margin: 0; > a { color: inherit; text-decoration: none; } }
+    .eventblock-body a { color: inherit; }
+    .conference-media { color: inherit; text-decoration: none; }
+    .col-main { padding: 0 0 15px 0; }
+    .col-additional { display: flex; flex-direction: column; padding: 15px 0 0 0; border-top: 1px solid #fff; }
+    @media (min-width: 768px) {
+      .col-main { width: 75%; padding: 0 15px 0 0; }
+      .col-additional { width: 25%; flex-shrink: 0; padding: 0 0 0 15px; border-top: 0; border-left: 1px solid #fff; }
+    }
+    .conference-title { margin-top: 0; }
+    .speakers { margin-bottom: 10px; }
+    .speakers-avatar { border-radius: 50%; border: 2px solid #fff; filter: saturate(50%); transition: all .15s ease-in; }
+    .speakers-avatar:hover { filter: none; transform: scale(1.1); }
+    .speakers-avatar__link:not(:first-of-type) { margin-left: -20px; }
+    .track { color: #fff; border: 2px solid; border-radius: 20px; padding: 3px 10px; font-size: 75%; align-self: flex-start; margin-top: 5px; }
+  }
+  .eventblock-upcoming {
+    border-color: var(--profile-accent);
+    .title, .title > a { color: var(--profile-accent); }
+    .col-additional { border-color: var(--profile-accent); }
+  }
+}

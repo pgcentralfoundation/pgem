@@ -232,6 +232,18 @@ function word_count(text, divId, maxcount) {
   }
 }
 
+// Markdown fields build their editor on the first click, which drops the caret;
+// put it back in the textarea once the editor is in place.
+$(document).on('click', 'textarea[data-provide="markdown-editable"]', function () {
+  var textarea = this
+  setTimeout(function () { if (document.activeElement !== textarea) textarea.focus() }, 0)
+})
+
+// Profile form: live word count of the biography.
+$(document).on('keyup', '#user_biography', function () {
+  word_count(this, 'bio_length', 150)
+})
+
 $(document).ready(function () {
   $('.select-help-toggle').change(function () {
     var id = $(this).attr('id')
