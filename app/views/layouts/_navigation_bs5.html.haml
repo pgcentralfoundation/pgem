@@ -1,6 +1,8 @@
 -# Bootstrap 5 port of _navigation. Not yet ported: the nav_extended conference header,
 -# which only conference/portal pages render, so Devise-era screens do not need it.
-- nav_classes = ['navbar', 'navbar-expand-lg', 'navbar-solid', 'navbar-custom']
+-# On the conference splash page the navbar starts transparent over the banner (osem_bs5.js).
+- nav_classes = ['navbar', 'navbar-expand-lg', 'navbar-custom']
+- nav_classes << (content_for?(:splash_base) ? 'navbar-transparent' : 'navbar-solid')
 - nav_classes << 'fixed-top' if content_for?(:splash_nav) || content_for?(:conferences_nav)
 - controller_scope = controller.class.name.split('::').first
 %nav{ class: nav_classes, role: 'navigation', id: 'site-nav' }

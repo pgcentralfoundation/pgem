@@ -1,11 +1,12 @@
+- content_for :bs5, 'true'
 = content_for :title do
   = @conference.title
   Sponsors
 
 
 = content_for :splash_nav do
-  %li
-    = link_to conference_path(@conference.short_title) do
+  %li.nav-item
+    = link_to conference_path(@conference.short_title), class: 'nav-link' do
       %span.fa.fa-chevron-left
       Back To Conference
 
@@ -15,8 +16,8 @@
       .container
         - unless @conference.sponsorship_info.blank?
           - if @conference.sponsorship_info.description
-            .row.description
-              .col-md-8.col-md-offset-2
+            .row.description.justify-content-center
+              .col-md-8
                 %h3.text-center
                   = markdown(@conference.sponsorship_info.description)
           - if @conference.sponsorship_info.prospectus?
@@ -30,30 +31,29 @@
               /     %span.fa.fa-eye{aria: {hidden: true}}
               /     View
 
-              .col-md-2.col-md-offset-5.form-group
-                = link_to conference_prospectus_path, class: 'btn btn-info btn-block btn-lg' do
+              .col-md-2.offset-md-5.mb-3
+                = link_to conference_prospectus_path, class: 'btn btn-info w-100 btn-lg' do
                   %span.fa.fa-download{aria: {hidden: true}}
                   Download
 
-            .modal.fade{ id: 'modal_viewprospectus' }
+            .modal.fade{ id: 'modal_viewprospectus', tabindex: -1, 'aria-hidden': 'true' }
               .modal-dialog.modal-lg
                 .modal-content
                   .modal-header
-                    %button.close.fa.fa-times{ data: { dismiss: 'modal' } }
-                    .modal-title
+                    .modal-title.fs-5
                       Prospectus
+                    %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
                   .modal-body
                     // = pdfjs_viewer pdf_url: @conference.sponsorship_info.prospectus_url, style: :full
           .row
-            .col-md-2.col-md-offset-5
+            .col-md-2.offset-md-5.d-grid.gap-3
               - if @conference.contact.sponsor_email?
-                = mail_to @conference.contact.sponsor_email, class: 'btn btn-info btn-block btn-lg' do
+                = mail_to @conference.contact.sponsor_email, class: 'btn btn-info btn-lg' do
                   %span.fa.fa-star{aria: {hidden: true}}
                   Sponsorship Email
 
-              %br
               - if @conference.contact.email?
-                = mail_to @conference.contact.email, class: 'btn btn-info btn-block btn-lg' do
+                = mail_to @conference.contact.email, class: 'btn btn-info btn-lg' do
                   %span.fa.fa-users{aria: {hidden: true}}
                   Organizers Email
 
@@ -61,7 +61,7 @@
           .row.text-center
             .h2
               Nothing to show
-            .p
+            %p
               please setup sponsorship information for this conference
 
     - if @conference.sponsorships.any? and @conference.splashpage.include_sponsors

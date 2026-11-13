@@ -1,16 +1,15 @@
 .container
-  .row
-    .col-md-12.text-center
-      %h2
-        Some of our speakers
-  .row.row-centered
-    .col-md-8.col-md-offset-2
+  .text-center
+    %h2
+      Some of our speakers
+  .row.justify-content-center
+    .col-md-8
       %div.slider.speakers
         - @conference.highlighted_speakers.each do |speaker|
-          .container
-            .card.flex-maxheight
-              = image_tag speaker.avatar_url(version: 'xlarge'), class: 'img-responsive img-center'
-              .card-block
+          .px-2
+            .card.h-100
+              = image_tag speaker.avatar_url(version: 'xlarge'), class: 'card-img-top'
+              .card-body
                 %h4
                   %strong
                     = speaker.name

@@ -282,3 +282,23 @@ function params_to_url (day, track) {
   var trackpart = track ? '&' + 'track=' + track : ''
   return day + trackpart
 }
+
+// Splash page navbar: transparent over the banner, solid once scrolled (or while the mobile menu is open).
+$(function () {
+  var $nav = $('#site-nav.navbar-transparent')
+  if (!$nav.length) return
+  var update = function () {
+    $nav.toggleClass('navbar-solid', $(window).scrollTop() > 50 || $('#navbar-main').hasClass('show'))
+  }
+  $(window).on('scroll load', update)
+  $('#navbar-main').on('show.bs.collapse', function () { $nav.addClass('navbar-solid') })
+    .on('hidden.bs.collapse', update)
+  update()
+})
+
+// The mobile copies of splash navbar links (data-close-menu) close the expanded menu, as BS3's
+// data-toggle="collapse" did; BS5 would cancel the link's own click, so do it here instead.
+$(document).on('click', '#splash-nav a[data-close-menu]', function () {
+  var menu = document.getElementById('navbar-main')
+  if (menu && menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide()
+})

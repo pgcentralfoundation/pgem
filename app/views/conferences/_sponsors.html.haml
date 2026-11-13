@@ -1,16 +1,12 @@
 = content_for :splash_nav do
-  %li
-    %a.smoothscroll.hidden-xs{ href: '#sponsors' } Sponsors
-    %a.smoothscroll.visible-xs{ href: '#sponsors', data: {toggle: "collapse", target:".navbar-collapse" }} Sponsors
+  %li.nav-item
+    %a.nav-link.smoothscroll.d-none.d-lg-block{ href: '#sponsors' } Sponsors
+    %a.nav-link.smoothscroll.d-lg-none{ href: '#sponsors', data: { 'close-menu': true } } Sponsors
 
 .container
-  .row.no-gutter
-    .col-md-12
-      %h2.text-center Sponsors
+  %h2.text-center Sponsors
   -if @conference.contact and !@conference.contact.sponsor_email.blank?
-    .row
-      .col-md-12
-        .text-center
-          = link_to "Become a Sponsor!", conference_sponsorships_path(@conference.short_title), class: 'btn btn-lg btn-warning btn-outline btn-cta'
+    .text-center
+      = link_to "Become a Sponsor!", conference_sponsorships_path(@conference.short_title), class: 'btn btn-lg btn-outline-warning btn-cta'
 
   = render 'conferences/sponsors_listing'

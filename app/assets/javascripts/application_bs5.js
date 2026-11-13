@@ -26,4 +26,8 @@
 //= require jquery.prettySocial
 //= require accounting.min
 //= require osem-tickets
+//= require jquery.countdown
+//= require trianglify
+//= require tinycolor
+//= require jquery.slick
 //= require osem_bs5

@@ -1,3 +1,4 @@
+- content_for :bs5, 'true'
 - content_for :head do
   %meta{ property: "og:title", content: @conference.title }
   %meta{ property: "og:site_name", content: (ENV['OSEM_NAME'] || 'OSEM') }
@@ -16,9 +17,9 @@
     #banner
       .container
         .row
-          .col-md-8.col-md-offset-2#header
+          .col-md-8.offset-md-2#header
             .center
-              %h2.text-center.uppercase.bold
+              %h2.text-center
                 - if request.domain=='postgresworld.org'
                   PostgresWorld
                 - else
@@ -26,7 +27,7 @@
 
             .row
               .col-md-4
-                = image_tag(@conference.picture_url, class: 'img-responsive img-center', id: 'splash-logo') if @conference.picture?
+                = image_tag(@conference.picture_url, class: 'img-fluid d-block mx-auto', id: 'splash-logo') if @conference.picture?
               .col-md-8
                 .row
                   .col-lg-7
@@ -34,12 +35,12 @@
                       = @conference.title
                   .col-lg-5.col-md-8
                     - if @conference.registration_open? && @conference.tickets.any?
-                      = link_to "Register", conference_buytickets_path(@conference.short_title), class: "btn btn-primary btn-lg btn-block pull-right", disabled: @conference.registration_limit_exceeded?
+                      = link_to "Register", conference_buytickets_path(@conference.short_title), class: "btn btn-primary btn-lg w-100 mb-2#{' disabled' if @conference.registration_limit_exceeded?}"
                       - if @conference.registration_limit_exceeded?
                         Sorry, no places left
 
                     - if @conference.program.cfp_open? and @conference.splashpage.include_cfp
-                      = link_to "Submit your paper", new_conference_program_proposal_path(@conference.short_title), class: 'btn btn-warning btn-lg btn-block pull-right'
+                      = link_to "Submit your paper", new_conference_program_proposal_path(@conference.short_title), class: 'btn btn-warning btn-lg w-100 mb-2'
                 %p.lead
                   - if @conference.venue
                     = "#{@conference.venue.city} / #{@conference.venue.country_name}"
@@ -51,10 +52,10 @@
       %section#about
         .container
           .row
-            .col-md-8.col-md-offset-2
-              .col-md-2
-                = image_tag('postgresql_logo.png', class: "img-responsive img-rounded", style: "margin-bottom: 10px;")
-              .col-md-8
+            .col-md-8.offset-md-2.d-md-flex.gap-4
+              .flex-shrink-0
+                = image_tag('postgresql_logo.png', class: "img-fluid rounded about-logo", style: "margin-bottom: 10px;")
+              %div
                 %p.lead
                   = @conference.title
                 %p
@@ -109,9 +110,9 @@
       = render 'custom_tags'
 
     = content_for :splash_nav do
-      %li
-        = link_to('About', conference_about_path(@conference.short_title), :class=>"smoothscroll hidden-xs")
-        = link_to('About', conference_about_path(@conference.short_title), :class=>"smoothscroll visible-xs", 'data-target'=>".navbar-collapse", 'data-toggle'=>"collapse")
+      %li.nav-item
+        = link_to('About', conference_about_path(@conference.short_title), class: 'nav-link smoothscroll d-none d-lg-block')
+        = link_to('About', conference_about_path(@conference.short_title), class: 'nav-link smoothscroll d-lg-none', data: { 'close-menu': true })
 
 
 #splash
@@ -150,9 +151,9 @@
         }
 
         $('a.policy').each(function(){
-          let linkdata = $(this).data('target')
+          let linkdata = $(this).data('bs-target')
           if(window.location.hash === linkdata) {
-            $(linkdata).modal()
+            bootstrap.Modal.getOrCreateInstance(document.querySelector(linkdata)).show()
           }
         })
       });

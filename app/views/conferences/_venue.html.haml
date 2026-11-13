@@ -1,7 +1,7 @@
 = content_for :splash_nav do
-  %li
-    %a.smoothscroll.hidden-xs{ href: '#venue' } Venue
-    %a.smoothscroll.visible-xs{ href: '#venue', data: {toggle: "collapse", target:".navbar-collapse" }} Venue
+  %li.nav-item
+    %a.nav-link.smoothscroll.d-none.d-lg-block{ href: '#venue' } Venue
+    %a.nav-link.smoothscroll.d-lg-none{ href: '#venue', data: { 'close-menu': true } } Venue
 -if @conference.venue.location?
   = render '/conferences/venue_map'
 
@@ -9,16 +9,16 @@
   .container
     .row
       .col-md-6
-        .thumbnail#venue-pic
+        .card#venue-pic
           - if @conference.venue.commercial.present? and @conference.venue.commercial.persisted?
             .flexvideo{ id: "resource-content-#{@conference.venue.commercial.id}"}
               = render partial: 'shared/media_item', locals: { commercial: @conference.venue.commercial }
           - elsif @conference.venue.picture?
-            = image_tag @conference.venue.picture.url, alt: @conference.venue.name, class:"img-responsive"
+            = image_tag @conference.venue.picture.url, alt: @conference.venue.name, class: "card-img-top"
           - else
             %p.text-center
               %span.fa.fa-university.fa-5x
-          .caption
+          .card-body
             %h3.text-center
               = @conference.venue.name
             - unless @conference.venue.description.blank?
@@ -30,7 +30,6 @@
           - else
             = "#{@conference.venue.city} / #{@conference.venue.country_name}"
         - if @conference.venue.website
-          %br
           =link_to @conference.venue.name, @conference.venue.website
 
         %address
