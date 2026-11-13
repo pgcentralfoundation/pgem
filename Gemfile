@@ -175,9 +175,6 @@ gem 'caxlsx'
 
 gem 'rubyzip', '>= 1.3.0'
 
-# to make links faster
-gem 'turbolinks'
-
 # for JSON serialization of our API
 gem 'active_model_serializers'
 
