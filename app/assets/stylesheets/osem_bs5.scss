@@ -141,3 +141,20 @@ blockquote > :last-child { margin-bottom: 0; }
 .myrating.glow { background-image: image-url("star-glow.png"); }
 // Optional to-do item on the event tasks tab.
 .todolist-optional .fa { color: var(--bs-warning); }
+
+// Schedule editor: room columns share the full width and wrap when there are many rooms.
+.schedule-rooms { display: flex; flex-wrap: wrap; }
+.schedule-rooms .room-col { flex: 1 1 0; min-width: 7rem; padding: 2px; }
+// Fixed height keeps the slots of all room columns aligned, with or without a capacity line.
+.room-name { font-weight: bold; padding: 8px 10px; margin-top: 30px; border: 1px solid #848484; background-color: #E6E6E6;
+  height: 58px; line-height: 20px; overflow: hidden; }
+// No top border: the slot (or room header) above already draws that line.
+.schedule-room-slot { padding: 2px 3px; border: 1px solid #848484; border-top: 0; line-height: 20px; font-size: 13px; }
+.schedule-event { padding: 2px; border: 1px solid #151515; position: relative; z-index: 1; cursor: move; }
+.schedule-room-slot .schedule-event { margin-top: -23px; opacity: 0.8; }
+// Compact events leave the time label visible and end on the slot's right border line.
+.schedule-room-slot .schedule-event.compact { margin-left: 20%; margin-right: -4px; }
+.schedule-event-text { line-height: 14px; font-size: 12px; }
+.unscheduled-events .schedule-event-delete-button { display: none; }
+.cursor-pointer { cursor: pointer; }
+.cursor-help { cursor: help; }

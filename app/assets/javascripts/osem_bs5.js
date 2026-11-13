@@ -24,6 +24,31 @@ $(document).on('change', 'input.js-switch', function () {
   $.ajax({ url: $switch.attr('url') + this.checked, type: $switch.attr('method'), dataType: 'script' })
 })
 
+// Schedule editor: the "Selected schedule" switch sends the schedule id when on, an empty id when off.
+$(document).on('change', 'input.switch-checkbox-schedule', function () {
+  var url = $(this).attr('url') + (this.checked ? $(this).attr('value') : '')
+  $.ajax({ url: url, type: $(this).attr('method'), dataType: 'json',
+           error: function (data) { showError($.parseJSON(data.responseText).errors) } })
+})
+
+// Schedule editor: the URL hash follows the selected day tab, so reload and back/forward keep it.
+$(function () {
+  var $tabs = $('.schedule-day-tabs')
+  if (!$tabs.length) return
+  var show = function () {
+    var $link = $tabs.find('a[href="' + location.hash + '"]')
+    bootstrap.Tab.getOrCreateInstance(($link.length ? $link : $tabs.find('a').first())[0]).show()
+  }
+  $tabs.on('click', 'a[data-bs-toggle="tab"]', function () { history.pushState(null, null, $(this).attr('href')) })
+  window.addEventListener('popstate', show)
+  if (location.hash) show()
+})
+
+// Bootstrap tooltips for elements marked with data-bs-toggle="tooltip".
+$(function () {
+  $('[data-bs-toggle="tooltip"]').each(function () { bootstrap.Tooltip.getOrCreateInstance(this) })
+})
+
 // Flash messages sent with ajax responses (unobtrusive_flash) rendered as BS5 alerts.
 $(window).on('rails:flash', function (_event, params) {
   var types = { notice: 'info', alert: 'warning', error: 'danger' }

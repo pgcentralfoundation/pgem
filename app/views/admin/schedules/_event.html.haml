@@ -15,9 +15,9 @@
                  event_schedule_id: event_schedule_id, |
                  class: ('compact' if compact_grid) }
   .schedule-event-text{style: "-webkit-line-clamp: #{lines}; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical;", title: "#{event_text}"}
-    %span.cursor-pointer.schedule-event-delete-button.glyphicon.glyphicon-remove{ onclick: "Schedule.remove(\'event-#{event.id}\');" }
+    %span.cursor-pointer.schedule-event-delete-button.fa.fa-times{ onclick: "Schedule.remove(\'event-#{event.id}\');" }
     - if event.state != 'confirmed'
-      %span.glyphicon.glyphicon-exclamation-sign.text-danger.cursor-help{ title: 'this event was cancelled or withdrawn!' }
+      %span.fa.fa-exclamation-circle.text-danger.cursor-help{ title: 'this event was cancelled or withdrawn!' }
     = link_to admin_conference_program_event_path(@conference.short_title, event) do
-      %span.glyphicon.glyphicon-link
+      %span.fa.fa-link
     = event_text

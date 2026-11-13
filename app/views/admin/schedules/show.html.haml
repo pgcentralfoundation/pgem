@@ -1,45 +1,43 @@
+- content_for :bs5, 'true'
 .unobtrusive-flash-container
 
-.row
-  .col-md-12
-    .page-header
-      %h1 Schedule
-      %p.text-muted
-        Create the schedules for the conference
-
-        .btn-group.pull-right
-          - if Integration.has_sched?(@conference)
-            = link_to 'Sync All', sync_all_admin_conference_schedules_path(@conference.short_title), method: :patch, class: 'btn btn-success'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Schedule
+    %p.text-muted.mb-0
+      Create the schedules for the conference
+  - if Integration.has_sched?(@conference)
+    = link_to 'Sync All', sync_all_admin_conference_schedules_path(@conference.short_title), method: :patch, class: 'btn btn-success text-nowrap ms-auto'
 
 - if @rooms.present?
   .row
     .col-md-2
-      Selected schedule
-      = check_box_tag @conference.short_title, @schedule.id, (@schedule.id == @selected_schedule.try(:id)),
-        method: :patch, url: (admin_conference_program_path(@conference.short_title) + '?[program][selected_schedule_id]='),
-        class: 'switch-checkbox-schedule', data: { size: 'small',
-                                          off_color: 'warning',
-                                          on_text: 'Yes',
-                                          off_text: 'No' }
-      .h4
+      .form-check.form-switch.mb-3
+        = check_box_tag @conference.short_title, @schedule.id, (@schedule.id == @selected_schedule.try(:id)),
+          id: 'selected_schedule', role: 'switch',
+          method: :patch, url: (admin_conference_program_path(@conference.short_title) + '?program[selected_schedule_id]='),
+          class: 'form-check-input switch-checkbox-schedule'
+        %label.form-check-label{ for: 'selected_schedule' } Selected schedule
+      %h5
         Unscheduled events
       .unscheduled-events
         - @unscheduled_events.each do |e|
           = render partial: 'event', locals: { event: e, event_schedule_id: nil }
     .col-md-10
-      %ul.nav.nav-tabs
+      %ul.nav.nav-tabs.schedule-day-tabs{ role: 'tablist' }
         - @dates.each do |date|
-          %li{ class: "#{ (@dates.first == date) ? 'active' : '' }"}
-            %a{ href: "##{date}" }
+          %li.nav-item{ role: 'presentation' }
+            %a.nav-link{ href: "##{date}", class: ('active' if @dates.first == date),
+              data: { bs_toggle: 'tab' }, role: 'tab' }
               = date
       .tab-content
         - @dates.each do |date|
-          .tab-pane{ class: "#{ (@dates.first == date) ? 'active' : '' }", id: "#{date}" }
+          .tab-pane{ class: ('active' if @dates.first == date), id: "#{date}", role: 'tabpanel' }
             = render partial: 'day_tab', locals: { date: date }
 - else
-  .h3
+  %h3
     No Rooms!
-    %small
+    %small.text-muted
       = link_to 'Create rooms', admin_conference_venue_rooms_path
       before creating the schedule.
 

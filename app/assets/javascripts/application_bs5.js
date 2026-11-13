@@ -2,6 +2,8 @@
 // vendor/assets/javascripts/bs5 until we switch to the gem. BS3 plugins are not loaded.
 //= require jquery
 //= require jquery_ujs
+//= require jquery-ui/widgets/draggable
+//= require jquery-ui/widgets/droppable
 //= require bs5/bootstrap.bundle
 //= require bs5/jquery.dataTables
 //= require bs5/dataTables.bootstrap5
@@ -20,4 +22,5 @@
 //= require osem_datepickers_bs5
 //= require osem-dashboard
 //= require osem-event-bulkops
+//= require osem-schedule
 //= require osem_bs5
