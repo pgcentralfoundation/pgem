@@ -1,13 +1,12 @@
-.div
-  .col-md-12.table-responsive
-    %table.table.table-hover
-      %thead
-        %tr
-          %th Ticket
-          %th Quantity
-          %th Price
-          %th Total
-      %tbody
+.table-responsive
+  %table.table.table-hover
+    %thead
+      %tr
+        %th Ticket
+        %th Quantity
+        %th Price
+        %th Total
+    %tbody
       - @unpaid_ticket_purchases.each do |ticket|
         %tr
           %td
@@ -27,7 +26,7 @@
               email: current_user.email, currency: @total_amount_to_pay.currency, name: ENV['OSEM_NAME'] || 'OSEM',
               description: "book your tickets", key: @stripe_publishable_key, locale: "auto"}}
     - else
-      .pull-right
+      .text-end.mb-3
         = button_tag(type: 'submit', class: 'btn btn-success btn-lg') do
           Confirm
 
@@ -70,12 +69,12 @@
 - elsif @conference.payment_method.gateway == 'payu'
   = form_tag conference_payments_path do
     - if @total_amount_to_pay.cents > 0
-      .pull-right
+      .text-end.mb-3
         = button_tag(type: 'submit', class: 'btn btn-success btn-lg',  data: {confirm: 'You will be redirected to our payment processor (PayU) to collect your payment information. Are you sure you wish to continue?'}) do
           Pay #{humanized_money_with_symbol @total_amount_to_pay}
     - else
-      .pull-right
+      .text-end.mb-3
         = button_tag(type: 'submit', class: 'btn btn-success btn-lg') do
           Confirm
 
-= link_to '	Edit', conference_tickets_path(@conference.short_title), class: 'btn btn-info btn-lg'
+= link_to 'Edit', conference_tickets_path(@conference.short_title), class: 'btn btn-outline-primary btn-sm mt-3'

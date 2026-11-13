@@ -1,41 +1,32 @@
+- content_for :bs5, 'true'
 .container
-  .row
-    .col-md-12
-      .page-header
-        %h1
-          Registration Complete!
-  .row
-    .col-md-12
-      = "Thank you for registering! Please check your email (#{current_user.email}) for further details"
+  %h1.mb-4
+    Registration Complete!
+  %p
+    = "Thank you for registering! Please check your email (#{current_user.email}) for further details"
   - if @conference.digital?
-    .row
-      .col-md-12
-        .panel.panel-default.products
-          .panel-heading
-            .panel-title
-              .row
-                .col-md-12
-                  Interested in more Postgres Conference content? RSVP for future webinars below
-          .panel-body
-            - ticketed_events = @conference.program.events.where.not(ticket_id: nil)
-            - ticketed_events.each do |event|
-              - unless event.ticket.hidden?
-                .row.product
-                  .col-md-11
-                    %h4
-                      = event.ticket.title
-                    .product-description
-                      %a{ href: '#', data: { toggle: 'modal', target: "#modal_#{event.id}" } }
-                        = event.title
-                  .col-md-1
-                    - if can? :quickbuy, @event
-                      = link_to "RSVP Today", conference_event_quickbuy_path(@conference.short_title, event), :class => "btn btn-xs btn-success pull-right"
+    .card.products
+      .card-header
+        Interested in more Postgres Conference content? RSVP for future webinars below
+      .card-body
+        - ticketed_events = @conference.program.events.where.not(ticket_id: nil)
+        - ticketed_events.each do |event|
+          - unless event.ticket.hidden?
+            .row.product.align-items-start.py-2
+              .col
+                %h4.fs-5
+                  = event.ticket.title
+                .product-description
+                  %a{ href: '#', data: { 'bs-toggle': 'modal', 'bs-target': "#modal_#{event.id}" } }
+                    = event.title
+              .col-auto
+                - if can? :quickbuy, @event
+                  = link_to "RSVP Today", conference_event_quickbuy_path(@conference.short_title, event), class: "btn btn-sm btn-success"
 
-                  .modal.fade{ id: "modal_#{event.id}" }
-                    .modal-dialog
-                      .modal-content
-                        .modal-header
-                          %button.close{ data: { dismiss: 'modal' } }
-                            x
-                        .modal-body
-                          = render partial: 'event_listing', locals: { event: event }
+              .modal.fade{ id: "modal_#{event.id}", tabindex: -1, 'aria-hidden': 'true' }
+                .modal-dialog.modal-lg
+                  .modal-content
+                    .modal-header
+                      %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
+                    .modal-body
+                      = render partial: 'event_listing_bs5', locals: { event: event }

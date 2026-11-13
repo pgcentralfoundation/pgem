@@ -171,3 +171,7 @@ legend + input[type="hidden"] + * { clear: left; }
 
 // Share menu holds icons only: no 10rem dropdown minimum.
 .social-share { --bs-dropdown-min-width: 0; }
+
+// Ticket picker descriptions; speaker photos in the event details modal.
+.products .product-description { font-size: 1rem; }
+.all-speaker-pic { padding: 0 0 10px 10px; }

@@ -1,0 +1,14 @@
+.eventblock{ data: { link: url_for(conference_program_proposal_path(@conference.short_title, event.id)), trackid: event.track.try(:id) } }
+  - event.speakers_ordered.each do |speaker|
+    = image_tag speaker.avatar_url(version: 'medium'), class: "rounded-circle float-end all-speaker-pic", |
+                                      alt: speaker.name, |
+                                      title: speaker.name
+  %h3
+    = event.title
+    %br
+    %small.text-muted
+      = event.subtitle
+  %h4.fs-5
+    presented by #{event.speaker_names}
+
+  = markdown(event.abstract)
