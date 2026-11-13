@@ -1,0 +1,29 @@
+- if ENV['OSEM_ICHAIN_ENABLED'] != 'true'
+  -# Plain links, not visible tabs: only the link to the inactive pane shows.
+  .signin-switch.mb-3{ role: 'tablist' }
+    %a.active{ href: '#signin-email', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with email
+    %a{ href: '#signin', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with password
+  .tab-content
+    #signin.tab-pane.fade{ role: 'tabpanel' }
+      = form_tag(new_user_session_path) do
+        .mb-3
+          %label.form-label{ for: 'user_login' } Email
+          = text_field_tag 'user[login]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
+        .mb-3
+          %label.form-label{ for: 'user_password' } Password
+          = password_field_tag 'user[password]', nil, placeholder: 'Password', class: 'form-control', required: 'required'
+        %p.text-end
+          %button.btn.btn-success Sign in
+
+    #signin-email.tab-pane.fade.show.active{ role: 'tabpanel' }
+      = form_tag(passwordless_user_session_path) do
+        .mb-3
+          %label.form-label{ for: 'passwordless_user_email' } Email
+          = text_field_tag 'passwordless_user[email]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
+        %p.text-end
+          %button.btn.btn-success Proceed
+  = render partial: 'devise/shared/openid'
+  %p.text-end
+    %a.small.btn.btn-outline-secondary.btn-sm{ href: '#devise-help-sign-in', data: { 'bs-toggle': 'collapse' } } Need Help?
+  #devise-help-sign-in.collapse
+    = render partial: 'devise/shared/links'

@@ -44,6 +44,19 @@ $(function () {
   if (location.hash) show()
 })
 
+// Links outside a tab list (.js-show-tab) open the tab whose tab-list link has the same href.
+$(document).on('click', '.js-show-tab', function (event) {
+  var $tab = $('[data-bs-toggle="tab"][href="' + $(this).attr('href') + '"]').first()
+  if (!$tab.length) return
+  event.preventDefault()
+  bootstrap.Tab.getOrCreateInstance($tab[0]).show()
+})
+
+// Bootstrap popovers (data-bs-toggle="popover"), content may be HTML.
+$(function () {
+  $('[data-bs-toggle="popover"]').each(function () { bootstrap.Popover.getOrCreateInstance(this, { html: true }) })
+})
+
 // Bootstrap tooltips for elements marked with data-bs-toggle="tooltip".
 $(function () {
   $('[data-bs-toggle="tooltip"]').each(function () { bootstrap.Tooltip.getOrCreateInstance(this) })

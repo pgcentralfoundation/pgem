@@ -158,3 +158,7 @@ blockquote > :last-child { margin-bottom: 0; }
 .unscheduled-events .schedule-event-delete-button { display: none; }
 .cursor-pointer { cursor: pointer; }
 .cursor-help { cursor: help; }
+
+// BS5 clears its floated legend via `legend + *`; simple_form puts a hidden input there for
+// radio/checkbox collections, so the first item would sit beside the legend.
+legend + input[type="hidden"] + * { clear: left; }

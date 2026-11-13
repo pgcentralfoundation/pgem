@@ -25,6 +25,12 @@ module ApplicationHelper
     simple_form_for(record, options, &block)
   end
 
+  # simple_fields_for with the BS5 wrappers, for fields nested in a simple_form_bs5_for form.
+  def simple_fields_bs5_for(record, options = {}, &block)
+    options = options.merge(wrapper: :bs5_vertical_form, wrapper_mappings: BS5_WRAPPER_MAPPINGS)
+    simple_fields_for(record, options, &block)
+  end
+
   ##
   # Checks if the voting has already started, or if it has already ended
   #
@@ -89,15 +95,16 @@ module ApplicationHelper
 
   def event_progress_color(progress)
     progress = progress.to_i
-    if progress == 100
-      'progress-bar-success'
-    elsif progress >= 85
-      'progress-bar-info'
-    elsif progress >= 71
-      'progress-bar-warning'
-    else
-      'progress-bar-danger'
-    end
+    color = if progress == 100
+              'success'
+            elsif progress >= 85
+              'info'
+            elsif progress >= 71
+              'warning'
+            else
+              'danger'
+            end
+    bs5? ? "bg-#{color}" : "progress-bar-#{color}"
   end
 
   def target_progress_color(progress)

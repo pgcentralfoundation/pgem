@@ -1,5 +1,18 @@
 %footer.footer.mt-auto.py-2.border-top
   .container.text-center
+    - if @conference && @conference.policies.any?
+      .policy.mb-1
+        - @conference.policies.each do |policy|
+          %a.policy.mx-2{ href: '#', data: { 'bs-toggle': 'modal', 'bs-target': "##{policy.code}" } }= policy.title
+      - @conference.policies.each do |policy|
+        .modal.fade{ id: policy.code, tabindex: -1, 'aria-labelledby': "#{policy.code}-title", 'aria-hidden': 'true' }
+          .modal-dialog.modal-lg.modal-dialog-scrollable
+            .modal-content.text-start
+              .modal-header
+                %h3.modal-title.fs-5{ id: "#{policy.code}-title" }= policy.title
+                %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
+              .modal-body
+                = markdown(policy.description)
     %small
       This tool is
       = link_to 'free software,', 'http://www.gnu.org/philosophy/free-sw.html'

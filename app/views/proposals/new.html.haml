@@ -1,3 +1,4 @@
+- content_for :bs5, 'true'
 :javascript
   var submitInvisibleRecaptchaForm = function () {
     document.getElementById("new_event").submit();
@@ -11,34 +12,25 @@
   }
 
 .container
-  .row
-    .col-md-12
-      .page-header
-        %h1 New Proposal
-  .row
-    .col-md-12
-      = render partial: 'encouragement_text'
-      %br
-  .row
+  %h1.mb-4 New Proposal
+  = render partial: 'encouragement_text'
+  .row.mt-4
     .col-md-8
       - unless current_user
-        %legend{style: 'padding-bottom: 5px'}
-          %span
-            =link_to('#signup', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab') do
-              Create Account
-          %span.pull-right#account-already
+        -# Tab links switch between the sign-up pane (with the proposal form) and the sign-in pane.
+        .d-flex.flex-wrap.justify-content-between.align-items-center.gap-2.border-bottom.pb-2.mb-3{ role: 'tablist' }
+          = link_to 'Create Account', '#signup', class: 'fs-5 active', role: 'tab', 'aria-controls' => 'signup', 'data-bs-toggle' => 'tab'
+          %span#account-already
             Already have an account?
-            =link_to('#signin-form', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab', 'class' => 'btn btn-warning btn-outline btn-sm') do
-              Sign In!
+            = link_to 'Sign In!', '#signin-form', role: 'tab', 'aria-controls' => 'signin-form', 'data-bs-toggle' => 'tab', class: 'btn btn-outline-warning btn-sm'
       .tab-content
-        .tab-pane.active{role: 'tabpanel', id: 'signup'}
+        #signup.tab-pane.show.active{ role: 'tabpanel' }
           %p.text-muted
             Thank you for participating in our call for papers. If you do not have an account please fill in the information below, otherwise please
-            =link_to('#signin-form', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab') do
-              sign in
-          = simple_form_for(@event, url: @url) do |f|
+            = link_to 'sign in', '#signin-form', class: 'js-show-tab'
+          = simple_form_bs5_for(@event, url: @url) do |f|
 
-            = render partial: 'devise/shared/sign_up_form_embedded'
+            = render partial: 'devise/shared/sign_up_form_embedded_bs5'
 
             %fieldset.inputs
               %legend
@@ -59,13 +51,12 @@
                   include_blank: false, label: 'Language', input_html: { class: 'select-help-toggle' }
 
               - @program.event_types.each do |event_type|
-                %span{ class: 'help-block event_event_type_id collapse', id: "#{event_type.id}-help" }
+                %div{ class: 'form-text mb-3 event_event_type_id collapse', id: "#{event_type.id}-help" }
                   = event_type.description
 
               = f.input :abstract, required: true, input_html: { rows: 5, data: { provide: 'markdown-editable' } },
                 hint: markdown_hint(link_to('Tips to improve your presentations.', 'http://blog.hubspot.com/blog/tabid/6307/bid/5975/10-Rules-to-Instantly-Improve-Your-Presentations.aspx'))
 
-              = f.input :document, label: 'Presentation Slides', hint: "Upload PDF file containing the slides for your presentation"
               %p
                 You have used
                 %span#abstract-count #{@event.abstract_word_count}
@@ -77,6 +68,8 @@
                   250
                 words.
 
+              = f.input :document, label: 'Presentation Slides', hint: "Upload PDF file containing the slides for your presentation"
+
               - unless !current_user
                 - if current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference }
                   = f.input :require_registration, label: 'Require participants to register to your event'
@@ -86,21 +79,21 @@
                 checked: false,
                 label: 'My role in this proposal'
 
-              %p.text-right
-                = link_to '#description',  'data-toggle' => 'collapse', id: 'description_link' do
+              %p.text-end
+                = link_to '#description', 'data-bs-toggle' => 'collapse', id: 'description_link' do
                   Do you require something special?
               .collapse#description
                 = f.input :description, input_html: { rows: 5 }, label: 'Requirements', placeholder: 'Eg. Whiteboard, printer, or something like that.'
 
-            %p.text-right
+            %p.text-end
               - unless current_user
-                = button_tag(type: 'button', id: 'submit-proposal-btn', class: 'btn btn-success') do
+                = button_tag(type: 'button', id: 'submit-proposal-btn', class: 'btn btn-primary') do
                   Create Proposal
                 = invisible_recaptcha_tags ui: :invisible, callback: 'submitInvisibleRecaptchaForm'
                 :javascript
                   recapchaAttach();
               - else
-                = f.submit 'Create Proposal', class: 'btn btn-success'
+                = f.submit 'Create Proposal', class: 'btn btn-primary'
 
-        .tab-pane{role: 'tabpanel', id: 'signin-form'}
-          = render partial: 'devise/shared/sign_in_form_embedded'
+        #signin-form.tab-pane{ role: 'tabpanel' }
+          = render partial: 'devise/shared/sign_in_form_embedded_bs5'
