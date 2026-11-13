@@ -23,4 +23,5 @@
 //= require osem-dashboard
 //= require osem-event-bulkops
 //= require osem-schedule
+//= require jquery.prettySocial
 //= require osem_bs5

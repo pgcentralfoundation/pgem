@@ -1,22 +1,21 @@
-
-.col-md-1
+.d-flex.flex-wrap.align-items-center.gap-3.mb-3
   %b Rate this talk
-.col-md-11
   - if @program.voting_period?
-    - @program.rating.times do |counter|
-      - if @event.voted?(current_user) && @event.user_rating(current_user) == counter+1
-        = link_to "", vote_conference_program_proposal_path(@conference.short_title, @event, :rating => counter+1), :remote => true, :id =>"label#{counter+1}", :class => "myrating", :voted => true
-      - else
-        = link_to "", vote_conference_program_proposal_path(@conference.short_title, @event, :rating => counter+1), :remote => true, :id =>"label#{counter+1}", :class => "myrating"
-    %br
+    %span.d-inline-flex
+      - @program.rating.times do |counter|
+        - if @event.voted?(current_user) && @event.user_rating(current_user) == counter+1
+          = link_to "", vote_conference_program_proposal_path(@conference.short_title, @event, :rating => counter+1), :remote => true, :id =>"label#{counter+1}", :class => "myrating", :voted => true
+        - else
+          = link_to "", vote_conference_program_proposal_path(@conference.short_title, @event, :rating => counter+1), :remote => true, :id =>"label#{counter+1}", :class => "myrating"
   - else
-    - @conference.program.rating.times do |counter|
-      - if @event.voted?(current_user) && @event.user_rating(current_user) == counter+1
-        = label_tag "label#{counter+1}", '', class: 'othersrating', voted: true
-        = javascript_tag "$('label[voted=true]').prevAll().addBack().addClass('bright');"
-      - else
-        = label_tag "label#{counter+1}", '', class: 'othersrating'
-    (#{voting_open_or_close(@program)})
+    %span.d-inline-flex
+      - @conference.program.rating.times do |counter|
+        - if @event.voted?(current_user) && @event.user_rating(current_user) == counter+1
+          = label_tag "label#{counter+1}", '', class: 'othersrating', voted: true
+          = javascript_tag "$('label[voted=true]').prevAll().addBack().addClass('bright');"
+        - else
+          = label_tag "label#{counter+1}", '', class: 'othersrating'
+    %span.text-muted (#{voting_open_or_close(@program)})
 
 :javascript
   $(function () {

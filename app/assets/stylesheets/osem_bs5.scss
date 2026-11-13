@@ -162,3 +162,12 @@ blockquote > :last-child { margin-bottom: 0; }
 // BS5 clears its floated legend via `legend + *`; simple_form puts a hidden input there for
 // radio/checkbox collections, so the first item would sit beside the legend.
 legend + input[type="hidden"] + * { clear: left; }
+
+// Public proposal page: spacing between speakers and their biographies.
+.speakerinfo { margin-top: 20px; }
+.speakerbio { margin-top: 10px; }
+// Empty values (e.g. no language) keep their row height.
+#proposal-info dd { min-height: 1.5rem; }
+
+// Share menu holds icons only: no 10rem dropdown minimum.
+.social-share { --bs-dropdown-min-width: 0; }
