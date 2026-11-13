@@ -1,37 +1,32 @@
-.row
-  .col-md-8.col-md-offset-2.col-xs-10.col-xs-offset-1
-    .panel.panel-default.conference-panel{class: "#{conference_class}"}
-      .panel-heading
-        .row
+.row.justify-content-center.mb-4
+  .col-11.col-md-8
+    .card.conference-panel{class: "#{conference_class}"}
+      .card-header
+        .row.align-items-center
           .col-md-9
             %h3
               = conference.title
-            %p.leads
+            %p.mb-0
               = date_string(conference.start_date, conference.end_date)
               - if conference.venue
                 = "#{conference.venue.city}/#{conference.venue.country_name}"
 
           .col-md-3
             - if conference.registration_open? && !conference.user_registered?(current_user)
-              = link_to "Register", conference_buytickets_path(conference.short_title), class: "btn btn-success btn-lg btn-block btn-cta pull-right", disabled: conference.registration_limit_exceeded?
+              = link_to "Register", conference_buytickets_path(conference.short_title), class: "btn btn-success btn-lg w-100 btn-cta#{' disabled' if conference.registration_limit_exceeded?}"
               - if conference.registration_limit_exceeded?
                 Sorry, no places left
-      .panel-body
+      .card-body
         .row
           .col-md-4
-            = image_tag(conference.picture_url, class: 'img-responsive center-block') if conference.picture?
+            = image_tag(conference.picture_url, class: 'img-fluid d-block mx-auto') if conference.picture?
           .col-md-8
             - unless conference.description.blank?
-              %p
-                = markdown(conference.description)
-        .row
-          .col-md-2.col-xs-12
+              = markdown(conference.description)
+        .row.g-2.align-items-center
+          .col-md-2
             - if conference.splashpage
               - if conference.splashpage.include_sponsors && !conference.ended?
-                = link_to "Sponsor!", conference_sponsorships_path(conference.short_title), :class =>"btn btn-warning btn-block pull-left"
-          .col-md-10.col-xs-12
-            .btn-group.pull-right.hidden-xs
-              = render partial: 'conference_button_bar', locals: { conference: conference }
-
-            .btn-group-vertical.visible-xs
-              = render partial: 'conference_button_bar', locals: { conference: conference }
+                = link_to "Sponsor!", conference_sponsorships_path(conference.short_title), class: "btn btn-warning w-100"
+          .col-md-10.d-flex.justify-content-md-end
+            = render partial: 'conference_button_bar', locals: { conference: conference }

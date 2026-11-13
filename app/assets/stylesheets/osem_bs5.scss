@@ -329,3 +329,39 @@ body.user-profile {
 }
 // Event links on the light event cells of the signage grid.
 #sign a.unstyled-link { text-decoration: none; color: #333; }
+
+// Conference index (conferences#index): full-width sections under the fixed navbar.
+#content:has(> .conferences) { padding-top: 0; padding-bottom: 0; }
+.conferences {
+  .section-title { font-weight: 300; color: #333; margin-bottom: 20px; }
+  section { padding-top: 60px; padding-bottom: 60px; color: #21313a; }
+  section.recent { background-color: #F9F9F9; }
+  section.archive { background-color: #F2F2F2; }
+
+  .conference-panel { box-shadow: 0 2px 5px 0 rgba(0,0,0,.16), 0 2px 5px 0 rgba(0,0,0,.23); border: none; border-radius: 6px; }
+  .conference-panel .card-header { color: #fff; h3 { margin: 0; } }
+  .conference-panel .card-body { color: #333; }
+  .conference-panel .btn-cta { font-size: 26px; }
+  .conference-upcoming .card-header { background-color: #283593; }
+  .conference-recent .card-header { background-color: #5c6bc0; }
+  .conference-archive .card-header { background-color: #757575; }
+
+  section.active {
+    background-color: #607d8b; padding-top: 100px; padding-bottom: 80px;
+    .conf-nav {
+      padding-bottom: 20px;
+      .nav-link { color: #fff; border-radius: 0; }
+      .nav-link:hover { background-color: #546e7a; }
+      .nav-link.active { font-weight: 800; background-color: #455a64; text-decoration: underline; }
+    }
+    .register { padding-top: 15px; }
+    .conference-panel-alt {
+      border: none; border-radius: 0; box-shadow: 0 10px 20px 1px rgba(0,0,0,.35);
+      .logo { padding-top: 20px; }
+      .rightblock { p, h1, h2, h3 { color: #424242; } h1 { font-size: 2.25rem; } .description p { font-size: 17px; } }
+      @include media-breakpoint-up(md) { .rightblock h1 { font-size: 50px; } }
+      .grey { background-color: #eceff1; }
+      .padded { padding-top: 15px; padding-bottom: 15px; }
+    }
+  }
+}

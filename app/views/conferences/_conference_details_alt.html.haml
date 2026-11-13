@@ -1,11 +1,11 @@
-%div.col-md-8.col-md-offset-2.col-xs-10.col-xs-offset-1.conf-container
-  .panel.panel-default.conference-panel-alt
-    .panel-body
-      .row.equal
+.row.justify-content-center
+  .col-11.col-md-8.conf-container
+    .card.conference-panel-alt.overflow-hidden
+      .row.g-0
         .col-md-4.leftblock{style: "background-color: #{conference.color}"}
-          = image_tag(conference.picture_url, class: 'img-responsive center-block logo') if conference.picture?
+          = image_tag(conference.picture_url, class: 'img-fluid d-block mx-auto logo') if conference.picture?
 
-        .col-md-8.rightblock.grey
+        .col-md-8.rightblock.grey.p-3
           .row
             .col-md-9
               %h1
@@ -20,29 +20,17 @@
 
             .col-md-3.register
               - if conference.registration_open? && conference.tickets.any?
-                = link_to "Register", conference_buytickets_path(conference.short_title), class: "btn btn-primary btn-lg btn-block btn-cta pull-right", disabled: conference.registration_limit_exceeded?
+                = link_to "Register", conference_buytickets_path(conference.short_title), class: "btn btn-primary btn-lg w-100 btn-cta#{' disabled' if conference.registration_limit_exceeded?}"
                 - if conference.registration_limit_exceeded?
                   Sorry, no places left
-          .row.description
-            .col-md-12
-              - unless conference.description.blank?
-                = markdown(conference.description)
-          .row.h5
+          .description
+            - unless conference.description.blank?
+              = markdown(conference.description)
 
-      .row{style: "background-color: #{conference.color}"}
-        .col-md-4.visible-xs.grey
+      .row.g-0{style: "background-color: #{conference.color}"}
+        .col-md-4.padded.px-2
           - if conference.splashpage
             - if conference.splashpage.include_sponsors && !conference.ended?
-              = link_to "Become a sponsor!", conference_sponsorships_path(conference.short_title), class: 'btn btn-warning btn-block'
-        .col-md-4.hidden-xs.padded
-          - if conference.splashpage
-            - if conference.splashpage.include_sponsors && !conference.ended?
-              = link_to "Become a sponsor!", conference_sponsorships_path(conference.short_title), class: 'btn btn-warning btn-block'
-        .col-md-8.grey.padded
-          .btn-group.pull-right.hidden-xs
-            = render partial: 'conference_button_bar', locals: { conference: conference }
-
-          .btn-group-vertical.visible-xs
-            = render partial: 'conference_button_bar', locals: { conference: conference }
-
-
+              = link_to "Become a sponsor!", conference_sponsorships_path(conference.short_title), class: 'btn btn-warning w-100'
+        .col-md-8.grey.padded.px-2.d-flex.justify-content-md-end
+          = render partial: 'conference_button_bar', locals: { conference: conference }
