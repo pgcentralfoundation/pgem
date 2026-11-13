@@ -1,0 +1,9 @@
+.container-fluid
+  .row
+    .col-md-auto.portal-sidebar-col
+      = render 'layouts/portal_sidebar_bs5'
+    .col-md.portal-content
+      #messages
+        = render 'layouts/messages_bs5'
+      #content
+        = yield

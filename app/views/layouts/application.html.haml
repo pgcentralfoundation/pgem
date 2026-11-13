@@ -42,7 +42,7 @@
     - if controller.class.name.split("::").first=="Admin"
       = render(bs5? ? 'layouts/admin_bs5' : 'layouts/admin')
     - elsif controller.class.name.split("::").first=="Portal"
-      = render 'layouts/portal'
+      = render(bs5? ? 'layouts/portal_bs5' : 'layouts/portal')
     - else
       - unless content_for? :splash_nav
         #messages
