@@ -1,6 +1,4 @@
 class Sponsor < ActiveRecord::Base
-  rolify
-
   has_many :sponsorships
   has_many :sponsorship_events
   has_many :campaigns

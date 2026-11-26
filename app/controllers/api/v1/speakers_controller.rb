@@ -17,7 +17,7 @@ module Api
         end
 
         users = users.where(event_users: {event_role: :speaker}).distinct
-        render json: users, each_serializer: SpeakerSerializer, callback: params['callback']
+        render json: users, each_serializer: SpeakerSerializer, callback: params['callback'], root: 'speakers'
       end
     end
   end

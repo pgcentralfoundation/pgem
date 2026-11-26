@@ -19,7 +19,7 @@
             = f.input :postalcode
             = f.input :city
             = f.input :state
-            = f.input :country
+            = f.input :country, include_blank: true
             = f.input :latitude
             = f.input :longitude
           - if @venue.picture?
