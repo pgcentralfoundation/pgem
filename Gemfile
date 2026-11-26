@@ -1,10 +1,5 @@
 source 'https://rubygems.org'
 
-# rails-assets requires >= 1.8.4
-if Gem::Version.new(Bundler::VERSION) < Gem::Version.new('1.8.4')
-  abort "Bundler version >= 1.8.4 is required"
-end
-
 # as web framework
 gem 'rails', '~> 8.1'
 
@@ -110,24 +105,6 @@ gem 'soft_deletion'
 
 #for automated RSS blog impoprt
 gem 'feedjira', '~> 3.2.5'
-
-# frontend javascripts
-source 'https://rails-assets.org' do
-  gem 'rails-assets-jquery', :source => 'https://rails-assets.org/'
-  # for placeholder images
-  gem 'rails-assets-holderjs'
-  # for formating dates
-  gem 'rails-assets-date.format'
-  # as color picker
-  gem 'rails-assets-spectrum'
-  # for color manipulation
-  gem 'rails-assets-tinycolor'
-  # for drawing triangle backgrounds
-  gem 'rails-assets-trianglify'
-  # for scroll way points
-  gem 'rails-assets-waypoints'
-  gem 'rails-assets-chartjs'
-end
 
 # datatables server-side processing
 gem 'ajax-datatables-rails'

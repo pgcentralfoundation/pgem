@@ -19,19 +19,6 @@ GIT
       validated_object (~> 2.0.2)
 
 GEM
-  remote: https://rails-assets.org/
-  specs:
-    rails-assets-chartjs (4.4.7)
-    rails-assets-date.format (1.2.3)
-    rails-assets-holderjs (2.9.6)
-    rails-assets-jquery (3.7.1)
-    rails-assets-spectrum (1.8.0)
-      rails-assets-jquery (>= 1.7.2)
-    rails-assets-tinycolor (1.6.0)
-    rails-assets-trianglify (1.2.0)
-    rails-assets-waypoints (4.0.1)
-
-GEM
   remote: https://rubygems.org/
   specs:
     action_text-trix (2.1.19)
@@ -980,14 +967,6 @@ DEPENDENCIES
   pry
   puma
   rails (~> 8.1)
-  rails-assets-chartjs!
-  rails-assets-date.format!
-  rails-assets-holderjs!
-  rails-assets-jquery!
-  rails-assets-spectrum!
-  rails-assets-tinycolor!
-  rails-assets-trianglify!
-  rails-assets-waypoints!
   rails-controller-testing
   rails-i18n
   rails-observers
