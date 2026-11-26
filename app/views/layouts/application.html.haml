@@ -38,8 +38,6 @@
     -# Admin area
     - if controller.class.name.split("::").first=="Admin"
       = render 'layouts/admin'
-    - elsif controller.class.name.split("::").first=="Portal"
-      = render 'layouts/portal'
     - else
       - unless content_for? :splash_nav
         #messages

@@ -115,10 +115,6 @@ class Ability
     can :leave_feedback, Event do |event|
       true
     end
-
-    can :access, Portal
-    can [:show, :edit, :update], Sponsor
-    can [:show], Code
   end
 
   # Abilities for signed in users with roles

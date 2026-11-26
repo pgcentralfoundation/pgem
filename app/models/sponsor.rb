@@ -1,11 +1,7 @@
 class Sponsor < ActiveRecord::Base
   rolify
 
-  has_and_belongs_to_many :users
-
   has_many :sponsorships
-  has_many :sponsors_users
-  has_many :users, through: :sponsors_users, dependent: :destroy
   has_many :sponsorship_events
   has_many :campaigns
 

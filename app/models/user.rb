@@ -63,9 +63,6 @@ class User < ActiveRecord::Base
   has_many :subscriptions, dependent: :destroy
   accepts_nested_attributes_for :roles
 
-  has_one :sponsors_user, dependent: :destroy
-  has_one :sponsor, through: :sponsors_user
-
   scope :admin, -> { where(is_admin: true) }
   scope :speakers_only, -> { joins(:event_users).where("event_users.event_role in ('submitter', 'speaker')").distinct }
   validates :email, presence: true

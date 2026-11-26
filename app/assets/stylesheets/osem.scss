@@ -183,23 +183,6 @@ body.user-profile {
   }
 }
 
-.portal-sidebar-col { background-color: #336691; }
-@include media-breakpoint-up(md) { .portal-sidebar-col { width: 14rem; min-height: calc(100vh - 51px); } }
-.portal-sidebar .nav-link { color: #fff; padding: 0.25rem 0.5rem; }
-.portal-sidebar a.nav-link:hover, .portal-sidebar a.nav-link:focus { text-decoration: underline; }
-.portal-content { min-width: 0; }
-.portal-content #content { padding: 1rem; }
-
-.calendar-title { font-size: 18px; font-weight: 500; }
-.simple-calendar {
-  .calendar-heading { display: flex; align-items: center; gap: 0.5rem; }
-  td { height: 5rem; }
-  .day { background: #527FA4; color: #fff; }
-  .today { background: #346690; color: #fff; }
-  .prev-month, .next-month { background: #1C5380; color: #fff; }
-  .has-events { background: #052D4E; }
-}
-
 #program {
   .date-content { border-bottom: 1px solid #6E6E6E; margin-top: 30px; margin-bottom: 1rem; }
   .date-title { font-size: 23px; font-weight: bold; padding-bottom: 2px; }

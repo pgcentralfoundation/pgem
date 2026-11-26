@@ -14,6 +14,5 @@
       = image_tag f.object.picture.thumb.url if f.object.picture?
       = f.input :picture
       = f.input :website_url
-      = f.association :users, as: :select, hint: 'The user that can manage this sponsor', collection: @users || User.all
       %p.text-end
         = f.button :submit, class: 'btn btn-primary'

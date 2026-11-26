@@ -232,9 +232,6 @@ gem 'schema_dot_org', git: 'https://github.com/eug3nix/schema-dot-org', branch: 
 # for readable propopsal urls
 gem 'friendly_id', '~> 5.4.2'
 
-# for calendars
-gem 'simple_calendar', "~> 2.4.3"
-
 #for carousel
 gem 'jquery-slick-rails'
 

@@ -1,9 +1,0 @@
-%h1.pb-3.mb-4.border-bottom
-  %span.fa.fa-tachometer
-  Dashboard for #{@conference.title}
-.row.g-4
-  .col-lg-5
-    = render partial: 'information'
-  .col-lg-5
-    = render partial: 'todo_list', locals: { sponsorship_progress: @sponsorship_progress,
-                                             conference: @conference }
