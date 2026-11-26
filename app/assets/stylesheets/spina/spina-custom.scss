@@ -2,8 +2,6 @@
  *= require bootstrap
 */
 
-// The theme's rem values assume Bootstrap 5's 16px root; Bootstrap 3 sizes in px, so on pages
-// still on BS3 only the theme is affected. spina-custom-bs5 imports this file onto BS5.
 html { font-size: 16px; }
 
 @import 'newsite';
@@ -645,8 +643,6 @@ $radius-pill: 999px;
   }
 }
 
-// Meetup carousel arrows (Fork Awesome; BS3's Glyphicon font never loaded): centred in the
-// controls the way BS3 centres .glyphicon-chevron-left/right.
 .meetup-carousel .carousel-control .fa-chevron-left,
 .meetup-carousel .carousel-control .fa-chevron-right {
   position: absolute; top: 50%; z-index: 5; display: inline-block; margin-top: -10px; font-size: 20px;

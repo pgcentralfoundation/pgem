@@ -1,4 +1,3 @@
-// Bootstrap 3's alert-variant, kept local so the theme works on both Bootstrap 3 and 5.
 @mixin alert-variant($background, $border, $text-color) {
   color: $text-color;
   background-color: $background;

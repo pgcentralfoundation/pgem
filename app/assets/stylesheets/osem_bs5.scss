@@ -1,7 +1,3 @@
-// App-level styles for Bootstrap 5 screens. Port rules from the BS3 osem*.scss
-// files here only as migrated screens need them.
-
-// BS3 build used a fluid 90%-wide .container with 15px gutters; keep that look.
 .container { width: 90%; max-width: none; padding-left: 15px; padding-right: 15px; }
 
 #content { padding-top: 2rem; padding-bottom: 2rem; }
@@ -10,7 +6,6 @@
   padding: 0;
   background-color: #fcfcfc;
   box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.17);
-  // Stretch (not center) so links fill the navbar height and hover has no gaps.
   > .container, .navbar-collapse { align-items: stretch; }
   .navbar-nav .nav-item { display: flex; }
   .navbar-nav .nav-link { display: flex; align-items: center; gap: 0.25rem; }
@@ -28,30 +23,22 @@
 
 .userpic img { border-radius: 50%; }
 
-// Album-style card images: fixed height, cropped to fill.
 .card-img-cover { width: 100%; height: 225px; object-fit: cover; }
 
-// Revision history actions: fixed button widths so rows line up with or without a dropdown.
 .show-changeset.changelog-btn { width: 7.5rem; }
 .changelog-revert { width: 5rem; }
-// Reserved ID column width so it does not shift between table pages.
 .id-col { width: 4rem; min-width: 4rem; }
-// Users table: fixed layout so column widths do not change between pages.
 .datatable-users { table-layout: fixed; overflow-wrap: anywhere; }
 .datatable-users .confirmed-col { width: 8rem; }
 .datatable-users .actions-col { width: 10rem; }
 
-// Average-rating stars in lists (images are shared with the BS3 stylesheets).
 .avgrating { background: image-url("star.png") 0 0; margin-right: -2px; width: 24px; height: 24px; display: inline-block; }
 .avgrating.bright { background-image: image-url("star-bright.png"); }
 
-// Attribute tables: the label column is only as wide as its longest label.
 .attr-label { width: 1%; min-width: 12rem; white-space: nowrap; padding-right: 2rem; }
 
-// DataTables paging buttons wrap on narrow screens instead of widening the page.
 .dataTables_wrapper .pagination { flex-wrap: wrap; }
 
-// Markdown quotes (editor preview and rendered text); Bootstrap 5 resets blockquote to plain text.
 blockquote {
   margin: 0 0 1rem;
   padding: 0.25rem 1rem;
@@ -60,126 +47,91 @@ blockquote {
 }
 blockquote > :last-child { margin-bottom: 0; }
 
-// One hover surface across the app: table rows use the same grey as sidebar links.
 .table-hover { --bs-table-hover-bg: var(--bs-secondary-bg); }
 
-// Sidebar surface matches the navbar background.
 .admin-sidebar-col { background-color: #fcfcfc; }
-// Fixed-width sidebar from md up (below md it stacks full width); content takes the rest.
 @include media-breakpoint-up(md) { .admin-sidebar-col { width: 18rem; } }
 .admin-content { min-width: 0; }
 .admin-content #content { padding: 1rem; }
 
 @mixin sidebar-icon { font-size: 1.25em; width: 1.5em; text-align: center; margin-right: 0.25rem; }
 
-// Conference switcher at the top of the admin sidebar; icon matches the parent links below it.
 .admin-sidebar-toggle .fa { @include sidebar-icon; flex-shrink: 0; }
-// Long conference names shrink with an ellipsis; the caret (::after) stays visible.
 .admin-sidebar-toggle::after { flex-shrink: 0; }
 
-// Admin sidebar hierarchy: bold iconed parents, lighter smaller children.
 .admin-sidebar {
-  // Nested .nav lists redeclare these variables, so set them on both levels.
   &, .nav {
     --bs-nav-link-color: var(--bs-body-color);
     --bs-nav-link-hover-color: var(--bs-emphasis-color);
   }
   > .nav-item > .nav-link { font-weight: 600; }
-  // Same subtle hover surface for parent and child links (no layout shift, keyboard focus inherits it).
   a.nav-link:hover:not(.active), a.nav-link:focus-visible:not(.active) { background-color: var(--bs-secondary-bg); }
   > .nav-item > .nav-link .fa { @include sidebar-icon; }
-  // Active child: blue text only, no pill.
   .nav .nav-link.active { background-color: transparent; color: var(--bs-link-color); }
   .nav .nav-link { font-size: 0.875rem; font-weight: 400; padding-top: 0.25rem; padding-bottom: 0.25rem;
-    // Line child text up with parent text: nav-link padding + icon box (1.5 x 1.25em) + icon margin and word space.
     padding-left: calc(var(--bs-nav-link-padding-x) + 1.875rem + 0.5rem); }
 }
 
-// Tab triggers styled as plain links: hide the one for the pane already shown.
 .signin-switch > .active { display: none; }
 
-// Conference dashboard to-do list: status icon, struck-through when done.
 .todolist-missing .fa { color: var(--bs-danger); }
 .todolist-ok { text-decoration: line-through; }
 .todolist-ok .fa { color: var(--bs-success); }
 .list-group-item > .fa { width: 1.25em; }
 .doughnut-wrapper { position: relative; }
 
-// Conference toggles under the dashboard line charts: wrap in a row instead of one per line.
 .conferenceCheckboxes { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: 0.25rem; font-size: 0.875rem; }
 
-// Dashboard stat icons: three quarters of the number's size.
 .stat-icon { font-size: 75%; }
 
-// Comments page: space between comment groups and after each comment.
 .card-body .notifications { padding-bottom: 20px; }
 .card-body .notifications p { padding-bottom: 20px; }
 
-// Responsive 16:9 box for embedded commercials (video/slides iframes fill it).
 .flexvideo { position: relative; padding-bottom: 56.25%; padding-top: 25px; height: 0; }
 .flexvideo iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
-// Events table: capped dropdown labels (the caret stays visible) and highlighted selected rows.
 .event-dropdown-toggle { display: inline-flex; align-items: center; max-width: 6.5rem; padding-left: 0; padding-right: 0.25rem; }
 .event-dropdown-toggle > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .datatable-events { --dt-row-selected: 255, 243, 215; --dt-row-selected-text: 33, 37, 41; --dt-row-selected-link: 13, 110, 253; }
-// Dense events table: smaller type so the 12 columns fit; titles keep a readable minimum width.
 .datatable-events { font-size: 0.875rem; }
 .datatable-events td:nth-child(3) { min-width: 11rem; }
-// DataTables reserves 26px per header for the sort arrows; 12 columns cannot afford that.
 .datatable-events thead th { padding-right: 1.1rem; }
 .datatable-events th:first-child, .datatable-events td:first-child { width: 2rem; padding-left: 0.5rem; padding-right: 0.25rem; }
-// DataTables rows use negative margins that would make the scroll container overflow by 12px.
 .events-table-wrap .dataTables_wrapper > .row { margin-left: 0; margin-right: 0; }
 .events-table-wrap .dataTables_wrapper > .row > * { padding-left: 0; padding-right: 0; }
-// Room for the 0.25rem focus rings of the search box and page-size select, which the scroll container would clip.
 .events-table-wrap { padding: 0.25rem; }
 
-// Star rating widget on the event page (star images shared with the BS3 stylesheets).
 .myrating, .othersrating { background: image-url("star.png") 0 0; width: 24px; height: 24px; float: left; }
 .myrating.bright, .othersrating.bright { background-image: image-url("star-bright.png"); }
 .myrating.glow { background-image: image-url("star-glow.png"); }
-// Optional to-do item on the event tasks tab.
 .todolist-optional .fa { color: var(--bs-warning); }
 
-// Schedule editor: room columns share the full width and wrap when there are many rooms.
 .schedule-rooms { display: flex; flex-wrap: wrap; }
 .schedule-rooms .room-col { flex: 1 1 0; min-width: 7rem; padding: 2px; }
-// Fixed height keeps the slots of all room columns aligned, with or without a capacity line.
 .room-name { font-weight: bold; padding: 8px 10px; margin-top: 30px; border: 1px solid #848484; background-color: #E6E6E6;
   height: 58px; line-height: 20px; overflow: hidden; }
-// No top border: the slot (or room header) above already draws that line.
 .schedule-room-slot { padding: 2px 3px; border: 1px solid #848484; border-top: 0; line-height: 20px; font-size: 13px; }
 .schedule-event { padding: 2px; border: 1px solid #151515; position: relative; z-index: 1; cursor: move; }
 .schedule-room-slot .schedule-event { margin-top: -23px; opacity: 0.8; }
-// Compact events leave the time label visible and end on the slot's right border line.
 .schedule-room-slot .schedule-event.compact { margin-left: 20%; margin-right: -4px; }
 .schedule-event-text { line-height: 14px; font-size: 12px; }
 .unscheduled-events .schedule-event-delete-button { display: none; }
 .cursor-pointer { cursor: pointer; }
 .cursor-help { cursor: help; }
 
-// BS5 clears its floated legend via `legend + *`; simple_form puts a hidden input there for
-// radio/checkbox collections, so the first item would sit beside the legend.
 legend + input[type="hidden"] + * { clear: left; }
 
-// Public proposal page: spacing between speakers and their biographies.
 .speakerinfo { margin-top: 20px; }
 .speakerbio { margin-top: 10px; }
-// Empty values (e.g. no language) keep their row height.
 #proposal-info dd { min-height: 1.5rem; }
 
-// Share menu holds icons only: no 10rem dropdown minimum.
 .social-share { --bs-dropdown-min-width: 0; }
 
-// Ticket picker descriptions; speaker photos in the event details modal.
 .products .product-description { font-size: 1rem; }
 .all-speaker-pic { margin: 0 0 10px 10px; }
 
-// Ticket page: the four boxes keep the same height.
 .ticket .ticket-box { min-height: 220px; }
 
-// Speaker profile (layouts/userprofile): navy and gold theme on top of BS5 dark mode.
 body.user-profile {
   --bs-body-bg: #111e34;
   --bs-body-color: #fff;
@@ -231,7 +183,6 @@ body.user-profile {
   }
 }
 
-// Sponsor portal: blue sidebar with white links, fixed width from md up.
 .portal-sidebar-col { background-color: #336691; }
 @include media-breakpoint-up(md) { .portal-sidebar-col { width: 14rem; min-height: calc(100vh - 51px); } }
 .portal-sidebar .nav-link { color: #fff; padding: 0.25rem 0.5rem; }
@@ -239,7 +190,6 @@ body.user-profile {
 .portal-content { min-width: 0; }
 .portal-content #content { padding: 1rem; }
 
-// Sponsor portal calendar (simple_calendar month view).
 .calendar-title { font-size: 18px; font-weight: 500; }
 .simple-calendar {
   .calendar-heading { display: flex; align-items: center; gap: 0.5rem; }
@@ -250,7 +200,6 @@ body.user-profile {
   .has-events { background: #052D4E; }
 }
 
-// Public schedule program (schedules/events): day headings, start times, clickable event cards.
 #program {
   .date-content { border-bottom: 1px solid #6E6E6E; margin-top: 30px; margin-bottom: 1rem; }
   .date-title { font-size: 23px; font-weight: bold; padding-bottom: 2px; }
@@ -262,7 +211,6 @@ body.user-profile {
   .all-speaker-pic { margin: 0 0 10px 10px; }
 }
 
-// Public schedule grid (schedules/mobile carousel): rooms x time slots, events tinted, track colour underline.
 #schedule-content {
   .schedule-table { width: 100%; margin: 0; table-layout: auto; }
   .schedule-table > :not(caption) > * > * { padding: 2px 1px; }
@@ -297,7 +245,6 @@ body.user-profile {
   }
 }
 
-// Public full-day grid (schedules/show, _layout): one row per time slot, one column per room.
 #schedule-content .schedule-table-layout, #sign .schedule-table-layout {
   margin: 0;
   > :not(caption) > * > * { padding: 2px 1px; }
@@ -307,11 +254,9 @@ body.user-profile {
   td.event { --bs-table-bg: #f0f8ff; cursor: pointer; padding: 3px; }
   td.event:hover { --bs-table-bg: #C9E6FF; }
   .room, .event-title { overflow: hidden; }
-  // The helpers' inline pixel widths were sized for BS3's narrower font; fill the cell instead.
   th.room .room, td.event .event-title { width: auto !important; }
 }
 
-// Room signage screens (layouts/signage): dark blue backdrop, highlighted current time slot.
 #sign {
   --bs-body-bg: #2c5f7e;
   background: image-url("sign-background.jpg") 0 0;
@@ -327,10 +272,8 @@ body.user-profile {
     td.current-block { --bs-table-bg: #022438; }
   }
 }
-// Event links on the light event cells of the signage grid.
 #sign a.unstyled-link { text-decoration: none; color: #333; }
 
-// Error pages (layouts/errors): dark slate background, big status code.
 .errbody {
   --bs-body-bg: #263238;
   .huge { font-size: 60px; }
@@ -339,7 +282,6 @@ body.user-profile {
   .primary a { color: #fff; font-weight: bold; }
 }
 
-// Conference index (conferences#index): full-width sections under the fixed navbar.
 #content:has(> .conferences) { padding-top: 0; padding-bottom: 0; }
 .conferences {
   .section-title { font-weight: 300; color: #333; margin-bottom: 20px; }
@@ -375,7 +317,6 @@ body.user-profile {
   }
 }
 
-// Splash sub-pages (buytickets; splash, about, sponsorships to follow): full-width alternating sections.
 #content:has(> #splash) { padding-top: 51px; padding-bottom: 0; }
 #splash {
   section { padding-top: 60px; padding-bottom: 60px; border-top: 1px solid #eee; color: #7b7b7b; }
@@ -388,7 +329,6 @@ body.user-profile {
     a { padding-left: 100px; }
   }
 
-  // Buy tickets pass cards (from osem-buytickets.scss; BS3 rem sizes converted to px).
     .pass-block { width:100%; margin-bottom: 30px; }
     .pass-block.inactive { display: none; }
     .pass-block.active { display: block; }
@@ -408,7 +348,6 @@ body.user-profile {
 
     .no-break { white-space:nowrap; }
 
-
     @media screen and (min-width: 880px) {
       .pass-block { position:relative; margin-top:10px; }
       .pass-block .pass { position:relative; margin-top:0; background-color:#fff; }
@@ -427,7 +366,6 @@ body.user-profile {
     }
 }
 
-// Splash page navbar: transparent with white shadowed links until scrolled (osem_bs5.js adds .navbar-solid).
 .navbar-transparent:not(.navbar-solid) {
   background-color: transparent;
   padding-top: 10px; padding-bottom: 10px;
@@ -443,7 +381,6 @@ body.user-profile {
 }
 .navbar-transparent { transition: all 0.2s linear 0s; }
 
-// Conference splash page (conferences#show): banner under the transparent navbar, themed sections.
 #content:has(> #splash #banner) { padding-top: 0; }
 #splash {
   section { scroll-margin-top: 50px; }
@@ -510,11 +447,9 @@ body.user-profile {
   }
 }
 
-// Slick carousels on the splash page: equal-height slides.
 .slick-track { display: flex; .slick-slide { display: flex; height: auto; > div { width: 100%; } } }
 .slick-slide img { display: block; }
 
-// Splash sub-pages: blue intro band on about and sponsorships.
 #splash #about-about, #splash #sponsors-about {
   border-top-color: transparent; background-color: #142538; color: #fff;
   .description { margin-top: 50px; }
