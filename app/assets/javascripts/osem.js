@@ -1,219 +1,304 @@
+// App-level behaviour for Bootstrap 5 screens (port from osem.js as screens migrate).
+
+// Admin sidebar: "Show More/Less" reveals archived conferences without closing the dropdown.
 $(function () {
-    /**
-    * Update the number of words in the biography text field every time the user
-    * releases a key on the keyboard
-     */
-    $("#user_biography").bind('keyup', function() {
-        word_count(this, 'bio_length', 150);
-    } );
-
-    /**
-     * Displays a modal with the questions of the registration.
-     */
-    $(document).ready(function(){
-        $(".question-btn").click(function(){
-            var id = $(this).data('id');
-            $("#question-modal-body").empty();
-            $("#question-modal-body").html($(".question" + id).clone().show());
-            $("#question-modal-header").text('Questions for ' + $(this).data('name'));
-            $('#questions').modal('show');
-        });
-    });
-
-    /**
-     * Toggles email template help below email body textarea field.
-     */
-    $(document).ready( function() {
-        $(".template-help").hide();
-        $(".template_help_link").click(function() {
-            var id = $(this).data('name');
-            $("#" + id).toggle();
-        });
-    });
-
-    $(".select-help-toggle").change(function () {
-        var id = $(this).attr('id');
-        $('.' + id).collapse('hide');
-
-        $('#' + $(this).val() + '-help.' + id).collapse('show');
-    });
-    $('.dropdown-toggle').dropdown();
-
-    /**
-     * Adds the default template as value to the regarding email subject and body input fields.
-     */
-    $(".load_template").on('click', function () {
-        var subject_template = $(this).data('subjecttemplate');
-        var body_template = $(this).data('bodytemplate');
-        var subject_input_name = $(this).data('subjectinputname');
-        var body_input_name = $(this).data('bodyinputname');
-        $('#' + subject_input_name).val(subject_template);
-        $('#' + body_input_name).val(body_template);
-    });
-
-    /**
-     * Toggle the required attribute on click on_send_email radio button.
-     */
-    $('.send_on_radio').click(function () {
-        toggle_required_for_mail_subjects($(this))
-    });
-
-    /**
-     * Adds required attribute to on_send_email radio button if necessary.
-     */
-    $('.send_on_radio').each(function () {
-        toggle_required_for_mail_subjects($(this))
-    });
-    /**
-     * Toggle the required attribute helper function.
-     */
-    function toggle_required_for_mail_subjects($this) {
-        var name = $this.data('name');
-        if ($this.is(':checked')) {
-            $('#' + name).prop('required', true);
-        } else {
-            $('#' + name).removeAttr('required');
-        }
-    }
-
-    /**
-     /**
-     * Opens a prompt with the URL to copy to clipboard.
-     * Used in the campaign index view.
-     */
-    $('.copyLink').on('click', function(){
-        var url = $(this).data('url');
-        copyToClipboard(url);
-    })
-    function copyToClipboard(text) {
-        window.prompt("Copy to clipboard: Ctrl+C, Enter", text);
-    }
-
-    /**
-     * Toggles the targets on the conference site with a more / less link.
-     */
-    $('.show_targets').click(function () {
-        if($(this).text().trim() == 'more'){
-            $(this).text("less");
-        }else{
-            $(this).text("more");
-        }
-        $('#' + $(this).data('name')).toggle();
-    });
-
-    $(".comment-reply-link").click(function(){
-        $(".comment-reply", $(this).parent()).toggle();
-        return false;
-    });
-
-    $("#event-comment-link").click(function(){
-        $("#comments-div").toggle();
-        return false;
-    });
-
-    $(".comment-reply").hide();
-    $(".user-details-popover").popover();
-    $("#comments-div").hide();
-
-    $('a:contains("Add track")').click(function () {
-        setTimeout(function () {
-                $("div.nested-fields:last div:nth-of-type(2) input").val(get_color());
-            },
-            5)
-    });
-
-    $('a:contains("Add difficulty_level")').click(function () {
-        setTimeout(function () {
-                $("div.nested-fields:last div:nth-of-type(3) input").val(get_color());
-            },
-            5)
-    });
-
-    $('a:contains("Add event_type")').click(function () {
-        setTimeout(function () {
-                $("div.nested-fields:last div:nth-of-type(5) input").val(get_color());
-            },
-            5)
-    });
-});
-
-function get_color() {
-    var colors = ['#000000', '#0000FF', '#00FF00', '#FF0000', '#FFFF00', '#9900CC',
-        '#CC0066', '#00FFFF', '#FF00FF', '#C0C0C0', '#00008B', '#FFD700',
-        '#FFA500', '#FF1493', '#FF00FF', '#F0FFFF', '#EE82EE', '#D2691E',
-        '#C0C0C0', '#A52A2A', '#9ACD32', '#9400D3', '#8B008B', '#8B0000',
-        '#87CEEB', '#808080', '#800080', '#008B8B', '#006400'
-    ];
-    return colors[Math.floor(Math.random() * colors.length)];
-}
-
-function word_count(text, divId, maxcount) {
-    var r = 0;
-    var input = text.value.replace(/\s/g,' ');
-    var word_array = input.split(' ');
-    for (var i=0; i < word_array.length; i++) {
-        if (word_array[i].length > 0) r++;
-    }
-
-    $('#' + divId).text(r);
-    if (r > maxcount) {
-        $('#' + divId).css('color', 'red');
-    } else {
-        $('#' + divId).css('color', '#333');
-    }
-};
-
-$( document ).ready(function() {
   $('#expand_archive').on('click', function (event) {
-    $('.hidable').collapse('toggle')
-    let label =  $('#archive_label')[0]
-    label.innerText = label.innerText.includes('Show') ? 'Show Less' : 'Show More'
-    return false;
-  }); 
-});
+    event.preventDefault()
+    event.stopPropagation()
+    $('.hidable').toggleClass('d-none')
+    $('#archive_label').text(function (_, text) { return text.includes('Show More') ? 'Show Less' : 'Show More' })
+  })
+})
 
-/* Wait for the DOM to be ready before attaching events to the elements */
-$( document ).ready(function() {
-    /* Set the minimum and maximum proposal abstract word length */
-    $("#event_event_type_id").change(function () {
-        var $selected = $("#event_event_type_id option:selected")
-        var max = $selected.data("max-words");
-        var min = $selected.data("min-words");
+// Campaign index: "Copy link" shows the campaign URL in a prompt to copy.
+$(function () {
+  $('.copyLink').on('click', function () {
+    window.prompt('Copy to clipboard: Ctrl+C, Enter', $(this).data('url'))
+  })
+})
 
-        $("#abstract-maximum-word-count").text(max);
-        $("#abstract-minimum-word-count").text(min);
-        word_count($('#event_abstract').get(0), 'abstract-count', max);
-    })
-        .trigger('change');
+// Switch checkboxes (.form-switch > input.js-switch) call the checkbox's url + state
+// with its method and run the script response.
+$(document).on('change', 'input.js-switch', function () {
+  var $switch = $(this)
+  $.ajax({ url: $switch.attr('url') + this.checked, type: $switch.attr('method'), dataType: 'script' })
+})
 
-    /* Count the proposal abstract length */
-    $("#event_abstract").bind('change keyup paste input', function() {
-        var $selected = $("#event_event_type_id option:selected")
-        var max = $selected.data("max-words");
-        word_count(this, 'abstract-count', max);
-    } );
-});
+// Schedule editor: the "Selected schedule" switch sends the schedule id when on, an empty id when off.
+$(document).on('change', 'input.switch-checkbox-schedule', function () {
+  var url = $(this).attr('url') + (this.checked ? $(this).attr('value') : '')
+  $.ajax({ url: url, type: $(this).attr('method'), dataType: 'json',
+           error: function (data) { showError($.parseJSON(data.responseText).errors) } })
+})
 
-/* Commodity function for modal windows */
+// Schedule editor: the URL hash follows the selected day tab, so reload and back/forward keep it.
+$(function () {
+  var $tabs = $('.schedule-day-tabs')
+  if (!$tabs.length) return
+  var show = function () {
+    var $link = $tabs.find('a[href="' + location.hash + '"]')
+    bootstrap.Tab.getOrCreateInstance(($link.length ? $link : $tabs.find('a').first())[0]).show()
+  }
+  $tabs.on('click', 'a[data-bs-toggle="tab"]', function () { history.pushState(null, null, $(this).attr('href')) })
+  window.addEventListener('popstate', show)
+  if (location.hash) show()
+})
 
-window.build_dialog = function(selector, content) {
-  // Close it and remove content if it's already open
-  $("#" + selector).modal('hide');
-  $("#" + selector).remove();
-  // Add new content and pops it up
-  $("body").append("<div id=\"" + selector + "\" class=\"modal fade\" role=\"dialog\">\n" + content + "</div>");
-  $("#" + selector).modal();
-}
+// Links outside a tab list (.js-show-tab) open the tab whose tab-list link has the same href.
+$(document).on('click', '.js-show-tab', function (event) {
+  var $tab = $('[data-bs-toggle="tab"][href="' + $(this).attr('href') + '"]').first()
+  if (!$tab.length) return
+  event.preventDefault()
+  bootstrap.Tab.getOrCreateInstance($tab[0]).show()
+})
 
-  function url_to_params (hash) {
-    var parts = hash.substring(1).split('&')
-    return {
-      track: parts[1] ? parts[1].split('=')[1] : '',
-      day: parts[0]
+// Bootstrap popovers (data-bs-toggle="popover"), content may be HTML.
+$(function () {
+  $('[data-bs-toggle="popover"]').each(function () { bootstrap.Popover.getOrCreateInstance(this, { html: true }) })
+})
+
+// Bootstrap tooltips for elements marked with data-bs-toggle="tooltip".
+$(function () {
+  $('[data-bs-toggle="tooltip"]').each(function () { bootstrap.Tooltip.getOrCreateInstance(this) })
+})
+
+// Flash messages sent with ajax responses (unobtrusive_flash) rendered as BS5 alerts.
+$(window).on('rails:flash', function (_event, params) {
+  var types = { notice: 'info', alert: 'warning', error: 'danger' }
+  var $alert = $('<div class="alert alert-dismissible fade show" role="alert"></div>')
+    .addClass('alert-' + (types[params.type] || params.type))
+    .append($('<span></span>').text(params.message))
+    .append('<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>')
+  $('.unobtrusive-flash-container').first().prepend($alert)
+})
+
+// Revision history: the "View Changes" button label follows its collapsed changeset.
+$(document).on('show.bs.collapse hide.bs.collapse', '.changeset', function (event) {
+  $('.show-changeset[data-bs-target="#' + this.id + '"]').text(event.type === 'show' ? 'Hide Changes' : 'View Changes')
+})
+
+// Sortable, searchable, paged tables (.datatable); per-table options go in data-* attributes.
+$(function () {
+  $('.datatable').DataTable({
+    stateSave: true,
+    autoWidth: false,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']]
+  })
+})
+
+// Admin users list: server-side DataTable fed by the JSON source in data-source.
+$(function () {
+  var $users = $('.datatable-users')
+  if (!$users.length) return
+  $users.DataTable({
+    ajax: $users.data('source'),
+    serverSide: true,
+    stateSave: true,
+    autoWidth: false,
+    processing: true,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, 250], [25, 50, 100, 250]],
+    columns: [
+      { data: 'id' },
+      { data: 'confirmed', searchable: false, orderable: false },
+      { data: 'email' },
+      { data: 'name' },
+      { data: 'roles', orderable: false },
+      { data: 'dt_actions', searchable: false, orderable: false, className: 'text-end' }
+    ]
+  })
+})
+
+// Campaign list on the conference dashboard: more / less toggle.
+$(function () {
+  $('.show_targets').click(function () {
+    $(this).text($(this).text().trim() == 'more' ? 'less' : 'more')
+    $('#' + $(this).data('name')).toggle()
+  })
+})
+
+// Email settings: template help toggle, "Load Template", and required subject for enabled emails.
+$(function () {
+  $('.template-help').hide()
+  $('.template_help_link').click(function () {
+    $('#' + $(this).data('name')).toggle()
+  })
+
+  $('.load_template').on('click', function () {
+    $('#' + $(this).data('subjectinputname')).val($(this).data('subjecttemplate'))
+    $('#' + $(this).data('bodyinputname')).val($(this).data('bodytemplate'))
+  })
+
+  function toggleRequiredForMailSubjects($this) {
+    var $subject = $('#' + $this.data('name'))
+    if ($this.is(':checked')) {
+      $subject.prop('required', true)
+    } else {
+      $subject.removeAttr('required')
     }
   }
+  $('.send_on_radio').click(function () { toggleRequiredForMailSubjects($(this)) })
+  $('.send_on_radio').each(function () { toggleRequiredForMailSubjects($(this)) })
+})
 
-  function params_to_url(day, track) {
-    var trackpart = track ? '&' + 'track=' + track : ''
-    return day + trackpart
+// Commercials: preview the pasted URL, enable submit only for a valid one.
+$(function () {
+  $('#commercial_url').bind('paste keyup', function () {
+    clearTimeout($(this).data('timeout'))
+
+    $(this).data('timeout', setTimeout(function () {
+      var url = $('#new_commercial').attr('action')
+      url = url + '/render_commercial'
+      $.ajax({
+        method: 'GET',
+        url: url,
+        data: { url: $('#commercial_url').val() },
+        error: function (xhr) {
+          $('#commercial_submit_action').prop('disabled', true)
+          $('#resource-content').hide()
+          $('#resource-placeholder').show()
+          $('#commercial_error').hide()
+          $('#commercial_url').addClass('is-invalid')
+          $('<span id="commercial_error" class="invalid-feedback">' + xhr.responseText + '</span>').insertAfter('#commercial_url')
+        },
+        success: function (msg) {
+          $('#commercial_submit_action').prop('disabled', false)
+          $('#commercial_url').removeClass('is-invalid')
+          $('#commercial_error').hide()
+          $('#resource-placeholder').hide()
+          $('#resource-content').html(msg).show()
+        }
+      })
+    }, 200))
+  })
+})
+
+// Registrations: show a registration's pre-registration answers in a modal.
+$(document).ready(function () {
+  $('.question-btn').click(function () {
+    var id = $(this).data('id')
+    $('#question-modal-body').empty()
+    $('#question-modal-body').html($('.question' + id).clone().show())
+    $('#question-modal-header').text('Questions for ' + $(this).data('name'))
+    $('#questions').modal('show')
+  })
+})
+
+// Events table: first column (checkbox) not sortable; bulk-operation state refreshed on each draw.
+$(function () {
+  $('.datatable-events').DataTable({
+    columnDefs: [{ orderable: false, className: 'select-checkbox', targets: 0 }],
+    stateSave: true,
+    autoWidth: false,
+    pagingType: 'full_numbers',
+    lengthMenu: [[25, 50, 100, -1], [25, 50, 100, 'All']],
+    fnDrawCallback: function () { handle_change() }
+  })
+  // osem-event-bulkops binds only inputs whose class is exactly "event-checkbox"; ours also carry form-check-input.
+  $('input.event-checkbox').on('click', handle_change)
+})
+
+// Event page comments: show/hide the comment thread and the reply forms.
+$(function () {
+  $('.comment-reply-link').click(function () {
+    $('.comment-reply', $(this).parent()).toggle()
+    return false
+  })
+
+  $('#event-comment-link').click(function () {
+    $('#comments-div').toggle()
+    return false
+  })
+
+  $('.comment-reply').hide()
+  $('#comments-div').hide()
+})
+
+// Event/proposal form: help text per selected option, and abstract word count limits per type.
+function word_count(text, divId, maxcount) {
+  var r = 0
+  var input = text.value.replace(/\s/g, ' ')
+  var word_array = input.split(' ')
+  for (var i = 0; i < word_array.length; i++) {
+    if (word_array[i].length > 0) r++
   }
+
+  $('#' + divId).text(r)
+  if (r > maxcount) {
+    $('#' + divId).css('color', 'red')
+  } else {
+    $('#' + divId).css('color', '#333')
+  }
+}
+
+// Markdown fields build their editor on the first click, which drops the caret;
+// put it back in the textarea once the editor is in place.
+$(document).on('click', 'textarea[data-provide="markdown-editable"]', function () {
+  var textarea = this
+  setTimeout(function () { if (document.activeElement !== textarea) textarea.focus() }, 0)
+})
+
+// Profile form: live word count of the biography.
+$(document).on('keyup', '#user_biography', function () {
+  word_count(this, 'bio_length', 150)
+})
+
+$(document).ready(function () {
+  $('.select-help-toggle').change(function () {
+    var id = $(this).attr('id')
+    $('.' + id).collapse('hide')
+
+    $('#' + $(this).val() + '-help.' + id).collapse('show')
+  })
+
+  $('#event_event_type_id').change(function () {
+    var $selected = $('#event_event_type_id option:selected')
+    var max = $selected.data('max-words')
+    var min = $selected.data('min-words')
+
+    $('#abstract-maximum-word-count').text(max)
+    $('#abstract-minimum-word-count').text(min)
+    word_count($('#event_abstract').get(0), 'abstract-count', max)
+  }).trigger('change')
+
+  $('#event_abstract').bind('change keyup paste input', function () {
+    var $selected = $('#event_event_type_id option:selected')
+    var max = $selected.data('max-words')
+    word_count(this, 'abstract-count', max)
+  })
+})
+
+// Schedule pages keep the selected day and track in the URL hash as "day&track=id".
+function url_to_params (hash) {
+  var parts = hash.substring(1).split('&')
+  return {
+    track: parts[1] ? parts[1].split('=')[1] : '',
+    day: parts[0]
+  }
+}
+
+function params_to_url (day, track) {
+  var trackpart = track ? '&' + 'track=' + track : ''
+  return day + trackpart
+}
+
+// Splash page navbar: transparent over the banner, solid once scrolled (or while the mobile menu is open).
+$(function () {
+  var $nav = $('#site-nav.navbar-transparent')
+  if (!$nav.length) return
+  var update = function () {
+    $nav.toggleClass('navbar-solid', $(window).scrollTop() > 50 || $('#navbar-main').hasClass('show'))
+  }
+  $(window).on('scroll load', update)
+  $('#navbar-main').on('show.bs.collapse', function () { $nav.addClass('navbar-solid') })
+    .on('hidden.bs.collapse', update)
+  update()
+})
+
+// The mobile copies of splash navbar links (data-close-menu) close the expanded menu, as BS3's
+// data-toggle="collapse" did; BS5 would cancel the link's own click, so do it here instead.
+$(document).on('click', '#splash-nav a[data-close-menu]', function () {
+  var menu = document.getElementById('navbar-main')
+  if (menu && menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide()
+})

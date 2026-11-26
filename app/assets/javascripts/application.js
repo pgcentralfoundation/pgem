@@ -1,67 +1,33 @@
-// This is a manifest file that'll be compiled into application.js, which will include all the files
-// listed below.
-//
-// Any JavaScript/Coffee file within this directory, lib/assets/javascripts, vendor/assets/javascripts,
-// or vendor/assets/javascripts of plugins, if any, can be referenced here using a relative path.
-//
-// It's not advisable to add code directly here, but if you do, it'll appear at the bottom of the
-// the compiled file.
-//
-// WARNING: THE FIRST BLANK LINE MARKS THE END OF WHAT'S TO BE PROCESSED, ANY BLANK LINE SHOULD
-// GO AFTER THE REQUIRES BELOW.
-//
+// Parallel Bootstrap 5 bundle (bundled Popper included). Vendored under
+// vendor/assets/javascripts/bs5 until we switch to the gem. BS3 plugins are not loaded.
 //= require jquery
 //= require jquery_ujs
 //= require jquery-ui/widgets/draggable
 //= require jquery-ui/widgets/droppable
-//= require waypoints/jquery.waypoints
-//= require dataTables/jquery.dataTables
-//= require dataTables/bootstrap/3/jquery.dataTables.bootstrap
-//= require cocoon
-//= require bootstrap
-//= require osem
-//= require osem-dashboard
-//= require ahoy
-//= require jquery-smooth-scroll
-//= require jquery.countdown
-//= require jquery.prettySocial
-//= require trianglify
-//= require tinycolor
-//= require bootstrap-markdown
-//= require to-markdown
-//= require markdown
-//= require momentjs
-//= require leaflet
-//= require holderjs
+//= require bs5/bootstrap.bundle
+//= require bs5/jquery.dataTables
+//= require bs5/dataTables.bootstrap5
+//= require bs5/markdown
+//= require bs5/bootstrap-markdown
+//= require bs5/selectize
 //= require chartkick
 //= require Chart.bundle
-
-//= require bootstrap-datetimepicker
-//= require osem-datepickers
-//= require osem-tickets
-//= require bootstrap-switch
-//= require osem-switch
-//= require osem-schedule
-//= require osem-bootstrap
-//= require osem-revisionhistory
-//= require osem-commercials
-//= require osem-event-bulkops
-//= require osem-datatables
-//= require osem-custom-nav
+//= require cocoon
+//= require waypoints/jquery.waypoints
+//= require leaflet
+//= require holderjs
 //= require unobtrusive_flash
-//= require unobtrusive_flash_bootstrap
+//= require bs5/popper
+//= require bs5/tempus-dominus
+//= require osem-datepickers
+//= require osem-dashboard
+//= require osem-event-bulkops
+//= require osem-schedule
+//= require jquery.prettySocial
 //= require accounting.min
-//= require selectize
+//= require osem-tickets
+//= require jquery.countdown
+//= require trianglify
+//= require tinycolor
 //= require jquery.slick
-//= require color-picker
-//= require bootstrap-select
-
-$(document).ready(function() {
-    $('a[disabled=disabled]').click(function(event){
-        return false;
-    });
-
-    $('body').smoothScroll({
-        delegateSelector: 'a.smoothscroll'
-    });
-});
+//= require osem

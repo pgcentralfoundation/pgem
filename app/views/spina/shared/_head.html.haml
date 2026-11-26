@@ -10,9 +10,9 @@
 
 = csrf_meta_tags
 = yield :meta
-= stylesheet_link_tag "spina/spina-custom-bs5"
+= stylesheet_link_tag "spina/spina-custom"
 = yield :stylesheets
-= javascript_include_tag "application_bs5"
+= javascript_include_tag "application"
 
 - unless Rails.application.credentials.google_analytics_id.blank?
   %script{:async => '', :src => "https://www.googletagmanager.com/gtag/js?id=#{Rails.application.credentials.google_analytics_id}"}
