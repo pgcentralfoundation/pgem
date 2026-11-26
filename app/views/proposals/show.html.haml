@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 - content_for :head do
   %meta{ property: "og:title", content: @event.title }
   %meta{ property: "og:url", content: conference_program_proposal_url(@conference.short_title, @event) }
@@ -24,7 +23,7 @@
         = link_to "RSVP Today", conference_event_quickbuy_path(@conference.short_title, @event), class: "btn btn-success"
 
       - if @event.scheduled?
-        = render partial: 'proposals/share_menu_bs5', locals: { event: @event, event_url: request.original_url, button_classes: nil }
+        = render partial: 'proposals/share_menu', locals: { event: @event, event_url: request.original_url, button_classes: nil }
       .btn-group
         - if can? :update, @event
           = link_to 'Registrations', registrations_conference_program_proposal_path(@conference.short_title, @event), class: 'btn btn-outline-primary'

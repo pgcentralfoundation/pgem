@@ -1,7 +1,6 @@
-- content_for :bs5, 'true'
 = content_for :sched do
   .container
-    = render partial: 'schedule_tabs_bs5', locals: { active: 'schedule' }
+    = render partial: 'schedule_tabs', locals: { active: 'schedule' }
 
     .row.active-events
 

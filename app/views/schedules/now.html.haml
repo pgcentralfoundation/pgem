@@ -5,7 +5,7 @@
 
   - unless @upcoming_event.blank?
     - if @current_time <= @upcoming_event.end_time
-      = render partial: 'event_bs5', locals: { event: @upcoming_event.event, event_schedule: @upcoming_event, current_time: @current_time, signage: true }
+      = render partial: 'event', locals: { event: @upcoming_event.event, event_schedule: @upcoming_event, current_time: @current_time, signage: true }
 
 - content_for :script_head do
   :javascript

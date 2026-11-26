@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 .container
   %h1.mb-4
     Registration Complete!
@@ -29,4 +28,4 @@
                     .modal-header
                       %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
                     .modal-body
-                      = render partial: 'event_listing_bs5', locals: { event: event }
+                      = render partial: 'event_listing', locals: { event: event }

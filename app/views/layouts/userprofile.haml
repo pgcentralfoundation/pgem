@@ -1,6 +1,4 @@
--# Bootstrap 5 needs standards mode; the BS3 pages keep their existing (quirks) rendering.
-- if bs5?
-  !!!
+!!!
 %html{:xmlns => "http://www.w3.org/1999/html"}
   %head
     %meta{:charset => "utf-8"}
@@ -8,9 +6,8 @@
     %title= content_for?(:title) ? yield(:title) : (ENV['OSEM_NAME'] || 'OSEM')
     %meta{content: content_for?(:meta_description) ? yield(:meta_description) : "Postgres Conference, the largest PostgreSQL education and advocacy platform.", name: "description"}
     %meta{:content => "", :name => "author"}
-    - bundle = bs5? ? 'application_bs5' : 'application'
-    = stylesheet_link_tag bundle, :media => "all"
-    = javascript_include_tag bundle
+    = stylesheet_link_tag 'application_bs5', :media => "all"
+    = javascript_include_tag 'application_bs5'
 
     = csrf_meta_tags
     = content_for(:script_head)
@@ -26,50 +23,12 @@
 
     %link{:href => "https://fonts.googleapis.com/css?family=Muli:300,400,700&display=swap", :rel => "stylesheet"}/
     = yield(:head)
-  - if bs5?
-    %body.user-profile.d-flex.flex-column.min-vh-100{ data: { 'bs-theme': 'dark' } }
-      = render 'layouts/navigation_bs5'
-      #messages
-        .container
-          = render 'layouts/messages_bs5'
-      #content
-        = yield
-      = render 'layouts/footer_bs5'
-      = content_for(:script_body)
-  - else
-    %body.user-profile
-      = render 'layouts/navigation'
-      #messages
-        .container
-          = render 'layouts/messages'
-      #content
-        = yield
-      #footer{class: 'navbar-static-bottom' }
-        .muted.text-center
-          - if @conference
-            - if @conference.policies.any?
-              .policy
-                - @conference.policies.each_slice(6) do |slice|
-                  - slice.each do |policy|
-                    %a{ href: '#', data: { toggle: 'modal', target: "##{policy.code}" }, class: 'policy' }
-                      = policy.title
-
-                    .modal.fade{ id: "#{policy.code}" }
-                      .modal-dialog
-                        .modal-content
-                          .modal-header
-                            %button.close{ data: { dismiss: 'modal' } }
-                              x
-                          .modal-body.text-center
-                            = render partial: 'layouts/policy_listing', locals: { policy: policy }
-
-              %br
-          %small
-            This tool is
-            =link_to "free software,", "http://www.gnu.org/philosophy/free-sw.html"
-            released under the
-            =link_to "MIT license.", "http://opensource.org/licenses/MIT"
-            You can run, copy, distribute, study, change and improve it.
-            The source code and the developers are on
-            =link_to "github.", "https://github.com/PostgresConf/pgem"
-      = content_for(:script_body)
+  %body.user-profile.d-flex.flex-column.min-vh-100{ data: { 'bs-theme': 'dark' } }
+    = render 'layouts/navigation'
+    #messages
+      .container
+        = render 'layouts/messages'
+    #content
+      = yield
+    = render 'layouts/footer'
+    = content_for(:script_body)

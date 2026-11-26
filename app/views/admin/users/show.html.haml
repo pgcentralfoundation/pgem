@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 - has_submissions = @user.events.present?
 - active_tab = if params[:tab] == 'submissions-content' && has_submissions then 'submissions-content'
 -             elsif ['event_registrations', 'event_registrations-content'].include?(params[:tab]) then 'event_registrations'

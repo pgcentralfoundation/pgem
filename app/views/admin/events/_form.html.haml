@@ -1,7 +1,6 @@
-- content_for :bs5, 'true'
 %h1.mb-4
   -if @event.new_record?
     New
   = @event.title
   Event
-= render 'proposals/proposal_form_bs5'
+= render 'proposals/proposal_form'

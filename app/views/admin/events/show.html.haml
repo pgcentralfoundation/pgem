@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 %ul.nav.nav-tabs.mb-3
   %li.nav-item
     = link_to "Proposal", "#proposal-content", class: 'nav-link active', "data-bs-toggle"=>"tab"
@@ -56,9 +55,9 @@
                     = "(#{version.created_at.strftime('%B %-d, %Y %H:%M')})"
 
                 %br
-                = render partial: 'shared/object_changes_bs5', locals: { version: version }
+                = render partial: 'shared/object_changes', locals: { version: version }
               %td
-                = render partial: 'shared/changelog_actions_bs5', locals: { version: version }
+                = render partial: 'shared/changelog_actions', locals: { version: version }
 
   #event-attendees.tab-pane
     - if can? :read, Event

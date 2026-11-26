@@ -1,7 +1,6 @@
-- content_for :bs5, 'true'
 .container#program
   -if @events_schedules.any?
-    = render partial: 'schedule_tabs_bs5', locals: { active: 'program' }
+    = render partial: 'schedule_tabs', locals: { active: 'program' }
 
   .row.active-events
 
@@ -54,7 +53,7 @@
         - esg.second.each do |event_schedule|
           .event-column{ data: { trackid: event_schedule.event.track.try(:id) } }
             .new-time-event
-              = render partial: 'event_bs5', locals: { event: event_schedule.event, event_schedule: event_schedule }
+              = render partial: 'event', locals: { event: event_schedule.event, event_schedule: event_schedule }
 
 
   / confirmed events that are not scheduled
@@ -67,7 +66,7 @@
     - @unscheduled_events.each do |event|
       .event-column
         .unscheduled-event
-          = render partial: 'event_bs5', locals: { event: event, event_schedule: nil }
+          = render partial: 'event', locals: { event: event, event_schedule: nil }
 
 
 :javascript

@@ -1,49 +1,50 @@
-.tabbable
-  %ul.nav.nav-tabs
-    %li.active
-      = link_to 'Proposal', '#proposal-content', 'data-toggle' => 'tab'
-    - if current_user.is_admin? || (current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference })
-      %li
-        = link_to 'Media', '#commercials-content', 'data-toggle' => 'tab'
-  .tab-content
-    #proposal-content.tab-pane.active
-      = render 'proposals/proposal_form'
-    - if current_user.is_admin? || (current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference })
-      #commercials-content.tab-pane
-        %p.text-muted
-          You can add video or slides for your proposal. This media will be displayed on the
-          = link_to 'public proposal page.', conference_program_proposal_path(@conference.short_title, @event)
-          %br
-          If you don't add media, the conference commercial will be displayed instead!
-        - if can? :create, @event.commercials.new
-          .row
-            .col-md-6
-              #resource-content
-              #resource-placeholder{ style: 'background-color:#d3d3d3; float: left; width: 400px; height: 250px; margin: 5px; border-width: 1px; border-style: solid; border-color: rgba(0,0,0,.2);' }
-          .row
-            .col-md-6
-              = simple_form_for(@event.commercials.build, url: conference_program_proposal_commercials_path(conference_id: @conference.short_title, proposal_id: @event)) do |f|
-                = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
-                hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Flickr.'
-                = f.button :submit, 'Add Media', class: 'btn btn-primary pull-right', disabled: true, id: 'commercial_submit_action'
-          %hr
-        - @event.commercials.each_slice(3) do |slice|
-          .row
-            - slice.each do |commercial|
-              - if commercial.persisted?
-                .col-md-4
-                  .thumbnail
-                    .flexvideo{ id: "resource-content-#{commercial.id}"}
-                      = render partial: 'shared/media_item', locals: { commercial: commercial }
-                    .caption
-                      - if can? :update, commercial
-                        = simple_form_for commercial, url: conference_program_proposal_commercial_path(conference_id: @conference.short_title, proposal_id: @event, id: commercial) do |f|
-                          = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{commercial.id}", required: 'required', type: 'url' }
+- can_manage_media = current_user.is_admin? || (current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference })
+%ul.nav.nav-tabs.mb-3{ role: 'tablist' }
+  %li.nav-item
+    = link_to 'Proposal', '#proposal-content', class: 'nav-link active', role: 'tab', 'data-bs-toggle' => 'tab'
+  - if can_manage_media
+    %li.nav-item
+      = link_to 'Media', '#commercials-content', class: 'nav-link', role: 'tab', 'data-bs-toggle' => 'tab'
+.tab-content
+  #proposal-content.tab-pane.show.active{ role: 'tabpanel' }
+    = render 'proposals/proposal_form'
+  - if can_manage_media
+    #commercials-content.tab-pane{ role: 'tabpanel' }
+      %p.text-muted
+        You can add video or slides for your proposal. This media will be displayed on the
+        = link_to 'public proposal page.', conference_program_proposal_path(@conference.short_title, @event)
+        %br
+        If you don't add media, the conference commercial will be displayed instead!
+      - if can? :create, @event.commercials.new
+        .row
+          .col-md-6
+            #resource-content
+            #resource-placeholder{ style: 'background-color:#d3d3d3; float: left; width: 400px; height: 250px; margin: 5px; border-width: 1px; border-style: solid; border-color: rgba(0,0,0,.2);' }
+        .row
+          .col-md-6
+            = simple_form_bs5_for(@event.commercials.build, url: conference_program_proposal_commercials_path(conference_id: @conference.short_title, proposal_id: @event)) do |f|
+              = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
+              hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Flickr.'
+              = f.button :submit, 'Add Media', class: 'btn btn-primary float-end', disabled: true, id: 'commercial_submit_action'
+        %hr
+      - @event.commercials.each_slice(3) do |slice|
+        .row.g-3.mb-3
+          - slice.each do |commercial|
+            - if commercial.persisted?
+              .col-md-4
+                .card
+                  .flexvideo{ id: "resource-content-#{commercial.id}"}
+                    = render partial: 'shared/media_item', locals: { commercial: commercial }
+                  .card-body
+                    - if can? :update, commercial
+                      = simple_form_bs5_for commercial, url: conference_program_proposal_commercial_path(conference_id: @conference.short_title, proposal_id: @event, id: commercial) do |f|
+                        = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{commercial.id}", required: 'required', type: 'url' }
+                        .d-flex.gap-2
                           = f.button :submit, 'Update', class: 'btn btn-success'
                           - if can? :destroy, commercial
                             = link_to 'Delete', conference_program_proposal_commercial_path(@conference.short_title, @event.id, commercial.id),
                             :method => :delete, :data => { :confirm => 'Are you sure?' }, class: 'btn btn-danger'
-                      - if commercial.versions.any?
-                        .text-right
-                          = "added by "
-                          = link_to_user(commercial.versions.last.whodunnit)
+                    - if commercial.versions.any?
+                      .text-end
+                        = "added by "
+                        = link_to_user(commercial.versions.last.whodunnit)

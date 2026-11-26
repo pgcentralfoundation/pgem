@@ -1,9 +1,9 @@
 .container-fluid
   .row
-    .col-md-2
+    .col-md-auto.portal-sidebar-col
       = render 'layouts/portal_sidebar'
-    .col-md-10
+    .col-md.portal-content
       #messages
-        =render 'layouts/messages'
+        = render 'layouts/messages'
       #content
         = yield

@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 .mb-4
   %h1 Revision History
   %p.text-muted.mb-0
@@ -57,7 +56,7 @@
                   %br
                   = "(#{version.created_at.strftime('%B %-d, %Y %H:%M')})"
 
-              = render partial: 'shared/object_changes_bs5', locals: { version: version }
+              = render partial: 'shared/object_changes', locals: { version: version }
 
             %td.text-end.text-nowrap
-              = render partial: 'shared/changelog_actions_bs5', locals: { version: version }
+              = render partial: 'shared/changelog_actions', locals: { version: version }

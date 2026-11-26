@@ -1,12 +1,6 @@
 require 'redcarpet/render_strip'
 
 module ApplicationHelper
-  # True when the screen opted into the Bootstrap 5 bundle via
-  # `- content_for :bs5, 'true'` in its view (or @bs5 in a controller).
-  def bs5?
-    @bs5 || content_for?(:bs5)
-  end
-
   BS5_WRAPPER_MAPPINGS = {
     boolean: :bs5_vertical_boolean, check_boxes: :bs5_vertical_collection,
     radio_buttons: :bs5_vertical_collection, file: :bs5_vertical_file,
@@ -104,7 +98,7 @@ module ApplicationHelper
             else
               'danger'
             end
-    bs5? ? "bg-#{color}" : "progress-bar-#{color}"
+    "bg-#{color}"
   end
 
   def target_progress_color(progress)

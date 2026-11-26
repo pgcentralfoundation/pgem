@@ -1,44 +1,29 @@
 - if ENV['OSEM_ICHAIN_ENABLED'] != 'true'
+  -# Plain links, not visible tabs: only the link to the inactive pane shows.
+  .signin-switch.mb-3{ role: 'tablist' }
+    %a.active{ href: '#signin-email', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with email
+    %a{ href: '#signin', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with password
   .tab-content
-    .tab-pane{role: 'tabpanel', id: 'signin'}
-      = form_tag(new_user_session_path, class: 'form-horizontal') do
-        %p
-          Sign-in
-          = link_to('#signin-email', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab', 'class' => 'text-info') do
-            or Sign-in with email
-        .form-group
-          %label{for: "user[login]", class: 'col-sm-2 control-label'}
-            Email
-          .col-sm-10
-            = text_field_tag 'user[login]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
-        .form-group
-          %label{for: "user[password]", class: 'col-sm-2 control-label'}
-            Password
-          .col-sm-10
-            = password_field_tag 'user[password]', nil, placeholder: 'Password', class: 'form-control', required: 'required'
-        .form-group
-          .col-sm-12
-            %button.btn.btn-success.pull-right
-              Sign in
+    #signin.tab-pane.fade{ role: 'tabpanel' }
+      = form_tag(new_user_session_path) do
+        .mb-3
+          %label.form-label{ for: 'user_login' } Email
+          = text_field_tag 'user[login]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
+        .mb-3
+          %label.form-label{ for: 'user_password' } Password
+          = password_field_tag 'user[password]', nil, placeholder: 'Password', class: 'form-control', required: 'required'
+        %p.text-end
+          %button.btn.btn-success Sign in
 
-    .tab-pane.active{role: 'tabpanel', id: 'signin-email'}
-      = form_tag(passwordless_user_session_path, class: 'form-horizontal') do
-        %p
-          Passwordless Sign-in
-          = link_to('#signin', role: 'tab', 'aria-controls' => 'home', 'data-toggle' => 'tab', 'class' => 'text-info') do
-            or Sign-in with password
-        .form-group
-          %label{for: "passwordless_user[email]", class: 'col-sm-2 control-label'}
-            Email
-          .col-sm-10
-            = text_field_tag 'passwordless_user[email]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
-        .form-group
-          .col-sm-12
-            %button.btn.btn-success.pull-right
-              Proceed
-    = render partial: 'devise/shared/openid'
-    %p.text-right
-      %a.small.btn.btn-default{"data-toggle" => "collapse", "data-target" =>  "#devise-help-sign-in"}
-        Need Help?
-      #devise-help-sign-in.collapse
-        = render partial: 'devise/shared/links'
+    #signin-email.tab-pane.fade.show.active{ role: 'tabpanel' }
+      = form_tag(passwordless_user_session_path) do
+        .mb-3
+          %label.form-label{ for: 'passwordless_user_email' } Email
+          = text_field_tag 'passwordless_user[email]', nil, placeholder: 'Email', class: 'form-control', required: 'required'
+        %p.text-end
+          %button.btn.btn-success Proceed
+  = render partial: 'devise/shared/openid'
+  %p.text-end
+    %a.small.btn.btn-outline-secondary.btn-sm{ href: '#devise-help-sign-in', data: { 'bs-toggle': 'collapse' } } Need Help?
+  #devise-help-sign-in.collapse
+    = render partial: 'devise/shared/links'

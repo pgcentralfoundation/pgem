@@ -37,7 +37,7 @@
             .modal-header
               %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
             .modal-body
-              = render partial: 'tickets/event_listing_bs5', locals: { event: event }
+              = render partial: 'tickets/event_listing', locals: { event: event }
 
     - else
       = select_tag("tickets[][#{ticket.id}]", options_for_select((0..ticket.purchase_quantity_available).to_a),

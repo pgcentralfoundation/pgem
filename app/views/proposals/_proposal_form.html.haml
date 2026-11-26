@@ -1,4 +1,4 @@
-= simple_form_for(@event, url: @url) do |f|
+= simple_form_bs5_for(@event, url: @url) do |f|
   %fieldset.inputs
     %legend
       %span Proposal Information
@@ -15,15 +15,14 @@
         include_blank: false, label: 'Speakers', input_html: { class: 'select-help-toggle', multiple: 'true' }
     - if can? :create, @event.speaker_invitations.new
       - unless @event.new_record?
-        .form-group
+        .mb-3
           - unless (current_user.is_admin)
-            %span.form_label
-              %label.control-label
-                Speakers
+            %label.form-label
+              Speakers
           %div
             = @event.speaker_names
             - if @event.invitations_left > 0
-              %a{ href: '#', class: 'btn btn-xs btn-info btn-outline', data: { toggle: 'modal', target: "#invite-speaker_#{@event.id}"} }
+              %a{ href: '#', class: 'btn btn-sm btn-outline-info', data: { 'bs-toggle': 'modal', 'bs-target': "#invite-speaker_#{@event.id}"} }
                 = "Invite speakers (#{@event.invitations_left} invitations left)"
           - if @event.pending_invitations.any?
             %div
@@ -47,14 +46,14 @@
         include_blank: false, label: 'Language', input_html: { class: 'select-help-toggle' }
 
     - @conference.program.event_types.each do |event_type|
-      %span{ class: 'help-block select-help-text event_event_type_id collapse', id: "#{event_type.id}-help" }
+      %div{ class: 'form-text mb-3 select-help-text event_event_type_id collapse', id: "#{event_type.id}-help" }
         = event_type.description
 
     = f.association :difficulty_level, as: :select, collection: @conference.program.difficulty_levels, input_html: { class: 'select-help-toggle' },
       include_blank: '(Please select)' if @conference.program.difficulty_levels.any?
 
     - @conference.program.difficulty_levels.each do |difficulty_level|
-      %span{ class: 'help-block select-help-text collapse event_difficulty_level_id', id: "#{difficulty_level.id}-help" }
+      %div{ class: 'form-text mb-3 select-help-text collapse event_difficulty_level_id', id: "#{difficulty_level.id}-help" }
         = difficulty_level.description
 
     = f.input :document, label: 'Presentation Slides', hint: "Upload PDF file containing the slides for your presentation"
@@ -89,18 +88,18 @@
                 include_blank: true
       = f.input :is_highlight
 
-    %p.text-right
-      = link_to '#description', 'data-toggle' => 'collapse' do
+    %p.text-end
+      = link_to '#description', 'data-bs-toggle' => 'collapse' do
         Do you require something special?
     .collapse#description
       = f.input :description, input_html: { rows: 5 }, label: 'Requirements', placeholder: 'Eg. Whiteboard, printer, or something like that.'
 
 
-  %p.text-right
+  %p.text-end
     - if @event.new_record?
-      = f.submit 'Create Proposal', class: 'btn btn-success'
+      = f.submit 'Create Proposal', class: 'btn btn-primary'
     - else
-      = f.submit 'Update Proposal', class: 'btn btn-success'
+      = f.submit 'Update Proposal', class: 'btn btn-primary'
 
 :javascript
   $(document).ready(function() {
@@ -112,17 +111,18 @@
 
 
 - unless @event.new_record?
-  .modal.fade{ id: "invite-speaker_#{@event.id}", 'role' => 'dialog', 'aria-hidden' => 'true' }
+  .modal.fade{ id: "invite-speaker_#{@event.id}", 'role' => 'dialog', 'aria-hidden' => 'true', tabindex: -1 }
     .modal-dialog
       .modal-content
         .modal-header
-          %h3
+          %h3.modal-title.fs-5
             Invite another speaker
+          %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
         .modal-body
-          = simple_form_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
+          = simple_form_bs5_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
             = f.input :email, as: :email
-            %button{class: 'btn btn-primary'}
-              Invite
-            .pull-right
-              %button{class: 'btn btn-danger', 'data-dismiss'=> 'modal', 'aria-hidden'=>'true'}
+            .d-flex.justify-content-between
+              %button{class: 'btn btn-primary'}
+                Invite
+              %button{class: 'btn btn-danger', type: 'button', 'data-bs-dismiss'=> 'modal', 'aria-hidden'=>'true'}
                 Cancel

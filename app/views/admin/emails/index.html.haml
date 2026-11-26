@@ -1,4 +1,3 @@
-- content_for :bs5, 'true'
 .row
   .col-md-8
     = simple_form_bs5_for(@settings, url: admin_conference_email_path(@conference.short_title, @conference.email_settings), html: {multipart: true}) do |f|
