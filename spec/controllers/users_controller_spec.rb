@@ -2,11 +2,13 @@ require 'spec_helper'
 
 describe UsersController do
   let!(:first_user) { create(:user) }
-  let!(:user) { create(:user, name: 'My Name') }
+  let!(:user) { create(:user, name: 'My Name', first_name: 'My') }
+  # public profiles and profile edits are limited to users who took part in a conference
+  let!(:registration) { create(:registration, user: user) }
 
   describe 'GET #show' do
     before :each do
-      get :show, id: user.id
+      get :show, params: { id: user.id }
     end
 
     it 'renders show template' do
@@ -33,7 +35,7 @@ describe UsersController do
   describe 'GET #edit' do
     it 'assigns the right value to @user' do
       sign_in user
-      get :edit, id: user.id
+      get :edit, params: { id: user.id }
       expect(assigns(:user)).to eq user
     end
   end
@@ -42,7 +44,9 @@ describe UsersController do
     context 'with valid attributes' do
       before :each do
         sign_in user
-        patch :update, id: user.id, user: attributes_for(:user, name: 'My Test Name')
+        # the spam classifier is not under test here
+        allow(UserClassifier.instance).to receive(:check).and_return(score: 0)
+        patch :update, params: { id: user.id, user: { first_name: 'My Test' } }
         user.reload
       end
 
@@ -51,7 +55,7 @@ describe UsersController do
       end
 
       it 'changes user attributes' do
-        expect(user.name).to eq 'My Test Name'
+        expect(user.first_name).to eq 'My Test'
       end
 
       it 'redirects to show' do

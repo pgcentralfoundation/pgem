@@ -17,6 +17,7 @@ feature Conference do
       fill_in 'venue_name', with: 'Example University'
       fill_in 'venue_street', with: 'Example Street 42'
       fill_in 'venue_city', with: 'Example City'
+      fill_in 'venue_state', with: 'Example State'
       fill_in 'venue_postalcode', with: '12345'
       select  'Germany', from: 'venue_country'
       fill_in 'venue_website', with: 'www.example.com'
@@ -35,8 +36,7 @@ feature Conference do
 
       # edit the venue
       click_link 'Edit Venue'
-      expect(page.find("//*[@id='venue_submit_action']").
-                 text).to eq('Update Venue')
+      expect(page).to have_button('Update Venue')
       fill_in 'venue_name', with: 'Example University new'
       fill_in 'venue_website', with: 'www.example.com new'
       fill_in 'venue_description', with: 'new'

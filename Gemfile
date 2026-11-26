@@ -291,6 +291,8 @@ end
 group :test do
   # as test framework
   gem 'rspec-rails'
+  # assigns/assert_template in controller specs
+  gem 'rails-controller-testing'
   gem 'database_cleaner'
   gem 'capybara'
   gem 'poltergeist'

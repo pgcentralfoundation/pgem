@@ -44,7 +44,7 @@ describe Mailbot do
       end
 
       include_examples 'mailer actions' do
-        let(:mail) { Mailbot.acceptance_mail(event).deliver_now }
+        let(:mail) { Mailbot.acceptance_mail(event, user).deliver_now }
       end
     end
 
@@ -56,7 +56,7 @@ describe Mailbot do
       end
 
       include_examples 'mailer actions' do
-        let(:mail) { Mailbot.rejection_mail(event).deliver_now }
+        let(:mail) { Mailbot.rejection_mail(event, user).deliver_now }
       end
     end
 
@@ -68,7 +68,7 @@ describe Mailbot do
       end
 
       include_examples 'mailer actions' do
-        let(:mail) { Mailbot.confirm_reminder_mail(event).deliver_now }
+        let(:mail) { Mailbot.confirm_reminder_mail(event, user).deliver_now }
       end
     end
   end

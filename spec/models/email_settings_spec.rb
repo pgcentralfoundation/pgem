@@ -36,12 +36,11 @@ describe EmailSettings do
 
     context 'user does not have name' do
       before do
-        user.update(name: nil)
-        username_hash = { 'name' => 'johnd' }
-        expected_hash.merge!(username_hash)
+        user.update(name: nil, first_name: 'John', last_name: 'Doe')
+        expected_hash.merge!('name' => 'John Doe')
       end
 
-      it 'returns correct key-value pairs with username as name' do
+      it 'returns correct key-value pairs with first and last name as name' do
         expect(conference.email_settings.get_values(conference, user)).to eq expected_hash
       end
     end

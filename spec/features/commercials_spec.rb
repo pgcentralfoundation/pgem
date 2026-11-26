@@ -47,6 +47,8 @@ feature Commercial do
                                   user_id: participant.id,
                                   event_id: event.id,
                                   event_role: 'submitter')]
+      # PGEM shows the Media tab to admins, organizers and cfp reviewers only
+      participant.add_role :cfp, conference
       sign_in participant
     end
 
@@ -56,26 +58,27 @@ feature Commercial do
 
     scenario 'adds a valid commercial of an event', feature: true, versioning: true, js: true do
       visit edit_conference_program_proposal_path(conference.short_title, event.id)
-      click_link 'Commercials'
+      click_link 'Media'
       fill_in 'commercial_url', with: 'https://www.youtube.com/watch?v=M9bq_alk-sw'
 
       # Workaround to enable the 'Create Commercial' button
       page.execute_script("$('#commercial_submit_action').prop('disabled', false)")
 
-      click_button 'Create Commercial'
+      click_button 'Add Media'
       expect(flash).to eq('Commercial was successfully created.')
       expect(event.commercials.count).to eq(1)
     end
 
     scenario 'does not add an invalid commercial of an event', feature: true, js: true do
       visit edit_conference_program_proposal_path(conference.short_title, event.id)
-      click_link 'Commercials'
+      click_link 'Media'
       fill_in 'commercial_url', with: 'invalid_commercial_url'
+      page.execute_script("document.querySelectorAll('form').forEach(function (f) { f.noValidate = true })")
 
       # Workaround to enable the 'Create Commercial' button
       page.execute_script("$('#commercial_submit_action').prop('disabled', false)")
 
-      click_button 'Create Commercial'
+      click_button 'Add Media'
       expect(flash).to include('An error prohibited this Commercial from being saved:')
       expect(current_path).to eq edit_conference_program_proposal_path(conference.short_title, event.id)
       expect(event.commercials.count).to eq(0)
@@ -86,7 +89,7 @@ feature Commercial do
                           commercialable_id: event.id,
                           commercialable_type: 'Event')
       visit edit_conference_program_proposal_path(conference.short_title, event.id)
-      click_link 'Commercials'
+      click_link 'Media'
       fill_in "commercial_url_#{commercial.id}", with: 'https://www.youtube.com/watch?v=M9bq_alk-sw'
       click_button 'Update'
       expect(flash).to eq('Commercial was successfully updated.')
@@ -100,8 +103,9 @@ feature Commercial do
                           commercialable_id: event.id,
                           commercialable_type: 'Event')
       visit edit_conference_program_proposal_path(conference.short_title, event.id)
-      click_link 'Commercials'
+      click_link 'Media'
       fill_in "commercial_url_#{commercial.id}", with: 'invalid_commercial_url'
+      page.execute_script("document.querySelectorAll('form').forEach(function (f) { f.noValidate = true })")
       click_button 'Update'
       expect(flash).to include('An error prohibited this Commercial from being saved:')
       expect(current_path).to eq edit_conference_program_proposal_path(conference.short_title, event.id)
@@ -114,7 +118,7 @@ feature Commercial do
              commercialable_id: event.id,
              commercialable_type: 'Event')
       visit edit_conference_program_proposal_path(conference.short_title, event.id)
-      click_link 'Commercials'
+      click_link 'Media'
       click_link 'Delete'
       page.driver.network_traffic
       expect(flash).to eq('Commercial was successfully destroyed.')

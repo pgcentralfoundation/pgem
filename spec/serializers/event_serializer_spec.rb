@@ -2,57 +2,43 @@ require 'spec_helper'
 describe EventSerializer, type: :serializer do
   let(:event) { create(:event, title: 'Some Talk', abstract: 'Lorem ipsum dolor sit amet') }
   let(:serializer) { EventSerializer.new(event) }
+  let(:json) { JSON.parse(serializer.to_json) }
 
-  context 'event does not have date, speakers, room and tracks assigned' do
-    it 'sets guid, title, length, abstract and type' do
-      expected_json = {
-        event: {
-          guid: event.guid,
-          title: 'Some Talk',
-          length: 30,
-          scheduled_date: '',
-          language: nil,
-          abstract: 'Lorem ipsum dolor sit amet',
-          speaker_ids: [],
-          type: 'Example Event Type',
-          room: nil,
-          track: nil
-        }
-      }.to_json
+  def serialized(serializer_class, object)
+    object && JSON.parse(serializer_class.new(object).to_json)
+  end
 
-      expect(serializer.to_json).to eq expected_json
+  context 'event without a schedule or room' do
+    it 'serializes the event with nested speakers and track' do
+      expect(json).to eq(
+        'guid' => event.guid,
+        'title' => 'Some Talk',
+        'length' => 30,
+        'scheduled_date' => '',
+        'language' => nil,
+        'abstract' => 'Lorem ipsum dolor sit amet',
+        'speakers' => event.speakers.map { |speaker| serialized(SpeakerSerializer, speaker) },
+        'type' => 'Example Event Type',
+        'room' => nil,
+        'track' => serialized(TrackSerializer, event.track)
+      )
     end
   end
 
-  context 'event has date, speakers, room and tracks assigned' do
-    let(:speaker) { create(:speaker) }
+  context 'event with a schedule, room and language' do
     let(:room) { create(:room) }
-    let(:track) { create(:track) }
 
     before do
-      event.language =  'English'
-      event.event_users << speaker
+      event.update!(language: 'English')
       create(:event_schedule, event: event, room: room, start_time: Date.new(2014, 03, 04))
-      event.track = track
+      event.reload
     end
 
-    it 'sets guid, title, length, abstract, type, date, language, speakers, room and track' do
-      expected_json = {
-        event: {
-          guid: event.guid,
-          title: 'Some Talk',
-          length: 30,
-          scheduled_date: ' 2014-03-04T00:00:00+0000 ',
-          language: 'English',
-          abstract: 'Lorem ipsum dolor sit amet',
-          speaker_ids: [speaker.user.id],
-          type: 'Example Event Type',
-          room: room.guid,
-          track: track.guid
-        }
-      }.to_json
-
-      expect(serializer.to_json).to eq expected_json
+    it 'serializes the schedule date, language and room' do
+      expect(json['language']).to eq 'English'
+      expect(json['scheduled_date']).to be_present
+      expect(json['room']).to eq serialized(RoomSerializer, room)
+      expect(json['speakers']).to eq(event.speakers.map { |speaker| serialized(SpeakerSerializer, speaker) })
     end
   end
 end

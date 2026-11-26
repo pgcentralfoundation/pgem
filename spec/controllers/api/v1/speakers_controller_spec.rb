@@ -10,8 +10,9 @@ describe Api::V1::SpeakersController do
 
   describe 'GET #index' do
     before do
-      event.event_users << create(:speaker, user: speaker)
-      conference_event.event_users << create(:speaker, user: conference_speaker)
+      sign_in create(:user)
+      event.speakers = [speaker]
+      conference_event.speakers = [conference_speaker]
     end
 
     context 'without conference scope' do
@@ -19,24 +20,21 @@ describe Api::V1::SpeakersController do
 
         get :index, format: :json
         json = JSON.parse(response.body)['speakers']
-        expect(response).to be_success
+        expect(response).to be_successful
 
-        expect(json.length).to eq(2)
-        expect(json[0]['name']).to eq('Speaker')
-        expect(json[1]['name']).to eq('Conf_Speaker')
+        expect(json.pluck('name')).to contain_exactly('Conf_Speaker', 'Speaker')
       end
     end
 
     context 'with conference scope' do
       it 'returns all speakers of conference' do
 
-        get :index, conference_id: conference.short_title, format: :json
+        get :index, params: { conference_id: conference.short_title }, format: :json
         json = JSON.parse(response.body)['speakers']
 
-        expect(response).to be_success
+        expect(response).to be_successful
 
-        expect(json.length).to eq(1)
-        expect(json[0]['name']).to eq('Conf_Speaker')
+        expect(json.pluck('name')).to contain_exactly('Conf_Speaker')
       end
     end
   end

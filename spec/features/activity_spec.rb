@@ -5,11 +5,11 @@ feature Activity do
   let!(:organizer_role) { Role.find_by(name: 'organizer', resource: conference) }
   let!(:organizer) { create(:user, role_ids: [organizer_role.id]) }
 
-  scenario 'Add a lodging', feature: true, js: true do
+  scenario 'Add an activity', feature: true, js: true do
     path = "#{Rails.root}/app/assets/images/rails.png"
 
     sign_in organizer
-    visit admin_conference_lodgings_path(
+    visit admin_conference_activities_path(
               conference_id: conference.short_title)
     # Add activity
     click_link 'Add Activity'
@@ -70,7 +70,7 @@ feature Activity do
 
     # Validations
     expect(flash).to eq('Activity successfully deleted.')
-    expect(page.has_content?(CGI.escapeHTML(lodging.name))).to be false
+    expect(page.has_content?(CGI.escapeHTML(activity.name))).to be false
     expect(Activity.count).to eq(0)
   end
 end
