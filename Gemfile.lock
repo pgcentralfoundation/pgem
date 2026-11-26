@@ -21,24 +21,19 @@ GIT
 GEM
   remote: https://rails-assets.org/
   specs:
-    rails-assets-bootstrap (3.4.1)
-      rails-assets-jquery (>= 1.9.1, < 4)
-    rails-assets-bootstrap-markdown (2.10.0)
-      rails-assets-bootstrap (~> 3)
     rails-assets-chartjs (4.4.7)
     rails-assets-date.format (1.2.3)
     rails-assets-holderjs (2.9.6)
     rails-assets-jquery (3.7.1)
-    rails-assets-jquery-smooth-scroll (2.2.0)
-      rails-assets-jquery (>= 1.7.0)
-    rails-assets-markdown (0.5.0)
-    rails-assets-momentjs (2.30.1)
     rails-assets-spectrum (1.8.0)
       rails-assets-jquery (>= 1.7.2)
     rails-assets-tinycolor (1.6.0)
-    rails-assets-to-markdown (3.1.1)
     rails-assets-trianglify (1.2.0)
     rails-assets-waypoints (4.0.1)
+    sprockets (4.2.2)
+      concurrent-ruby (~> 1.0)
+      logger
+      rack (>= 2.2.4, < 4)
 
 GEM
   remote: https://rubygems.org/
@@ -175,14 +170,6 @@ GEM
       debug_inspector (>= 1.2.0)
     bootsnap (1.25.0)
       msgpack (~> 1.5)
-    bootstrap-sass (3.4.1)
-      autoprefixer-rails (>= 5.2.1)
-      sassc (>= 2.0.0)
-    bootstrap-social-rails (4.12.0)
-      railties (>= 3.1)
-    bootstrap-switch-rails (3.2.2)
-    bootstrap3-datetimepicker-rails (4.17.47)
-      momentjs-rails (>= 2.8.1)
     braintree (4.35.0)
       builder (>= 3.2.4)
       rexml (>= 3.1.9)
@@ -425,11 +412,6 @@ GEM
       reline (>= 0.4.2)
     iso-639 (0.3.8)
       csv
-    jquery-datatables-rails (3.4.0)
-      actionpack (>= 3.1)
-      jquery-rails
-      railties (>= 3.1)
-      sass-rails
     jquery-rails (4.3.5)
       rails-dom-testing (>= 1, < 3)
       railties (>= 4.2.0)
@@ -509,8 +491,6 @@ GEM
     mobility (1.3.2)
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
-    momentjs-rails (2.29.4.1)
-      railties (>= 3.1)
     monetize (1.13.0)
       money (~> 6.12)
     money (6.19.0)
@@ -758,8 +738,6 @@ GEM
     ruby2_keywords (0.0.5)
     rubyzip (2.3.2)
     safely_block (0.4.1)
-    sass-rails (6.0.0)
-      sassc-rails (~> 2.1, >= 2.1.1)
     sassc (2.4.0)
       ffi (~> 1.9)
     sassc-rails (2.1.2)
@@ -775,7 +753,6 @@ GEM
     seed_dump (3.4.1)
       activerecord (>= 4)
       activesupport (>= 4)
-    selectize-rails (0.12.6)
     shellany (0.0.1)
     shoulda-matchers (7.0.1)
       activesupport (>= 7.1)
@@ -817,10 +794,6 @@ GEM
     spring (4.2.1)
     spring-commands-rspec (1.0.4)
       spring (>= 0.9.1)
-    sprockets (4.2.2)
-      concurrent-ruby (~> 1.0)
-      logger
-      rack (>= 2.2.4, < 4)
     sprockets-rails (3.5.2)
       actionpack (>= 6.1)
       activesupport (>= 6.1)
@@ -928,10 +901,6 @@ DEPENDENCIES
   better_tempfile
   binding_of_caller
   bootsnap
-  bootstrap-sass (~> 3.4.1)
-  bootstrap-social-rails
-  bootstrap-switch-rails (~> 3.2.2)
-  bootstrap3-datetimepicker-rails (~> 4.17.47)
   braintree
   byebug (~> 11.1.3)
   cancancan
@@ -977,7 +946,6 @@ DEPENDENCIES
   image_processing (~> 1.2)
   invoice_printer
   iso-639
-  jquery-datatables-rails
   jquery-rails (~> 4.3.5)
   jquery-slick-rails
   jquery-ui-rails (~> 6.0.1)
@@ -1010,17 +978,12 @@ DEPENDENCIES
   pry
   puma
   rails (~> 8.1)
-  rails-assets-bootstrap-markdown!
   rails-assets-chartjs!
   rails-assets-date.format!
   rails-assets-holderjs!
   rails-assets-jquery!
-  rails-assets-jquery-smooth-scroll!
-  rails-assets-markdown!
-  rails-assets-momentjs!
   rails-assets-spectrum!
   rails-assets-tinycolor!
-  rails-assets-to-markdown (~> 3)!
   rails-assets-trianglify!
   rails-assets-waypoints!
   rails-i18n
@@ -1039,10 +1002,10 @@ DEPENDENCIES
   ruby-oembed (~> 0.14.0)
   rubyzip (>= 1.3.0)
   sassc
+  sassc-rails
   sched (~> 0.1.13)
   schema_dot_org!
   seed_dump
-  selectize-rails
   shoulda-matchers
   simple_calendar (~> 2.4.3)
   simple_form
@@ -1050,6 +1013,7 @@ DEPENDENCIES
   spina (~> 2.21.0)
   spina-blog!
   spring-commands-rspec
+  sprockets-rails
   stripe
   stripe-ruby-mock
   terser

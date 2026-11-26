@@ -78,6 +78,8 @@ gem 'haml-rails'
 # for stylesheets
 # gem 'sass-rails', '5.0.8'
 gem 'sassc'
+gem 'sassc-rails'
+gem 'sprockets-rails'
 
 # as compressor for JavaScript assets - uglifier can't parse the ES6+
 # (class/extends/import/export) syntax Spina and its own controllers ship,
@@ -88,7 +90,6 @@ gem 'terser'
 
 # as the front-end framework
 # gem 'mini_racer'
-gem 'bootstrap-sass', '~> 3.4.1'
 gem 'autoprefixer-rails'
 gem 'simple_form'
 gem 'cocoon'
@@ -117,10 +118,6 @@ source 'https://rails-assets.org' do
   gem 'rails-assets-holderjs'
   # for formating dates
   gem 'rails-assets-date.format'
-  # for or parsing, validating, manipulating, and formatting dates
-  gem 'rails-assets-momentjs'
-  # for smooth scrolling
-  gem 'rails-assets-jquery-smooth-scroll'
   # as color picker
   gem 'rails-assets-spectrum'
   # for color manipulation
@@ -129,18 +126,10 @@ source 'https://rails-assets.org' do
   gem 'rails-assets-trianglify'
   # for scroll way points
   gem 'rails-assets-waypoints'
-  # for markdown editors
-  gem 'rails-assets-bootstrap-markdown'
-  gem 'rails-assets-markdown'
-  gem 'rails-assets-to-markdown', '~> 3'
   gem 'rails-assets-chartjs'
 end
 
-# as date picker
-gem 'bootstrap3-datetimepicker-rails', '~> 4.17.47'
-
 # datatables server-side processing
-gem 'jquery-datatables-rails'
 gem 'ajax-datatables-rails'
 
 # for charts
@@ -219,9 +208,6 @@ gem 'money-rails'
 # for lists
 gem 'acts_as_list'
 
-# for switch checkboxes
-gem 'bootstrap-switch-rails', '~> 3.2.2'
-
 # for parsing OEmbed data
 gem 'ruby-oembed', '~> 0.14.0'
 
@@ -240,14 +226,8 @@ gem 'factory_bot_rails', '~> 6.5.1'
 # for integrating Stripe payment gateway
 gem 'stripe'
 
-# for multiple speakers select on proposal/event forms
-gem 'selectize-rails'
-
 # metadata for reach search results on google pages
 gem 'schema_dot_org', git: 'https://github.com/eug3nix/schema-dot-org', branch: 'pgem_entities'
-
-# event social sharing bootstrap buttons
-gem 'bootstrap-social-rails'
 
 # for readable propopsal urls
 gem 'friendly_id', '~> 5.4.2'
