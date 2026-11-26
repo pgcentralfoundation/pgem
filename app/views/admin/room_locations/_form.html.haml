@@ -7,7 +7,7 @@
       = @room_location.description
 .row
   .col-md-8
-    = simple_form_bs5_for(@room_location, url: (@room_location.new_record? ? admin_conference_venue_room_locations_path : admin_conference_venue_room_location_path(@conference.short_title, @room_location))) do |f|
+    = simple_form_for(@room_location, url: (@room_location.new_record? ? admin_conference_venue_room_locations_path : admin_conference_venue_room_location_path(@conference.short_title, @room_location))) do |f|
       = f.input :description, input_html: { autofocus: true}
       %p.text-end
         = f.button :submit, class: 'btn btn-primary'

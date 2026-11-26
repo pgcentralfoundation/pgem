@@ -5,7 +5,7 @@
         New
 .row
   .col-md-8
-    = simple_form_bs5_for(@sponsorship, url: (@sponsorship.new_record? ? admin_conference_sponsorships_path : admin_conference_sponsorship_path(@conference.short_title, @sponsorship))) do |f|
+    = simple_form_for(@sponsorship, url: (@sponsorship.new_record? ? admin_conference_sponsorships_path : admin_conference_sponsorship_path(@conference.short_title, @sponsorship))) do |f|
       = f.association :sponsor, collection: @sponsors || Sponsor.all
       = f.association :sponsorship_level, collection: @conference.sponsorship_levels
       %p.text-end

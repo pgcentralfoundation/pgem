@@ -3,7 +3,7 @@
   = @benefit.name
 .row
   .col-md-6
-    = simple_form_bs5_for(@benefit_response, url: (@benefit_response.new_record? ? portal_sponsor_conference_benefit_responses_path : portal_sponsor_conference_benefit_response_path(@sponsor.short_name, @conference.short_title, @benefit_response))) do |f|
+    = simple_form_for(@benefit_response, url: (@benefit_response.new_record? ? portal_sponsor_conference_benefit_responses_path : portal_sponsor_conference_benefit_response_path(@sponsor.short_name, @conference.short_title, @benefit_response))) do |f|
       - if @benefit.value_type == 'text'
         = f.input :text_response, label: @benefit.name, hint: markdown(@benefit.description), input_html: { rows: 5, maxlength: 500 }
       - if @benefit.value_type == 'file'

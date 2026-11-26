@@ -7,7 +7,7 @@
       = @integration.integration_type
 .row
   .col-md-8
-    = simple_form_bs5_for(@integration, url: (@integration.new_record? ? admin_conference_integrations_path : admin_conference_integration_path(@conference.short_title, @integration))) do |f|
+    = simple_form_for(@integration, url: (@integration.new_record? ? admin_conference_integrations_path : admin_conference_integration_path(@conference.short_title, @integration))) do |f|
       = f.input :integration_type, as: :select, collection: Integration.integration_types.keys
       = f.input :key
       = f.input :url

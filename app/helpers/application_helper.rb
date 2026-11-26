@@ -1,30 +1,6 @@
 require 'redcarpet/render_strip'
 
 module ApplicationHelper
-  BS5_WRAPPER_MAPPINGS = {
-    boolean: :bs5_vertical_boolean, check_boxes: :bs5_vertical_collection,
-    radio_buttons: :bs5_vertical_collection, file: :bs5_vertical_file,
-    select: :bs5_vertical_select, time_zone: :bs5_vertical_select, date: :bs5_vertical_multi_select,
-    datetime: :bs5_vertical_multi_select, time: :bs5_vertical_multi_select,
-    range: :bs5_vertical_range
-  }.freeze
-
-  # simple_form_for with the Bootstrap 5 wrappers; checkboxes use the inline style
-  # those wrappers expect (the BS3 forms use :nested globally).
-  def simple_form_bs5_for(record, options = {}, &block)
-    options = options.merge(
-      wrapper: :bs5_vertical_form, wrapper_mappings: BS5_WRAPPER_MAPPINGS,
-      defaults: { boolean_style: :inline }.merge(options[:defaults] || {})
-    )
-    simple_form_for(record, options, &block)
-  end
-
-  # simple_fields_for with the BS5 wrappers, for fields nested in a simple_form_bs5_for form.
-  def simple_fields_bs5_for(record, options = {}, &block)
-    options = options.merge(wrapper: :bs5_vertical_form, wrapper_mappings: BS5_WRAPPER_MAPPINGS)
-    simple_fields_for(record, options, &block)
-  end
-
   ##
   # Checks if the voting has already started, or if it has already ended
   #
@@ -170,8 +146,8 @@ module ApplicationHelper
     end
   end
 
-  # BS5 puts .active on the .nav-link itself, not on the <li>.
-  def bs5_nav_link_class(link)
+  # .active goes on the .nav-link itself, not on the <li>.
+  def nav_link_class(link)
     current_page?(link) ? 'nav-link active' : 'nav-link'
   end
 

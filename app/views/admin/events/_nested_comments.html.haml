@@ -7,7 +7,7 @@
       %div
         %a.comment-reply-link.d-block.text-end{href: "#"} Reply
         .comment-reply.mt-2
-          = simple_form_bs5_for :comment, url:  "#{comment_admin_conference_program_event_path(@conference.short_title, comment.commentable_id)}", method: :post do |f|
+          = simple_form_for :comment, url:  "#{comment_admin_conference_program_event_path(@conference.short_title, comment.commentable_id)}", method: :post do |f|
             = f.input :body, input_html: { required: true }
             %input{name: "parent", type: "hidden", value: "#{comment.id}"}
             %input{name: "authenticity_token", type: "hidden", value: "#{form_authenticity_token}"}

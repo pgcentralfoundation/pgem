@@ -3,7 +3,7 @@
     %h1.mb-4 Registration Period
 .row
   .col-md-4
-    = simple_form_bs5_for(@registration_period, url: admin_conference_registration_period_path(@conference.short_title)) do |f|
+    = simple_form_for(@registration_period, url: admin_conference_registration_period_path(@conference.short_title)) do |f|
       = f.input :start_date, as: :string, input_html: { id: 'registration-period-start-datepicker',start_date: @conference.start_date,end_date: @conference.end_date, readonly: 'readonly'  }
       = f.input :end_date, as: :string, input_html: { id: 'registration-period-end-datepicker', readonly: 'readonly'  }
       = f.input :early_bird_date, as: :string, input_html: { id: 'registration-period-early-bird-datepicker', readonly: 'readonly'  }

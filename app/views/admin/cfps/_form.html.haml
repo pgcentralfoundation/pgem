@@ -3,7 +3,7 @@
     %h1.mb-4 Call for Papers
 .row
   .col-md-8
-    = simple_form_bs5_for(@cfp, url: admin_conference_program_cfp_path(@conference.short_title), html: {multipart: true}) do |f|
+    = simple_form_for(@cfp, url: admin_conference_program_cfp_path(@conference.short_title), html: {multipart: true}) do |f|
       = f.input :start_date, as: :string, input_html: { id: "registration-period-start-datepicker", start_date: @conference.start_date, end_date: @conference.end_date, readonly: "readonly"  }
       = f.input :end_date, as: :string, input_html: { id: "registration-period-end-datepicker", readonly: "readonly"  }
       = f.input :reg_reminder_end, as: :string, input_html: { id: "speaker-registration-deadline-datepicker", readonly: "readonly" }, hint: "If set, send registration reminders to unregistered conference speakers till this date"

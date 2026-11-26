@@ -7,20 +7,20 @@
 %ul.nav.nav-pills.flex-column.admin-sidebar
   - if can? :index, User
     %li.nav-item
-      = link_to admin_users_path, class: bs5_nav_link_class(admin_users_path) do
+      = link_to admin_users_path, class: nav_link_class(admin_users_path) do
         %span.fa.fa-user
         Users
   - if can? :index, Sponsor
     %li.nav-item
-      = link_to admin_sponsors_path, class: bs5_nav_link_class(admin_sponsors_path) do
+      = link_to admin_sponsors_path, class: nav_link_class(admin_sponsors_path) do
         %span.fa.fa-users
         Sponsors
   - if can? :index, PaperTrail::Version.new(item_type: 'User')
     %li.nav-item
-      = link_to admin_revision_history_path, class: bs5_nav_link_class(admin_revision_history_path) do
+      = link_to admin_revision_history_path, class: nav_link_class(admin_revision_history_path) do
         %span.fa.fa-history
         Revision History
   %li.nav-item
-    = link_to admin_reports_visits_path, class: bs5_nav_link_class(admin_reports_visits_path) do
+    = link_to admin_reports_visits_path, class: nav_link_class(admin_reports_visits_path) do
       %span.fa.fa-bar-chart-o
       Visit Reports

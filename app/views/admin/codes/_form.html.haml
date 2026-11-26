@@ -7,7 +7,7 @@
       = @code.name
 .row
   .col-md-8
-    = simple_form_bs5_for(@code, url: (@code.new_record? ? admin_conference_codes_path : admin_conference_code_path(@conference.short_title, @code))) do |f|
+    = simple_form_for(@code, url: (@code.new_record? ? admin_conference_codes_path : admin_conference_code_path(@conference.short_title, @code))) do |f|
       = f.input :name
       = f.association :code_type
       = f.input :discount, hint: 'This is this discount percentage'

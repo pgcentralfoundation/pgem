@@ -114,7 +114,7 @@
       Feedback
     - if @conference.program && @conference.program.rating && @conference.program.rating > 0
       = render partial: 'voting'
-      = simple_form_bs5_for :comment, url: comment_conference_program_proposal_path(@conference.short_title, @event.id), method: :post do |f|
+      = simple_form_for :comment, url: comment_conference_program_proposal_path(@conference.short_title, @event.id), method: :post do |f|
         = f.input :body, label: "Comment", input_html: { required: true }
         %p.text-end
           = f.submit 'Add Comment', class: 'btn btn-primary'

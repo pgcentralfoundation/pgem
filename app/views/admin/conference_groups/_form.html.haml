@@ -7,7 +7,7 @@
       = @conference_group.name
 .row
   .col-md-8
-    = simple_form_bs5_for(@conference_group, url: (@conference_group.new_record? ? admin_conference_groups_path : admin_conference_group_path(@conference_group))) do |f|
+    = simple_form_for(@conference_group, url: (@conference_group.new_record? ? admin_conference_groups_path : admin_conference_group_path(@conference_group))) do |f|
       = f.input :name
       %p.text-end
         = f.button :submit, class: 'btn btn-primary'

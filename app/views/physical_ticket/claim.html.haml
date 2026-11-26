@@ -6,7 +6,7 @@
     .col-md-8
       .tab-content
         .tab-pane.show.active{role: 'tabpanel', id: 'signup'}
-          = simple_form_bs5_for(@physical_ticket, url: assign_conference_physical_ticket_path()) do |f|
+          = simple_form_for(@physical_ticket, url: assign_conference_physical_ticket_path()) do |f|
             = f.input :first_name, required: true, label: "First Name"
             = f.input :last_name, required: true, label: "Last Name"
             = f.input :title, required: true

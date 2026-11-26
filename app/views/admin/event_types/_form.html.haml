@@ -7,7 +7,7 @@
       = @event_type.title
 .row
   .col-md-4
-    = simple_form_bs5_for(@event_type, url: (@event_type.new_record? ? admin_conference_program_event_types_path : admin_conference_program_event_type_path(@conference.short_title, @event_type))) do |f|
+    = simple_form_for(@event_type, url: (@event_type.new_record? ? admin_conference_program_event_types_path : admin_conference_program_event_type_path(@conference.short_title, @event_type))) do |f|
       = f.input :title
       = f.input :length, input_html: { size: 3, type: 'number', step: EventType::LENGTH_STEP, min: EventType::LENGTH_STEP }
       = f.input :description

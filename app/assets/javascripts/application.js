@@ -1,5 +1,3 @@
-// Parallel Bootstrap 5 bundle (bundled Popper included). Vendored under
-// vendor/assets/javascripts/bs5 until we switch to the gem. BS3 plugins are not loaded.
 //= require jquery
 //= require jquery_ujs
 //= require jquery-ui/widgets/draggable

@@ -1,7 +1,7 @@
 %h1.mb-4 Splashpage
 .row
   .col-md-8
-    = simple_form_bs5_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
+    = simple_form_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
       %fieldset.inputs
         %legend
           %span Components

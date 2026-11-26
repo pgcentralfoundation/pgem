@@ -5,7 +5,7 @@
         %h3.modal-title.fs-5{id: 'apply-code-header'}
           Enter Promotional Code
       .modal-body
-        = simple_form_bs5_for('promo_code', url: conference_tickets_path(@conference.short_title), method: :get) do |f|
+        = simple_form_for('promo_code', url: conference_tickets_path(@conference.short_title), method: :get) do |f|
           = f.input :pcode, label: false
           .d-flex.gap-2
             = f.button :submit, 'Apply', class: 'btn btn-primary', id: 'apply_code'

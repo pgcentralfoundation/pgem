@@ -1,5 +1,3 @@
-// App-level behaviour for Bootstrap 5 screens (port from osem.js as screens migrate).
-
 // Admin sidebar: "Show More/Less" reveals archived conferences without closing the dropdown.
 $(function () {
   $('#expand_archive').on('click', function (event) {
@@ -62,7 +60,7 @@ $(function () {
   $('[data-bs-toggle="tooltip"]').each(function () { bootstrap.Tooltip.getOrCreateInstance(this) })
 })
 
-// Flash messages sent with ajax responses (unobtrusive_flash) rendered as BS5 alerts.
+// Flash messages sent with ajax responses (unobtrusive_flash) rendered as Bootstrap alerts.
 $(window).on('rails:flash', function (_event, params) {
   var types = { notice: 'info', alert: 'warning', error: 'danger' }
   var $alert = $('<div class="alert alert-dismissible fade show" role="alert"></div>')
@@ -296,8 +294,8 @@ $(function () {
   update()
 })
 
-// The mobile copies of splash navbar links (data-close-menu) close the expanded menu, as BS3's
-// data-toggle="collapse" did; BS5 would cancel the link's own click, so do it here instead.
+// The mobile copies of splash navbar links (data-close-menu) close the expanded menu;
+// data-bs-toggle="collapse" would cancel the link's own click, so do it here instead.
 $(document).on('click', '#splash-nav a[data-close-menu]', function () {
   var menu = document.getElementById('navbar-main')
   if (menu && menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide()

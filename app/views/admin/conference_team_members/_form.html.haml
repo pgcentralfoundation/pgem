@@ -6,7 +6,7 @@
       Team Member
 .row
   .col-md-8
-    = simple_form_bs5_for(@team_member, url: (@team_member.new_record? ? admin_conference_conference_team_members_path : admin_conference_conference_team_member_path(@conference.short_title, @team_member))) do |f|
+    = simple_form_for(@team_member, url: (@team_member.new_record? ? admin_conference_conference_team_members_path : admin_conference_conference_team_member_path(@conference.short_title, @team_member))) do |f|
       = f.association :team_member, collection: Spina::TeamMember.sorted
       %p.text-end
         = f.button :submit, class: 'btn btn-primary'

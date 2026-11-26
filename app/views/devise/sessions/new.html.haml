@@ -10,7 +10,7 @@
             %a{ href: '#signin', role: 'tab', data: { 'bs-toggle': 'tab' } } Sign-in with password
           .tab-content
             #signin.tab-pane.fade{ role: 'tabpanel' }
-              = simple_form_bs5_for(resource, as: :user, url: session_path(:user)) do |f|
+              = simple_form_for(resource, as: :user, url: session_path(:user)) do |f|
                 = f.input :login
                 = f.input :password, maxlength: true, input_html: { size: nil }
                 - if devise_mapping.rememberable?
@@ -21,7 +21,7 @@
                   = f.button :submit, 'Sign In', class: 'btn btn-success'
 
             #signin-email.tab-pane.fade.show.active{ role: 'tabpanel' }
-              = simple_form_bs5_for(resource, as: :passwordless_user, url: passwordless_user_session_path) do |f|
+              = simple_form_for(resource, as: :passwordless_user, url: passwordless_user_session_path) do |f|
                 = f.input :email
                 - if devise_mapping.rememberable?
                   .form-check.mb-3

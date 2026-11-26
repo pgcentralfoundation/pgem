@@ -55,7 +55,7 @@
                 Assign the ticket to a different attendee
               %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
             .modal-body
-              = simple_form_bs5_for(physical_ticket, url: conference_physical_ticket_path(@conference.short_title, physical_ticket.token)) do |f|
+              = simple_form_for(physical_ticket, url: conference_physical_ticket_path(@conference.short_title, physical_ticket.token)) do |f|
                 = render partial: 'assign_ticket', locals: {  f: f, physical_ticket: physical_ticket }
                 .d-flex.justify-content-between
                   %button{class: 'btn btn-primary'}

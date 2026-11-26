@@ -6,7 +6,7 @@
       - else
         Edit User
         = @user.name
-    = simple_form_bs5_for [:admin, @user] do |f|
+    = simple_form_for [:admin, @user] do |f|
       %fieldset.inputs
         .d-flex.justify-content-between.align-items-center.mb-3
           %legend.h5.mb-0.w-auto Basic Information

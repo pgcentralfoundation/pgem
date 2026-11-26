@@ -6,7 +6,7 @@
       = @benefit.name
 .row
   .col-md-6
-    = simple_form_bs5_for(@benefit, url: (@benefit.new_record? ? admin_conference_benefits_path : admin_conference_benefit_path(@conference.short_title, @benefit))) do |f|
+    = simple_form_for(@benefit, url: (@benefit.new_record? ? admin_conference_benefits_path : admin_conference_benefit_path(@conference.short_title, @benefit))) do |f|
       = f.input :name
       = f.input :description, input_html: { rows: 5, data: { provide: "markdown-editable" } }
       = f.input :category, as: :select, collection: Benefit.categories.keys

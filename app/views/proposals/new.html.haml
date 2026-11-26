@@ -27,7 +27,7 @@
           %p.text-muted
             Thank you for participating in our call for papers. If you do not have an account please fill in the information below, otherwise please
             = link_to 'sign in', '#signin-form', class: 'js-show-tab'
-          = simple_form_bs5_for(@event, url: @url) do |f|
+          = simple_form_for(@event, url: @url) do |f|
 
             = render partial: 'devise/shared/sign_up_form_embedded'
 

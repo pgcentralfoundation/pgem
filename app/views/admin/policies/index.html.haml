@@ -8,7 +8,7 @@
 - if @policies.any?
   .row
     .col-md-12
-      = simple_form_bs5_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
+      = simple_form_for(@conference, url: update_conference_admin_conference_policies_path(@conference.short_title)) do |f|
         .table-responsive
           %table.table.table-hover.align-middle#policies
             %caption.visually-hidden Policies

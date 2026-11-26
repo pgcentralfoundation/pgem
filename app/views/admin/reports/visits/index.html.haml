@@ -6,7 +6,7 @@
     Track where people come from
 .row
   .col-md-8
-    = simple_form_bs5_for('report', url: admin_reports_visits_path, method: :post) do |f|
+    = simple_form_for('report', url: admin_reports_visits_path, method: :post) do |f|
       %fieldset.inputs.mb-4
         %legend.h5.mb-3 Filter by conference campaign properties
         = f.input :campaign, label: 'Campaign', as: :select,

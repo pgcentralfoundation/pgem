@@ -9,7 +9,7 @@
   #details-content.tab-pane.show.active{ role: 'tabpanel' }
     .row
       .col-md-8
-        = simple_form_bs5_for(@venue, url: admin_conference_venue_path(@conference.short_title)) do |f|
+        = simple_form_for(@venue, url: admin_conference_venue_path(@conference.short_title)) do |f|
           %fieldset.inputs
             = f.input :name
             = f.input :website
@@ -38,7 +38,7 @@
 
         .row
           .col-md-6
-            = simple_form_bs5_for(Commercial.new, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title)) do |f|
+            = simple_form_for(Commercial.new, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title)) do |f|
               = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
               hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Instagram, Flickr.'
               = f.button :submit, class: 'btn btn-primary float-end', disabled: true, id: 'commercial_submit_action'
@@ -52,7 +52,7 @@
                   = render partial: 'shared/media_item', locals: { commercial: @venue.commercial }
                 .card-body
                   - if can? :update, @venue.commercial
-                    = simple_form_bs5_for @venue.commercial, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id) do |f|
+                    = simple_form_for @venue.commercial, as: :commercial, url: admin_conference_venue_venue_commercial_path(conference_id: @conference.short_title, id: @venue.commercial.id) do |f|
                       = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{@venue.commercial.id}", required: 'required' }, hint: 'Just paste the url of your video/photo provider'
                       .d-flex.gap-2
                         = f.button :submit, 'Update', class: 'btn btn-success'

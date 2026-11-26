@@ -1,7 +1,7 @@
 .row
   .col-md-8
     %h1.mb-4 New Conference
-    = simple_form_bs5_for(@conference, url: admin_conferences_path) do |f|
+    = simple_form_for(@conference, url: admin_conferences_path) do |f|
       %fieldset.inputs
         %legend.h5.mb-3 Basic Information
         = f.input :title, hint: "The name of your conference as it shall appear throughout the site. Example: 'OpenSUSE Conference 2013'",

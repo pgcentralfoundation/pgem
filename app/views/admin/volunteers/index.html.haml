@@ -1,6 +1,6 @@
 .row
   .col-md-8
-    = simple_form_bs5_for(@conference, url: admin_conference_volunteers_update_path(@conference.short_title)) do |f|
+    = simple_form_for(@conference, url: admin_conference_volunteers_update_path(@conference.short_title)) do |f|
       = f.button :submit, class: "btn btn-primary"
       %br
       %br

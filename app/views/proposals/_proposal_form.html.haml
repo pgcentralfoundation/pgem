@@ -1,4 +1,4 @@
-= simple_form_bs5_for(@event, url: @url) do |f|
+= simple_form_for(@event, url: @url) do |f|
   %fieldset.inputs
     %legend
       %span Proposal Information
@@ -119,7 +119,7 @@
             Invite another speaker
           %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
         .modal-body
-          = simple_form_bs5_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
+          = simple_form_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
             = f.input :email, as: :email
             .d-flex.justify-content-between
               %button{class: 'btn btn-primary'}

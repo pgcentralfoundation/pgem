@@ -3,7 +3,7 @@
   = @sponsor.name
 .row
   .col-md-8
-    = simple_form_bs5_for(@sponsor, url: portal_sponsor_path(current_user.sponsor.short_name)) do |f|
+    = simple_form_for(@sponsor, url: portal_sponsor_path(current_user.sponsor.short_name)) do |f|
       = f.input :name
       = f.input :description, input_html: { rows: 5, maxlength: 250 }
       = image_tag f.object.picture.thumb.url, class: 'mb-2' if f.object.picture?

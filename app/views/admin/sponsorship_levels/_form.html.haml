@@ -7,7 +7,7 @@
       = @sponsorship_level.title
 .row
   .col-md-6
-    = simple_form_bs5_for(@sponsorship_level, url: (@sponsorship_level.new_record? ? admin_conference_sponsorship_levels_path : admin_conference_sponsorship_level_path(@conference.short_title, @sponsorship_level))) do |f|
+    = simple_form_for(@sponsorship_level, url: (@sponsorship_level.new_record? ? admin_conference_sponsorship_levels_path : admin_conference_sponsorship_level_path(@conference.short_title, @sponsorship_level))) do |f|
       = f.input :title
       = f.association :benefits, as: :check_boxes, hint: 'The benefits of this sponsorship level', collection: @conference.benefits.all
       %p.text-end

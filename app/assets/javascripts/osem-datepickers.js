@@ -1,5 +1,5 @@
-// Date pickers for Bootstrap 5 screens: a port of osem-datepickers.js (bootstrap3-datetimepicker)
-// to Tempus Dominus. Same ids/classes, same limits, same change handlers; only the picker API differs.
+// Date pickers on Tempus Dominus, ported from bootstrap3-datetimepicker.
+// Same ids/classes, same limits, same change handlers; only the picker API differs.
 //   old option             -> Tempus Dominus
 //   format 'YYYY-MM-DD'    -> localization.format 'yyyy-MM-dd'
 //   sideBySide             -> display.sideBySide (+ clock component for date-times)

@@ -6,7 +6,7 @@
       = @ticket_group_benefit.name
 .row
   .col-md-6
-    = simple_form_bs5_for(@ticket_group_benefit, url: (@ticket_group_benefit.new_record? ? admin_conference_ticket_group_benefits_path : admin_conference_ticket_group_benefit_path(@conference.short_title, @ticket_group_benefit))) do |f|
+    = simple_form_for(@ticket_group_benefit, url: (@ticket_group_benefit.new_record? ? admin_conference_ticket_group_benefits_path : admin_conference_ticket_group_benefit_path(@conference.short_title, @ticket_group_benefit))) do |f|
       = f.input :ticket_group_id, as: :select,
                 collection: @conference.ticket_groups.map {|ticket_group| ["#{ticket_group.name}", ticket_group.id] }
       = f.input :name

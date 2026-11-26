@@ -33,7 +33,7 @@
 %h1.mb-4 Payment Method
 .row
   .col-md-8
-    = simple_form_bs5_for(@payment_method, url: admin_conference_payment_method_path(@conference.short_title)) do |f|
+    = simple_form_for(@payment_method, url: admin_conference_payment_method_path(@conference.short_title)) do |f|
       = f.input :gateway, as: :select, collection: PaymentMethod::GATEWAYS, input_html: { onchange: "hide_fields();"}
       %div#braintree
         = f.input :braintree_environment, as: :select, collection: PaymentMethod::BRAINTREE_ENVS

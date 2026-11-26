@@ -177,7 +177,7 @@
     %hr
     .comments
       %div
-        = simple_form_bs5_for :comment, url: comment_admin_conference_program_event_path(@conference.short_title, @event.id), method: :post do |f|
+        = simple_form_for :comment, url: comment_admin_conference_program_event_path(@conference.short_title, @event.id), method: :post do |f|
           = f.input :body, input_html: { required: true }
           .d-flex.justify-content-end.mb-4
             = f.submit 'Add Comment', class: 'btn btn-primary'

@@ -5,7 +5,7 @@
   %p.text-muted.mb-0
     = @role.description
 
-= simple_form_bs5_for @role, url: admin_conference_role_path(@conference.short_title, @role.name) do |f|
+= simple_form_for @role, url: admin_conference_role_path(@conference.short_title, @role.name) do |f|
   .row
     .col-md-5
       = f.input :description

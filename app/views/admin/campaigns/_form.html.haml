@@ -8,7 +8,7 @@
 
 .row
   .col-md-8
-    = simple_form_bs5_for(@campaign, url: (@campaign.new_record? ? admin_conference_campaigns_path : admin_conference_campaign_path(@conference.short_title, @campaign))) do |f|
+    = simple_form_for(@campaign, url: (@campaign.new_record? ? admin_conference_campaigns_path : admin_conference_campaign_path(@conference.short_title, @campaign))) do |f|
       %fieldset.inputs
         = f.input :name
         = f.input :started_at, label: 'Start Date', as: :string, input_html: { id: "campaign-start-datepicker", readonly: "readonly"  }, hint: 'Defines a date starting from which UTM events and visits should be counted and reported'

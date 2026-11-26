@@ -7,7 +7,7 @@
       Ticket
 .row
   .col-md-8
-    = simple_form_bs5_for(@ticket, url: (@ticket.new_record? ? admin_conference_tickets_path : admin_conference_ticket_path(@conference.short_title, @ticket))) do |f|
+    = simple_form_for(@ticket, url: (@ticket.new_record? ? admin_conference_tickets_path : admin_conference_ticket_path(@conference.short_title, @ticket))) do |f|
       = f.input :title
       = f.input :short_title, input_html: { maxlength: 18, size: nil }
       = f.input :description, input_html: { rows: 5, data: { provide: "markdown-editable" } }

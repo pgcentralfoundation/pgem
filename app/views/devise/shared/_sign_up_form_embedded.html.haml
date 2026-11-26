@@ -1,5 +1,5 @@
 - unless current_user
-  = simple_fields_bs5_for @user do |u|
+  = simple_fields_for @user do |u|
     - unless @conference.use_pg_flow
       = u.input :username, html5: false, input_html: { required: 'required', autocomplete: 'off' }
     = u.input :first_name, required: true, label: "First Name"

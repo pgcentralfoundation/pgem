@@ -22,7 +22,7 @@
             #resource-placeholder{ style: 'background-color:#d3d3d3; float: left; width: 400px; height: 250px; margin: 5px; border-width: 1px; border-style: solid; border-color: rgba(0,0,0,.2);' }
         .row
           .col-md-6
-            = simple_form_bs5_for(@event.commercials.build, url: conference_program_proposal_commercials_path(conference_id: @conference.short_title, proposal_id: @event)) do |f|
+            = simple_form_for(@event.commercials.build, url: conference_program_proposal_commercials_path(conference_id: @conference.short_title, proposal_id: @event)) do |f|
               = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required', type: 'url' },
               hint: 'Just paste the url of your video/photo provider. Currently supported: YouTube, Vimeo, SpeakerDeck, SlideShare, Flickr.'
               = f.button :submit, 'Add Media', class: 'btn btn-primary float-end', disabled: true, id: 'commercial_submit_action'
@@ -37,7 +37,7 @@
                     = render partial: 'shared/media_item', locals: { commercial: commercial }
                   .card-body
                     - if can? :update, commercial
-                      = simple_form_bs5_for commercial, url: conference_program_proposal_commercial_path(conference_id: @conference.short_title, proposal_id: @event, id: commercial) do |f|
+                      = simple_form_for commercial, url: conference_program_proposal_commercial_path(conference_id: @conference.short_title, proposal_id: @event, id: commercial) do |f|
                         = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{commercial.id}", required: 'required', type: 'url' }
                         .d-flex.gap-2
                           = f.button :submit, 'Update', class: 'btn btn-success'

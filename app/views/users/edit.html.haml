@@ -1,13 +1,13 @@
 .container
   %h1.mb-4 Edit your profile
   - if @user.participated_in_anything?
-    = simple_form_bs5_for(@user, url: user_path(@user.id)) do |f|
+    = simple_form_for(@user, url: user_path(@user.id)) do |f|
       = f.input :first_name, as: :string, required: true, label: "First Name"
       = f.input :last_name, as: :string, required: true, label: "Last Name"
       = f.input :nickname, as: :string, label: "Social Media Handle", hint: 'Nickname part from your social profile URL: https://x.com/nickname ; https://github.com/nickname etc. '
       = f.input :nickname_type, as: :select, collection: User.nickname_types.keys, label: "Social Media Type"
       = f.input :mobile, as: :string, input_html: { type: 'tel' }, label: "Phone Number"
-      = f.input :country, as: :country, include_blank: 'Please choose...', label: "Country", wrapper: :bs5_vertical_select
+      = f.input :country, as: :country, include_blank: 'Please choose...', label: "Country", wrapper: :vertical_select
       = f.input :state, label: "State"
       = f.input :city, label: "City"
       = f.input :affiliation, as: :string, required: true

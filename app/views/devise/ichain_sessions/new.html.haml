@@ -4,7 +4,7 @@
       .card
         .card-header Sign in
         .card-body
-          = simple_form_bs5_for '', method: :post, enctype: 'application/x-www-form-urlencoded', url: @login_url do |f|
+          = simple_form_for '', method: :post, enctype: 'application/x-www-form-urlencoded', url: @login_url do |f|
             = f.input :url, as: :hidden, input_html: { value: @back_url }
             = f.input :context, as: :hidden, input_html: { value: @context }
             = f.input :proxypath, as: :hidden, input_html: { value: @proxypath }
