@@ -248,6 +248,7 @@ body.user-profile {
 #schedule-content .schedule-table-layout, #sign .schedule-table-layout {
   margin: 0;
   > :not(caption) > * > * { padding: 2px 1px; }
+  > thead { vertical-align: inherit; }
   th.room { font-size: 12px; }
   td.date-layout { font-size: 12px; width: 100px; height: 40px; white-space: nowrap; }
   tr.schedule-layout { height: 40px; }
@@ -453,4 +454,24 @@ body.user-profile {
 #splash #about-about, #splash #sponsors-about {
   border-top-color: transparent; background-color: #142538; color: #fff;
   .description { margin-top: 50px; }
+}
+
+@media print {
+  .navbar, footer.footer, #messages, .scroll-top-wrapper { display: none !important; }
+
+  #schedule-content, #program {
+    .schedule-dropdown, .program-dropdown, a[title="Go up"] { display: none !important; }
+    .legend .badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .table-responsive { overflow: visible; }
+  }
+
+  #schedule-content {
+    .carousel-inner { overflow: visible; }
+    .carousel-item {
+      display: block !important; float: none; margin-right: 0; transform: none; break-inside: avoid;
+    }
+    .carousel-control-prev, .carousel-control-next { display: none !important; }
+  }
+
+  #program .event-column { break-inside: avoid; }
 }

@@ -1,4 +1,4 @@
-%ul.nav.nav-tabs.mb-3{ role: "tablist" }
+%ul.nav.nav-tabs.mb-3.d-print-none{ role: "tablist" }
   - if Integration.has_sched?(@conference)
     %li.nav-item{ role: "presentation" }
       = link_to('Schedule', sched_conference_schedule_path(@conference.short_title), class: "nav-link#{' active' if active == 'schedule'}")
