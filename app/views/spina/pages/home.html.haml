@@ -1,8 +1,9 @@
+- content_for :bs5, 'true'
 - content_for :navbar_items do
   - if home_nav = Spina::Navigation.find_by(name: 'home')
     - home_nav.navigation_items.live.sorted.each do |item|
-      %li.uppercase.link-effect
-        = link_to item.menu_title, item.materialized_path
+      %li.nav-item.uppercase.link-effect
+        = link_to item.menu_title, item.materialized_path, class: 'nav-link'
 
 %section.central-blocks
   .jumbotron
@@ -24,29 +25,28 @@
       -# top card should have nearest digital event, or use 2nd upcoming conference as a fallback
       - @top_card = @digital_events.first || @current.second
       - @bottom_card = @meetups.first || @current.third
-      .col-md-10.col-md-offset-1
+      .col-lg-10.offset-lg-1
         - flash.each do |type, message|
-          %div{:class=>"alert alert-dismissable #{bootstrap_class_for(type)}", :id=>"flash"}
-            .button.close{"data-dismiss" => "alert", "aria-hidden"=>"true"}
-              &times;
+          %div{:class=>"alert alert-dismissible #{bootstrap_class_for(type)}", :id=>"flash"}
+            %button.btn-close.btn-close-white{type: 'button', "data-bs-dismiss" => "alert", "aria-label"=>"Close"}
             %p
               = message
 
         .row.wrapper-main-cards
-          .col-md-7.col-sm-12.h-100
+          .col-lg-7.col-md-12.h-100
             = render partial: "/spina/shared/home/conference_card_main", locals: { conference: @main_conference } if @main_conference
-          .col-md-5.col-sm-12.h-100
+          .col-lg-5.col-md-12.h-100
             = render partial: "/spina/shared/home/#{@top_card.class.name.demodulize.underscore}_card_mini", locals: { item: @top_card } if @top_card
             = render partial: "/spina/shared/home/#{@bottom_card.class.name.demodulize.underscore}_card_mini", locals: { item: @bottom_card } if @bottom_card
 
-  %a.hidden-sm{:href => "#Conferences"}
+  %a.d-md-none.d-lg-inline{:href => "#Conferences"}
     .angle-down.floating
       %i.fa.fa-angle-down.fa-4x{"aria-hidden" => "true"}
 / Conferences
 %section#Conferences.conferences
   .container-fluid
     .row
-      .col-md-10.col-md-offset-1
+      .col-lg-10.offset-lg-1
         %h2.bold.section-title Conferences
         - @current.each do |conference|
           = render partial: '/spina/shared/home/conference_item', locals: { conference: conference }
@@ -58,15 +58,15 @@
   - @digital_others = @digital_events[1..3]
   .container-fluid
     .row
-      .col-md-10.col-md-offset-1
+      .col-lg-10.offset-lg-1
         %h2.bold.section-title Digital Events
     .row
-      .col-lg-4.col-md-6.col-lg-offset-4.col-md-offset-3
+      .col-xl-4.col-lg-6.offset-xl-4.offset-lg-3
         - if @digital_first
           = render partial: '/spina/shared/home/digital_event_card', locals: { conference: @digital_first, type: 'upcoming' }
 
     .row.future-events
-      .col-lg-10.col-md-10.col-lg-offset-1.col-md-offset-1
+      .col-xl-10.col-lg-10.offset-xl-1.offset-lg-1
         - if @digital_others
           .future-events-wrapper
             - @digital_others.each do |digital_event|
@@ -76,25 +76,25 @@
 %section#Meetups.meetups
   .container-fluid
     .row
-      .col-md-10.col-md-offset-1
+      .col-lg-10.offset-lg-1
         %h2.bold.section-title Meetups
-        #carousel-meetups.carousel.slide.meetup-carousel.hidden-sm.visible-md.visible-lg{"data-ride" => "carousel"}
+        #carousel-meetups.carousel.slide.meetup-carousel.d-none.d-lg-block{"data-bs-ride" => "carousel"}
           / Wrapper for slides
           .carousel-inner
             - @meetups.each_slice(4).with_index do |slice, idx|
-              .col-md-12.item{:class => ('active' if idx == 0)}
+              .col-lg-12.carousel-item.item{:class => ('active' if idx == 0)}
                 .row.row-flex
                   - slice.each do |meetup|
-                    .col-md-3
+                    .col-lg-3
                       %a.meetup-link{:href => "#{meetup.url}"}
                         = render partial: '/spina/shared/home/meetup_item', locals: { item: meetup }
 
           / Controls
-          %a.left.carousel-control{"data-slide" => "prev", :href => "#carousel-meetups"}
+          %button.left.carousel-control{type: 'button', "data-bs-slide" => "prev", "data-bs-target" => "#carousel-meetups", 'aria-label' => 'Previous'}
             %span.fa.fa-chevron-left
-          %a.right.carousel-control{"data-slide" => "next", :href => "#carousel-meetups"}
+          %button.right.carousel-control{type: 'button', "data-bs-slide" => "next", "data-bs-target" => "#carousel-meetups", 'aria-label' => 'Next'}
             %span.fa.fa-chevron-right
-        .container-fluid.visible-xs.visible-sm.hidden-md.hidden-lg
+        .container-fluid.d-lg-none
           .row
             %ul.meetup-wrapper
               - @meetups.each do |meetup|
@@ -105,16 +105,16 @@
 / News
 %section#Blog.blog
   .container-fluid
-    .col-lg-10.col-md-10.col-md-offset-1.col-lg-offset-1
+    .col-xl-10.col-lg-10.offset-lg-1.offset-xl-1
       .row
-        .col-md-8.col-xs-12.no-gutter
+        .col-lg-8.col-12.no-gutter
           %h2.bold.section-title Blog
           .blog-wrapper.border-custom
             - @blog_posts = Spina::Blog::Post.recent(4)
             - @blog_posts.each do |item|
               = render partial: '/spina/shared/home/blog_post', locals: { item: item }
             = link_to "All Blog Posts", '/blog', class: 'learn-more link-effect'
-        .col-md-4.col-xs-12.no-gutter
+        .col-lg-4.col-12.no-gutter
           %h2.bold.section-title.community-title Community Content
           - @community_events = Spina::CommunityEvent.recent(7)
           - @community_events.each do |item|

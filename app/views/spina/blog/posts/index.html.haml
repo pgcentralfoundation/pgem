@@ -1,3 +1,4 @@
+- content_for :bs5, 'true'
 .container.blog-head
   .huge
     Blog
@@ -5,12 +6,12 @@
 .container.blog-body
   - if @posts.any? || @featured_posts.any?
     .row
-      .col-md-8
+      .col-lg-8
         - if @featured_posts.any?
           = render partial: 'spina/blog/posts/post', collection: @featured_posts, as: :post, locals: { featured: true }
         = render partial: 'spina/blog/posts/post', collection: @posts, as: :post, locals: { featured: false }
       / Blog Sidebar Widgets Column
-      .col-md-4
+      .col-lg-4
         / Tags
         - @tags = Spina::Blog::Post.all_tag_counts
         - if @tags.any?
@@ -22,7 +23,7 @@
         -# = blog_archive_widget
 
     .row
-      .col-md-12.text-center
+      .col-lg-12.text-center
         = will_paginate @posts, renderer: BlogPaginationRenderer
   - else
     %p= t('.no_blog_articles_yet')
