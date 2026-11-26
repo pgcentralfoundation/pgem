@@ -2,6 +2,10 @@
  *= require bootstrap
 */
 
+// The theme's rem values assume Bootstrap 5's 16px root; Bootstrap 3 sizes in px, so on pages
+// still on BS3 only the theme is affected. spina-custom-bs5 imports this file onto BS5.
+html { font-size: 16px; }
+
 @import 'newsite';
 
 // Base size for the 993px-1199px gap the two media queries below don't
@@ -115,7 +119,7 @@ $radius-pill: 999px;
 .footer {
   margin-top: 36px;
   a, p {
-    font-size: 1.5rem;
+    font-size: 0.9375rem;
     line-height: 20px;
   }
   a {
@@ -183,7 +187,7 @@ $radius-pill: 999px;
   // — most visible top-right, where there's no border-left to mask it.
   overflow: hidden;
   padding: 24px 28px;
-  // newsite.scss has a bare `.card { margin-top: 8rem }` under max-width:
+  // newsite.scss has a bare `.card { margin-top: 5rem }` under max-width:
   // 991px meant for .digital-events; this counters it leaking in here.
   margin-top: 0;
   margin-bottom: 24px;
@@ -420,7 +424,7 @@ $radius-pill: 999px;
 .blog-body {
   background-color: $background_color;
   padding-top: 20px;
-  font-size: 2rem;
+  font-size: 1.25rem;
 
   // Vertical rhythm lives in each block's own padding, not margin - this
   // sidesteps margin-collapse entirely, so spacing between any two blocks
@@ -450,7 +454,7 @@ $radius-pill: 999px;
   }
 
   > div {
-    line-height: 3.25rem;
+    line-height: 2.0312rem;
   }
 
   > h1, > h2, > h3 {
@@ -460,16 +464,16 @@ $radius-pill: 999px;
     padding-bottom: 12px;
   }
   h1 {
-    font-size: 5rem;
+    font-size: 3.125rem;
   }
   h2 {
-    font-size: 4rem;
+    font-size: 2.5rem;
   }
   h3 {
-    font-size: 3rem;
+    font-size: 1.875rem;
   }
   ul {
-    font-size: 2rem;
+    font-size: 1.25rem;
   }
 }
 
@@ -640,3 +644,12 @@ $radius-pill: 999px;
     max-height: 120px;
   }
 }
+
+// Meetup carousel arrows (Fork Awesome; BS3's Glyphicon font never loaded): centred in the
+// controls the way BS3 centres .glyphicon-chevron-left/right.
+.meetup-carousel .carousel-control .fa-chevron-left,
+.meetup-carousel .carousel-control .fa-chevron-right {
+  position: absolute; top: 50%; z-index: 5; display: inline-block; margin-top: -10px; font-size: 20px;
+}
+.meetup-carousel .carousel-control .fa-chevron-left { left: 50%; margin-left: -10px; }
+.meetup-carousel .carousel-control .fa-chevron-right { right: 50%; margin-right: -10px; }

@@ -1,0 +1,5 @@
+// Bootstrap 5 entry for CMS frontend pages (see bs5? in spina/shared/_head): the same theme
+// as spina-custom, whose `*= require bootstrap` is only a comment when imported here.
+@import "bs5/bootstrap";
+@import 'spina-custom';
+@import 'bs5';

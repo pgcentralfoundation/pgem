@@ -5,7 +5,7 @@
     = render "spina/shared/head"
 
   %body
-    = render "spina/shared/navigation"
+    = render(bs5? ? "spina/shared/navigation_bs5" : "spina/shared/navigation")
     = yield
-    = render "spina/shared/footer"
+    = render(bs5? ? "spina/shared/footer_bs5" : "spina/shared/footer")
     = yield :javascripts

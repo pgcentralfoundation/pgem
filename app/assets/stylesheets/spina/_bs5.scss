@@ -1,0 +1,22 @@
+// Bootstrap 5 adjustments for the CMS theme (only in spina-custom-bs5).
+// newsite.scss forces .navbar-collapse.collapse hidden below 992px for BS3's .in toggle;
+// BS5 opens the menu with .show and animates with .collapsing.
+@media (max-width: 991px) {
+  #nav-top .navbar-collapse.collapse.show, #nav-top .navbar-collapse.collapsing { display: block !important; }
+}
+// BS3 navbar sizing: the brand/menu row spans the middle 10 of 12 columns from md up.
+#nav-top { padding-top: 0; padding-bottom: 0; }
+@media (min-width: 768px) { #nav-top .nav-top-inner { padding-left: 8.333%; padding-right: 8.333%; } }
+#nav-top .navbar-custom .nav-link { padding: 15px; }
+#nav-top .dropdown-menu { --bs-dropdown-font-size: 14px; }
+// Navbar links stay white, including an open dropdown's toggle (BS5 darkens .nav-link.show).
+#nav-top .navbar-custom .nav-link, #nav-top .navbar-custom .nav-link.show { color: #fff; }
+// In the collapsed menu BS3 drew dropdowns inline and transparent (the theme's white sign-in text
+// relies on that); BS5 keeps them white.
+@media (max-width: 991px) {
+  #nav-top .navbar-collapse .dropdown-menu { background-color: transparent; border: 0; box-shadow: none; }
+}
+// Dropdown items: dark on the white menu (the theme's `.navbar-custom a` white would win over
+// .dropdown-item), white in the collapsed transparent menu.
+#nav-top .dropdown-menu .dropdown-item { color: var(--bs-dropdown-link-color); }
+@media (max-width: 991px) { #nav-top .navbar-collapse .dropdown-menu .dropdown-item { color: #fff; } }
