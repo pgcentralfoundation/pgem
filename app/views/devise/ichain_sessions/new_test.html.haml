@@ -1,19 +1,18 @@
+- content_for :bs5, 'true'
 .container
   .row
-    .col-md-6.col-md-offset-3
-      .panel.panel-default
-        .panel-heading
-          %h3.panel-title
-            Sign in (TEST MODE)
-        .panel-body
-          = simple_form_for "", method: :post, enctype: 'application/x-www-form-urlencoded', url: @login_url do |f|
+    .col-md-6.offset-md-3
+      .card
+        .card-header Sign in (TEST MODE)
+        .card-body
+          = simple_form_bs5_for "", method: :post, enctype: 'application/x-www-form-urlencoded', url: @login_url do |f|
             = f.input :username, autofocus: true
 
             - if ::Devise.ichain_force_test_attributes.blank?
               - @fields.each do |field|
                 = f.input "attributes[#{field}]", label: field.to_s.humanize
 
-            %p.text-right
+            %p.text-end
               = f.button :submit, 'Sign In', class: 'btn btn-success'
 
             = render partial: 'devise/shared/help'
