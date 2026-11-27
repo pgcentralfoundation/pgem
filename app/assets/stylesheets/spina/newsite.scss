@@ -659,6 +659,7 @@ a:focus {
         }
 
         .img-upcoming {
+            display: block;
             box-shadow: $shadow;
             left: 50%;
             width: 70%;
@@ -684,6 +685,7 @@ a:focus {
             .wrapper-img-future {
                 margin-top: -10vh;
                 .img-future {
+                    display: block;
                     box-shadow: $shadow;
                     left: 50%;
                     width: 70%;
