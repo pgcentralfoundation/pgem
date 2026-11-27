@@ -15,7 +15,7 @@ var today = new Date().toISOString().slice(0, 10);
 (function () {
 	if (!window.tempusDominus) return;
 
-	// Defaults for every picker: Font Awesome 4 icons, light theme, no focus jumping (see tempus-dominus.js).
+	// Defaults for every picker: Font Awesome 4 icons, light theme, opens on focus, keyboard navigation.
 	var defaults = tempusDominus.DefaultOptions;
 	defaults.display.icons = {
 		time: 'fa fa-clock-o', date: 'fa fa-calendar', up: 'fa fa-arrow-up', down: 'fa fa-arrow-down',
@@ -23,7 +23,8 @@ var today = new Date().toISOString().slice(0, 10);
 		clear: 'fa fa-trash', close: 'fa fa-times'
 	};
 	defaults.display.theme = 'light';
-	defaults.display.keyboardNavigation = false;
+	defaults.display.keyboardNavigation = true;
+	defaults.allowInputToggle = true;
 	defaults.display.buttons = { today: false, clear: false, close: false };
 	defaults.localization.locale = 'en-US';
 	defaults.localization.hourCycle = 'h23';
@@ -50,6 +51,30 @@ var today = new Date().toISOString().slice(0, 10);
 			if (opts.defaultDate) opts.defaultDate = toDate(opts.defaultDate);
 			this.tdUseCurrent = opts.useCurrent !== false; // the old plugin defaulted to true
 			this.tempusDominus = new tempusDominus.TempusDominus(this, opts);
+			keyboardSupport(this, this.tempusDominus);
+		});
+	}
+
+	// Arrow Down / Enter / Space move from the input into the calendar (arrows, PageUp/Down,
+	// Enter to pick, Esc back to the input); Esc closes; tabbing to another field closes it.
+	function keyboardSupport(input, td) {
+		input.addEventListener('keydown', function (e) {
+			if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				td.show();
+				var day = td.display.findViewDateElement();
+				if (day) { td.display._keyboardActive = true; day.focus(); }
+			} else if (e.key === 'Escape') {
+				td.hide();
+			}
+		});
+		input.addEventListener('blur', function () {
+			setTimeout(function () {
+				var active = document.activeElement;
+				var widget = td.display.widget;
+				if (active && active !== document.body && active !== input && !(widget && widget.contains(active)))
+					td.hide();
+			}, 0);
 		});
 	}
 

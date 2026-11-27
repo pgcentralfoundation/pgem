@@ -1,6 +1,7 @@
-/* LOCAL CHANGE (PGEM): the widget only moves focus to a calendar day when
- * display.keyboardNavigation is true. Upstream does it on every popper update, which
- * scrolls the page and steals focus from the input while the page is scrolled. */
+/* LOCAL CHANGES (PGEM): focus never jumps into the calendar on its own (upstream did it on
+ * every popper update, scrolling the page); keyboard users enter it from the input (see
+ * osem-datepickers.js). hide() leaves focus alone when another field is focused and no
+ * longer reopens the picker when it refocuses the input. Removed a debug console.log. */
 /*!
   * Tempus Dominus vv6.10.4 (https://getdatepicker.com/)
   * Copyright 2013-2025 Jonathan Peterson
@@ -3611,7 +3612,7 @@
               (this.widget.querySelectorAll(`.${Namespace.css.clockContainer}`)[0]).style.display = 'grid';
           this._updateCalendarHeader();
           this._eventEmitters.viewUpdate.emit();
-          if (this.optionsStore.options.display.keyboardNavigation)
+          if (this.optionsStore.options.display.keyboardNavigation && this._keyboardActive)
               this.findViewDateElement()?.focus();
       }
       /**
@@ -3708,10 +3709,16 @@
           if (this.optionsStore.options.display.keyboardNavigation) {
               this.widget.removeEventListener('keydown', this._keyboardEventBound);
           }
+          const active = document.activeElement;
+          this._keyboardActive = false;
+          if (active && active !== document.body && !this.widget.contains(active))
+              return;
+          this.refocusing = true;
           if (this.optionsStore.toggle)
               this.optionsStore.toggle.focus();
           else if (this.optionsStore.input)
               this.optionsStore.input.focus();
+          this.refocusing = false;
       }
       /**
        * Toggles the picker's open state. Fires a show/hide event depending.
@@ -3959,6 +3966,7 @@
           }
       }
       _keyboardEvent(event) {
+          this._keyboardActive = true;
           if (this.optionsStore.currentView === 'clock') {
               this._handleKeyDownClock(event);
               return;
@@ -4192,7 +4200,6 @@
               tabTargets.push(...calendarHeaderItems);
           };
           const tabTargets = [];
-          console.log(this.optionsStore.currentView);
           switch (this.optionsStore.currentView) {
               case 'clock':
                   {
@@ -4237,7 +4244,7 @@
           event.preventDefault();
       }
       _handleFocus() {
-          if (!this.optionsStore.options.display.keyboardNavigation)
+          if (!this.widget.contains(document.activeElement))
               return;
           if (this.optionsStore.currentView === 'clock')
               this._handleFocusClock();
@@ -4617,7 +4624,8 @@
            */
           this._openClickEvent = () => {
               if (this.optionsStore.element?.disabled ||
-                  this.optionsStore.input?.disabled)
+                  this.optionsStore.input?.disabled ||
+                  this.display.refocusing)
                   return;
               if (!this.display.isVisible)
                   this.show();
