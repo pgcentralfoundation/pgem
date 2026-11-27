@@ -1,15 +1,7 @@
 source 'https://rubygems.org'
 
-# rails-assets requires >= 1.8.4
-if Gem::Version.new(Bundler::VERSION) < Gem::Version.new('1.8.4')
-  abort "Bundler version >= 1.8.4 is required"
-end
-
 # as web framework
 gem 'rails', '~> 8.1'
-
-# required by sprockets, pinned because newer versions were breaking assets:precompile
-gem 'concurrent-ruby', '1.3.4'
 
 gem 'braintree'
 gem 'gon', '~> 6.4.0'
@@ -78,20 +70,16 @@ gem 'haml-rails'
 # for stylesheets
 # gem 'sass-rails', '5.0.8'
 gem 'sassc'
+gem 'sassc-rails'
+gem 'sprockets-rails'
 
-# as compressor for JavaScript assets - uglifier can't parse the ES6+
-# (class/extends/import/export) syntax Spina and its own controllers ship,
-# so production uses terser instead (config/environments/production.rb).
-# uglifier kept in case anything else still references it directly.
-gem 'uglifier', '>= 1.3.0'
+# as compressor for JavaScript assets (handles the ES6+ Spina ships)
 gem 'terser'
 
 # as the front-end framework
 # gem 'mini_racer'
-gem 'bootstrap-sass', '~> 3.4.1'
 gem 'autoprefixer-rails'
-gem 'formtastic-bootstrap', git: 'https://github.com/NickYudin/formtastic-bootstrap', ref: 'bd2a62213252a104721f24646502468bb4309b37'
-gem 'formtastic', '~> 6.0.0'
+gem 'simple_form'
 gem 'cocoon'
 # gem 'pdfjs_viewer-rails'#, :git => 'https://github.com/TinderBox/pdfjs_viewer-rails.git', :branch => 'pdfjs-1.5.188'
 
@@ -111,37 +99,7 @@ gem 'soft_deletion'
 #for automated RSS blog impoprt
 gem 'feedjira', '~> 3.2.5'
 
-# frontend javascripts
-source 'https://rails-assets.org' do
-  gem 'rails-assets-jquery', :source => 'https://rails-assets.org/'
-  # for placeholder images
-  gem 'rails-assets-holderjs'
-  # for formating dates
-  gem 'rails-assets-date.format'
-  # for or parsing, validating, manipulating, and formatting dates
-  gem 'rails-assets-momentjs'
-  # for smooth scrolling
-  gem 'rails-assets-jquery-smooth-scroll'
-  # as color picker
-  gem 'rails-assets-spectrum'
-  # for color manipulation
-  gem 'rails-assets-tinycolor'
-  # for drawing triangle backgrounds
-  gem 'rails-assets-trianglify'
-  # for scroll way points
-  gem 'rails-assets-waypoints'
-  # for markdown editors
-  gem 'rails-assets-bootstrap-markdown'
-  gem 'rails-assets-markdown'
-  gem 'rails-assets-to-markdown', '~> 3'
-  gem 'rails-assets-chartjs'
-end
-
-# as date picker
-gem 'bootstrap3-datetimepicker-rails', '~> 4.17.47'
-
 # datatables server-side processing
-gem 'jquery-datatables-rails'
 gem 'ajax-datatables-rails'
 
 # for charts
@@ -176,9 +134,6 @@ gem 'caxlsx'
 
 gem 'rubyzip', '>= 1.3.0'
 
-# to make links faster
-gem 'turbolinks'
-
 # for JSON serialization of our API
 gem 'active_model_serializers'
 
@@ -187,12 +142,6 @@ gem 'font-awesome-rails', '>= 4.7.0'
 
 # for markdown
 gem 'redcarpet', '>= 3.5.1'
-
-# FIXME: do we really need an alternative JSON parser?
-gem 'yajl-ruby', '~> 1.2', '>= 1.2.1'
-
-# as rdoc generator
-gem 'rdoc-generator-fivefish', '~> 0.4.0'
 
 # for visitor tracking
 gem 'ahoy_matey', '~> 5'
@@ -206,10 +155,6 @@ gem 'maxminddb'
 # spam detection
 gem 'classifier-reborn'
 
-# gem 'activeuuid'
-gem 'uuidtools'
-gem 'piwik_analytics', '~> 1.0.1'
-
 # for recurring jobs
 gem 'whenever', :require => false
 gem 'delayed_job_active_record'
@@ -222,9 +167,6 @@ gem 'money-rails'
 
 # for lists
 gem 'acts_as_list'
-
-# for switch checkboxes
-gem 'bootstrap-switch-rails', '~> 3.2.2'
 
 # for parsing OEmbed data
 gem 'ruby-oembed', '~> 0.14.0'
@@ -244,26 +186,11 @@ gem 'factory_bot_rails', '~> 6.5.1'
 # for integrating Stripe payment gateway
 gem 'stripe'
 
-# for multiple speakers select on proposal/event forms
-gem 'selectize-rails'
-
-# metadata for reach search results on google pages
-gem 'schema_dot_org', git: 'https://github.com/eug3nix/schema-dot-org', branch: 'pgem_entities'
-
-# event social sharing bootstrap buttons
-gem 'bootstrap-social-rails'
-
 # for readable propopsal urls
 gem 'friendly_id', '~> 5.4.2'
 
-# for calendars
-gem 'simple_calendar', "~> 2.4.3"
-
 #for carousel
 gem 'jquery-slick-rails'
-
-#for survey
-gem 'survey', git: 'https://github.com/mes/survey'
 
 #for iCal schedules
 gem 'icalendar'
@@ -291,13 +218,9 @@ gem 'mutex_m'
 gem 'lolsoap', '~> 0.9.0'
 gem 'akami', '~> 1.3', '>= 1.3.1'
 
-# Use guard and spring for testing in development
 group :development do
   # speeds up boot by caching expensive require/load-path lookups to disk
   gem 'bootsnap', require: false
-  # to launch specs when files are modified
-  gem 'guard-rspec', '~> 4.2.8'
-  gem 'spring-commands-rspec'
   gem 'haml_lint'
   # for static code analisys
   gem 'rubocop', require: false
@@ -321,10 +244,11 @@ end
 group :test do
   # as test framework
   gem 'rspec-rails'
+  # assigns/assert_template in controller specs
+  gem 'rails-controller-testing'
   gem 'database_cleaner'
   gem 'capybara'
-  gem 'poltergeist'
-  gem 'phantomjs', :require => 'phantomjs/poltergeist'
+  gem 'cuprite'
   # for measuring test coverage
   gem 'coveralls', require: false
   # for describing models

@@ -6,7 +6,7 @@ describe 'admin/conferences/index' do
 
   it 'renders all conference names with links' do
     assign(:conferences, [conference, second_conference])
-    render template: 'admin/conferences/index.html.haml'
+    render template: 'admin/conferences/index'
     expect(rendered).to include('openSUSE Conference 2016')
     expect(rendered).to include(CGI.escapeHTML(second_conference.title))
   end

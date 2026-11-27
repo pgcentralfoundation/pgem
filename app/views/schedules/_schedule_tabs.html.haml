@@ -1,15 +1,11 @@
-%div{ role: "tabpanel" }
-  / Nav tabs
-  %ul.nav.nav-tabs{ role: "tablist" }
-    - if Integration.has_sched?(@conference)
-      %li{ class: "schedule #{ 'active' if active == 'schedule' }", role: "presentation" }
-        = link_to('Schedule', sched_conference_schedule_path(@conference.short_title))
-    - else
-      %li{ class: "mobile_schedule #{ 'active' if active == 'mobile_schedule' }", role: "presentation" }
-        = link_to('Schedule', mobile_conference_schedule_path(@conference.short_title))
-    %li{ class: "program #{ 'active' if active == 'program' }", role: "presentation" }
-      = link_to('All events', events_conference_schedule_path(@conference.short_title))
-    %li
-      = link_to('iCal', ical_conference_schedule_path(@conference.short_title))
-
-
+%ul.nav.nav-tabs.mb-3.d-print-none{ role: "tablist" }
+  - if Integration.has_sched?(@conference)
+    %li.nav-item{ role: "presentation" }
+      = link_to('Schedule', sched_conference_schedule_path(@conference.short_title), class: "nav-link#{' active' if active == 'schedule'}")
+  - else
+    %li.nav-item{ role: "presentation" }
+      = link_to('Schedule', mobile_conference_schedule_path(@conference.short_title), class: "nav-link#{' active' if active == 'mobile_schedule'}")
+  %li.nav-item{ role: "presentation" }
+    = link_to('All events', events_conference_schedule_path(@conference.short_title), class: "nav-link#{' active' if active == 'program'}")
+  %li.nav-item{ role: "presentation" }
+    = link_to('iCal', ical_conference_schedule_path(@conference.short_title), class: 'nav-link')

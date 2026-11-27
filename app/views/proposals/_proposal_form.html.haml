@@ -1,26 +1,28 @@
-= semantic_form_for(@event, url: @url) do |f|
-  = f.inputs name: 'Proposal Information' do
+= simple_form_for(@event, url: @url) do |f|
+  %fieldset.inputs
+    %legend
+      %span Proposal Information
     = f.input :title, as: :string, required: true
     - if (current_user.is_admin)|| (current_user.has_any_role? :admin, { name: :cfp, resource: @conference })
-      = f.input :tag_list, as: :string, input_html: {value: f.object.tag_list.to_s}, :hint => "Comma separated list"
+      = f.input :tag_list, as: :string, input_html: { value: f.object.tag_list.to_s }, hint: "Comma separated list"
 
     = f.input :subtitle, as: :string
 
     - if can? :manage, @event
-      = f.input :speakers, as: :select,
-        collection: options_for_select(@users.map {|user| ["#{user.name} (#{user.email})", user.id]}, @event.speakers.map(&:id)),
+      = f.association :speakers, as: :select,
+        collection: @users.map {|user| ["#{user.name} (#{user.email})", user.id]},
+        selected: @event.speakers.map(&:id),
         include_blank: false, label: 'Speakers', input_html: { class: 'select-help-toggle', multiple: 'true' }
     - if can? :create, @event.speaker_invitations.new
       - unless @event.new_record?
-        .form-group
+        .mb-3
           - unless (current_user.is_admin)
-            %span.form_label
-              %label.control-label
-                Speakers
+            %label.form-label
+              Speakers
           %div
             = @event.speaker_names
             - if @event.invitations_left > 0
-              %a{ href: '#', class: 'btn btn-xs btn-info btn-outline', data: { toggle: 'modal', target: "#invite-speaker_#{@event.id}"} }
+              %a{ href: '#', class: 'btn btn-sm btn-outline-info', data: { 'bs-toggle': 'modal', 'bs-target': "#invite-speaker_#{@event.id}"} }
                 = "Invite speakers (#{@event.invitations_left} invitations left)"
           - if @event.pending_invitations.any?
             %div
@@ -44,17 +46,17 @@
         include_blank: false, label: 'Language', input_html: { class: 'select-help-toggle' }
 
     - @conference.program.event_types.each do |event_type|
-      %span{ class: 'help-block select-help-text event_event_type_id collapse', id: "#{event_type.id}-help" }
+      %div{ class: 'form-text mb-3 select-help-text event_event_type_id collapse', id: "#{event_type.id}-help" }
         = event_type.description
 
-    = f.input :difficulty_level, as: :select, collection: @conference.program.difficulty_levels, input_html: { class: 'select-help-toggle' },
+    = f.association :difficulty_level, as: :select, collection: @conference.program.difficulty_levels, input_html: { class: 'select-help-toggle' },
       include_blank: '(Please select)' if @conference.program.difficulty_levels.any?
 
     - @conference.program.difficulty_levels.each do |difficulty_level|
-      %span{ class: 'help-block select-help-text collapse event_difficulty_level_id', id: "#{difficulty_level.id}-help" }
+      %div{ class: 'form-text mb-3 select-help-text collapse event_difficulty_level_id', id: "#{difficulty_level.id}-help" }
         = difficulty_level.description
 
-    = f.input :document, label: 'Presentation Slides', :hint => "Upload PDF file containing the slides for your presentation"
+    = f.input :document, label: 'Presentation Slides', hint: "Upload PDF file containing the slides for your presentation"
     - if f.object.document?
       .text-muted
         Existing Slides(upload new file to replace):
@@ -75,7 +77,9 @@
       words.
 
     - if current_user.has_any_role? :admin, { name: :organizer, resource: @conference }, { name: :cfp, resource: @conference }
-      = f.inputs 'Enable pre-registration' do
+      %fieldset.inputs
+        %legend
+          %span Enable pre-registration
         = f.input :require_registration, label: 'Require participants to register to your event'
         - message = @event.room ? "Value must be between 1 and #{@event.room.size}" : 'Check room capacity after scheduling.'
         = f.input :max_attendees, hint: 'The maximum number of participants. ' + message
@@ -84,18 +88,18 @@
                 include_blank: true
       = f.input :is_highlight
 
-    %p.text-right
-      = link_to '#description', 'data-toggle' => 'collapse' do
+    %p.text-end
+      = link_to '#description', 'data-bs-toggle' => 'collapse' do
         Do you require something special?
     .collapse#description
       = f.input :description, input_html: { rows: 5 }, label: 'Requirements', placeholder: 'Eg. Whiteboard, printer, or something like that.'
 
 
-  %p.text-right
+  %p.text-end
     - if @event.new_record?
-      = f.submit 'Create Proposal', class: 'btn btn-success'
+      = f.submit 'Create Proposal', class: 'btn btn-primary'
     - else
-      = f.submit 'Update Proposal', class: 'btn btn-success'
+      = f.submit 'Update Proposal', class: 'btn btn-primary'
 
 :javascript
   $(document).ready(function() {
@@ -107,17 +111,18 @@
 
 
 - unless @event.new_record?
-  .modal.fade{ id: "invite-speaker_#{@event.id}", 'role' => 'dialog', 'aria-hidden' => 'true' }
+  .modal.fade{ id: "invite-speaker_#{@event.id}", 'role' => 'dialog', 'aria-hidden' => 'true', tabindex: -1 }
     .modal-dialog
       .modal-content
         .modal-header
-          %h3
+          %h3.modal-title.fs-5
             Invite another speaker
+          %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
         .modal-body
-          = semantic_form_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
-            = f.input :email, :as => :email
-            %button{class: 'btn btn-primary'}
-              Invite
-            .pull-right
-              %button{class: 'btn btn-danger', 'data-dismiss'=> 'modal', 'aria-hidden'=>'true'}
+          = simple_form_for('invitation', remote: true, url: invite_conference_program_proposal_path(@conference.short_title, @event.id)) do |f|
+            = f.input :email, as: :email
+            .d-flex.justify-content-between
+              %button{class: 'btn btn-primary'}
+                Invite
+              %button{class: 'btn btn-danger', type: 'button', 'data-bs-dismiss'=> 'modal', 'aria-hidden'=>'true'}
                 Cancel

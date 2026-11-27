@@ -1,31 +1,28 @@
 .container
-  .row
-    .col-md-12.text-center
-      %h2
-        Things to do
-        - if @conference.venue
-          around
-          = @conference.venue.city
-      %p.lead
-  .row.row-centered
-    %div.slider.activities
-      - @conference.activities.each do |activity|
-        .col-md-4.col-sm-4.col-centered.col-top
-          .thumbnail
-            - unless activity.picture?
-              %p.text-center
-                %i.fa.fa-map-marker.fa-5x
+  .text-center
+    %h2
+      Things to do
+      - if @conference.venue
+        around
+        = @conference.venue.city
+  %div.slider.activities
+    - @conference.activities.each do |activity|
+      .px-2
+        .card.h-100
+          - unless activity.picture?
+            %p.text-center.pt-3
+              %i.fa.fa-map-marker.fa-5x
+          - else
+            -if activity.website_link.present?
+              = link_to(activity.website_link) do
+                = image_tag activity.picture.large.url, class: 'card-img-top img-activity'
             - else
-              -if activity.website_link.present?
-                = link_to(activity.website_link, class: 'thumbnail') do
-                  = image_tag activity.picture.large.url, class: 'img-responsive img-activity'
-              - else
-                = image_tag activity.picture.large.url, class: 'img-responsive img-activity'
-            .caption
-              %h3.text-center
-                = activity.name
-              -if activity.description.present?
-                = markdown(activity.description)
+              = image_tag activity.picture.large.url, class: 'card-img-top img-activity'
+          .card-body
+            %h3.text-center
+              = activity.name
+            -if activity.description.present?
+              = markdown(activity.description)
 
 :javascript
   $('.activities').slick({

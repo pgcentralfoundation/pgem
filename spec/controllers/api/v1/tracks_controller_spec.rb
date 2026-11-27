@@ -12,7 +12,7 @@ describe Api::V1::TracksController do
         get :index, format: :json
         json = JSON.parse(response.body)['tracks']
 
-        expect(response).to be_success
+        expect(response).to be_successful
 
         expect(json.length).to eq(2)
         expect(json[0]['name']).to eq('Conference Track')
@@ -23,10 +23,10 @@ describe Api::V1::TracksController do
     context 'with conference scope' do
       it 'returns all rooms of conference' do
 
-        get :index, conference_id: conference.short_title, format: :json
+        get :index, params: { conference_id: conference.short_title }, format: :json
         json = JSON.parse(response.body)['tracks']
 
-        expect(response).to be_success
+        expect(response).to be_successful
 
         expect(json.length).to eq(1)
         expect(json[0]['name']).to eq('Conference Track')

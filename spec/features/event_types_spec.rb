@@ -13,7 +13,7 @@ feature EventType do
                 conference_id: conference.short_title)
 
       within('table#event_types') do
-        expect(page.assert_selector('tr', count: 2)).to be true
+        expect(page.assert_selector('tbody tr', count: 2)).to be true
       end
 
       # Add event type
@@ -32,8 +32,8 @@ feature EventType do
       within('table#event_types') do
         expect(page.has_content?('Party')).to be true
         expect(page.has_content?('13042')).to be true
-        expect(page.has_content?('#E4E4E4')).to be true
-        expect(page.assert_selector('tr', count: 3)).to be true
+        expect(page).to have_css("[aria-label='#E4E4E4']")
+        expect(page.assert_selector('tbody tr', count: 3)).to be true
       end
 
       # Remove event type
@@ -43,7 +43,7 @@ feature EventType do
       expect(flash).to eq('Event type successfully deleted.')
 
       within('table#event_types') do
-        expect(page.assert_selector('tr', count: 2)).to be true
+        expect(page.assert_selector('tbody tr', count: 2)).to be true
         expect(page.has_content?('Party')).to be false
       end
     end

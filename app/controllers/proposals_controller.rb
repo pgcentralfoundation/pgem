@@ -143,7 +143,7 @@ class ProposalsController < ApplicationController
     begin
       @event.withdraw
     rescue Transitions::InvalidTransition
-      redirect_to :back, error: "Event can't be withdrawn"
+      redirect_back_or_to conference_program_proposals_path(@conference.short_title), error: "Event can't be withdrawn"
       return
     end
 
@@ -163,7 +163,7 @@ class ProposalsController < ApplicationController
     begin
       @event.confirm
     rescue Transitions::InvalidTransition
-      redirect_to :back, error: "Event can't be confirmed"
+      redirect_back_or_to conference_program_proposals_path(@conference.short_title), error: "Event can't be confirmed"
       return
     end
 

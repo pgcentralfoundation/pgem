@@ -1,0 +1,32 @@
+-# One presentation card on the speaker profile; past talks link speaker avatars to their profiles.
+.card.eventblock.mb-4{ class: ('eventblock-upcoming' if upcoming) }
+  .d-flex.flex-column.flex-md-row
+    .col-main
+      %h3.title
+        = link_to event.title, conference_program_proposal_path(event.program.conference.short_title, event)
+      %h4.fs-5
+        = event.subtitle
+      .eventblock-body
+        = markdown(truncate(event.abstract, :length => 400))
+
+    .col-additional
+      .h4.conference-title
+        @ #{event.program.conference.title}
+      .speakers
+        - event.speakers_ordered.each do |speaker|
+          - avatar = image_tag(speaker.avatar_url(version: 'medium'), class: 'speakers-avatar', alt: speaker.name, title: speaker.name)
+          - if upcoming
+            = avatar
+          - else
+            = link_to avatar, user_path(speaker.friendly_id), class: 'speakers-avatar__link'
+      - if event.active_schedule.present?
+        %p.mb-2
+          %span.fa.fa-calendar
+          = event.active_schedule.start_time.in_time_zone(event.program.conference.timezone).strftime('%b %-d %Y')
+      - if event.commercials.present?
+        %div.mb-2
+          %span.fa.fa-video-camera
+          = link_to 'Media', conference_program_proposal_path(event.program.conference.short_title, event), class: 'conference-media'
+      - if event.track
+        %div.track{ style: "border-color: #{event.track.color};" }
+          = event.track.name

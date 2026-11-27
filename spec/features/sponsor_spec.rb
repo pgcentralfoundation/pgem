@@ -5,44 +5,54 @@ feature Sponsor do
   let!(:organizer_role) { Role.find_by(name: 'organizer', resource: conference) }
   let!(:organizer) { create(:user, role_ids: [organizer_role.id]) }
 
-  shared_examples 'sponsors' do
-    scenario 'adds and updates sponsors', feature: true, js: true do
-      path = "#{Rails.root}/app/assets/images/rails.png"
-
-      conference.sponsorship_levels << create(:sponsorship_level, conference: conference)
-      sign_in organizer
-
-      visit admin_conference_sponsors_path(
-                conference_id: conference.short_title)
-      # Add sponsors
-      click_link 'Add Sponsor'
-
-      fill_in 'sponsor_name', with: 'SUSE'
-      fill_in 'sponsor_description', with: 'The original provider of the enterprise Linux distribution'
-      attach_file 'Picture', path
-      fill_in 'sponsor_website_url', with: 'http://www.suse.com'
-      select(conference.sponsorship_levels.first.title, from: 'sponsor_sponsorship_level_id')
-
-      click_button 'Create Sponsor'
-
-      expect(flash).to eq('Sponsor successfully created.')
-      within('table#sponsors') do
-        expect(page.has_content?('SUSE')).to be true
-        expect(page.has_content?('The original provider')).to be true
-        expect(page.has_content?('http://www.suse.com')).to be true
-        expect(page.has_content?(conference.sponsorship_levels.first.title)).to be true
-        expect(page).to have_selector("img[src*='rails.png']")
-        expect(page.assert_selector('tr', count: 2)).to be true
-      end
-
-      # Remove sponsor
-      click_link 'Delete'
-      expect(flash).to eq('Sponsor successfully deleted.')
-      expect(page).to_not have_selector('table#sponsors')
-    end
+  before(:each) do
+    sign_in organizer
   end
 
-  describe 'organizer' do
-    it_behaves_like 'sponsors'
+  scenario 'adds, updates and deletes a sponsor', feature: true, js: true do
+    visit admin_sponsors_path
+    click_link 'Add Sponsor'
+
+    fill_in 'sponsor_name', with: 'SUSE'
+    fill_in 'sponsor_short_name', with: 'suse'
+    fill_in 'sponsor_description', with: 'The original provider of the enterprise Linux distribution'
+    attach_file 'Picture', "#{Rails.root}/app/assets/images/rails.png"
+    fill_in 'sponsor_website_url', with: 'http://www.suse.com'
+    click_button 'Create Sponsor'
+
+    expect(flash).to eq('Sponsor successfully created.')
+    within('table#sponsors') do
+      expect(page).to have_content('SUSE')
+      expect(page).to have_content('The original provider')
+      expect(page).to have_content('http://www.suse.com')
+      expect(page).to have_selector("img[src*='rails.png']")
+    end
+
+    click_link 'Edit'
+    fill_in 'sponsor_website_url', with: 'https://www.suse.com'
+    click_button 'Update Sponsor'
+    expect(flash).to eq('Sponsor successfully updated.')
+    expect(Sponsor.find_by(name: 'SUSE').website_url).to eq('https://www.suse.com')
+
+    click_link 'Delete'
+    expect(flash).to eq('Sponsor successfully deleted.')
+    expect(Sponsor.count).to eq(0)
+  end
+
+  scenario 'adds a sponsor to a conference', feature: true, js: true do
+    sponsor = create(:sponsor, name: 'SUSE')
+    level = create(:sponsorship_level, conference: conference)
+
+    visit admin_conference_sponsorships_path(conference.short_title)
+    click_link 'Add Sponsor'
+    select 'SUSE', from: 'sponsorship_sponsor_id'
+    select level.title, from: 'sponsorship_sponsorship_level_id'
+    click_button 'Create Sponsorship'
+
+    expect(flash).to eq('Sponsorship successfully created.')
+    within('table#sponsorships') do
+      expect(page).to have_content('SUSE')
+    end
+    expect(conference.sponsorships.where(sponsor: sponsor, sponsorship_level: level).count).to eq(1)
   end
 end

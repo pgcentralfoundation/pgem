@@ -7,15 +7,17 @@
 - drange = (d_start.to_i..d_end.to_i).step(EventType::LENGTH_STEP.minutes)
 - slots = drange.map {|t| Time.at(t).to_datetime.in_time_zone(@conference.timezone)}
 - date_event_schedules = @event_schedules.where(start_time: d_start..d_end)
-.row
+.schedule-rooms
   - @rooms.each do |room|
-    - room_start_date = room.start_date || @conference.start_date 
+    - room_start_date = room.start_date || @conference.start_date
     - room_end_date = room.end_date || @conference.end_date
     - if date.between?(room_start_date, room_end_date)
-      .col-md-1.col-xs-6.room-col
+      .room-col
+        - room_date_event_schedules = date_event_schedules.select{ |e| e.room == room }
         .room-name
-          - room_date_event_schedules = date_event_schedules.select{ |e| e.room == room }
-          #{room.name} (#{room.size})
+          .text-truncate{ title: room.name, data: { bs_toggle: 'tooltip' } }= room.name
+          - if room.size.present?
+            .small.text-muted.fw-normal Capacity: #{room.size}
         - slots.each do |slot|
           .schedule-room-slot{ data: {slot_datetime: slot}, |
                                room_id: room.id, |

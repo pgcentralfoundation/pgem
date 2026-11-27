@@ -1,3 +1,4 @@
+!!!
 %html{:xmlns => "http://www.w3.org/1999/html"}
   %head
     %meta{:charset => "utf-8"}
@@ -5,8 +6,8 @@
     %title= content_for?(:title) ? yield(:title) : (ENV['OSEM_NAME'] || 'OSEM')
     %meta{content: content_for?(:meta_description) ? yield(:meta_description) : "Postgres Conference, the largest PostgreSQL education and advocacy platform.", name: "description"}
     %meta{:content => "", :name => "author"}
-    = stylesheet_link_tag "application", :media => "all"
-    = javascript_include_tag "application"
+    = stylesheet_link_tag 'application', :media => "all"
+    = javascript_include_tag 'application'
 
     = csrf_meta_tags
     = content_for(:script_head)
@@ -31,14 +32,12 @@
 
 
     = yield(:head)
-  %body
+  %body.d-flex.flex-column.min-vh-100
     = render 'layouts/navigation'
 
     -# Admin area
     - if controller.class.name.split("::").first=="Admin"
       = render 'layouts/admin'
-    - elsif controller.class.name.split("::").first=="Portal"
-      = render 'layouts/portal'
     - else
       - unless content_for? :splash_nav
         #messages
@@ -47,33 +46,5 @@
       #content
         = yield
     - if controller.class.name.split("::").first!="Admin"
-      #footer{class: content_for?(:splash_base) ? 'navbar-static-bottom splash-footer' : 'navbar-static-bottom' }
-        .muted.text-center
-          - if @conference
-            - if @conference.policies.any?
-              .policy
-                - @conference.policies.each_slice(6) do |slice|
-                  - slice.each do |policy|
-                    %a{ href: '#', data: { toggle: 'modal', target: "##{policy.code}" }, class: 'policy' }
-                      = policy.title
-
-                    .modal.fade{ id: "#{policy.code}" }
-                      .modal-dialog
-                        .modal-content
-                          .modal-header
-                            %button.close{ data: { dismiss: 'modal' } }
-                              x
-                          .modal-body.text-center
-                            = render partial: 'layouts/policy_listing', locals: { policy: policy }
-
-              %br
-          %small
-            This tool is
-            =link_to "free software,", "http://www.gnu.org/philosophy/free-sw.html"
-            released under the
-            =link_to "MIT license.", "http://opensource.org/licenses/MIT"
-            You can run, copy, distribute, study, change and improve it.
-            The source code and the developers are on
-            =link_to "github.", "https://github.com/PostgresConf/pgem"
+      = render 'layouts/footer'
     = content_for(:script_body)
-    / = piwik_tracking_tag

@@ -1,25 +1,22 @@
 - if recent_users && recent_users.any?
   .table-responsive
-    %table.table
+    %table.table.table-hover.align-middle
       %thead
         %tr
-          %th #
-          %th E-Mail
-          %th Date registered
-          %th Confirmed?
-      - recent_users.each_with_index do |user, index|
-        %tbody
+          %th{ scope: 'col' } #
+          %th{ scope: 'col' } E-Mail
+          %th{ scope: 'col' } Date registered
+          %th{ scope: 'col' } Confirmed?
+      %tbody
+        - recent_users.each_with_index do |user, index|
           %tr
             %td= index + 1
             %td= link_to user.email, admin_user_path(user.id)
             %td= user.try(:created_at).strftime('%m/%d/%Y')
             %td
-              = check_box_tag user.id, user.id, user.confirmed?, 
-                method: :patch, 
-                url: "/admin/users/#{user.id}/toggle_confirmation?user[to_confirm]=", 
-                class: 'switch-checkbox', 
-                readonly: true,
-                data: { size: 'small', on_color: 'success', off_color: 'warning', on_text: 'Yes', off_text: 'No' } 
+              - if user.confirmed?
+                %span.badge.text-bg-success Yes
+              - else
+                %span.badge.text-bg-warning No
 - else
-  %h5.text-warning.text-center
-    No sign ups!
+  %p.text-warning.text-center.fs-5 No sign ups!

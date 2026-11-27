@@ -8,7 +8,7 @@ FactoryBot.define do
     program
 
     after(:build) do |event|
-      event.event_users << build(:submitter, event: event) unless event.submitter # so that we don't have two submitters
+      event.submitter = build(:submitter, event: event).user unless event.submitter # so that we don't have two submitters
       event.speakers << build(:speaker, event: event).user unless event.speakers.any?
       # set an event_type/track/difficulty_level/ticket if none is passed to
       # the factory. needs to be created here because otherwise it doesn't

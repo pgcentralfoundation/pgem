@@ -1,236 +1,121 @@
-- content_for :nav_base do
+-# On the conference splash page the navbar starts transparent over the banner (osem.js).
+- nav_classes = ['navbar', 'navbar-expand-lg', 'navbar-custom']
+- nav_classes << (content_for?(:splash_base) ? 'navbar-transparent' : 'navbar-solid')
+- nav_classes << 'fixed-top' if content_for?(:splash_nav) || content_for?(:conferences_nav)
+- controller_scope = controller.class.name.split('::').first
+%nav{ class: nav_classes, role: 'navigation', id: 'site-nav' }
   .container
-    .navbar-header
-      %button{"data-target"=>".navbar-collapse", "data-toggle"=>"collapse", :class=>"navbar-toggle", :type=>"button"}
-        %span.sr-only
-          Toggle navigation
-        %span.icon-bar
-        %span.icon-bar
-        %span.icon-bar
-      /- if content_for? :splash_nav
-      = link_to image_tag(ENV['OSEM_NAVBAR_LOGO'].presence || 'brand.png'), root_path, class: 'navbar-brand', title: 'PostgresConf'
-      /-else
-      /  = link_to (ENV['OSEM_NAME'] || 'OSEM'), root_path, class: 'navbar-brand', title: 'Open Source Event Manager'
-    .collapse.navbar-collapse
+    = link_to image_tag(ENV['OSEM_NAVBAR_LOGO'].presence || 'brand.png'), root_path, class: 'navbar-brand', title: 'PostgresConf'
+    %button.navbar-toggler{ type: 'button', data: { 'bs-toggle': 'collapse', 'bs-target': '#navbar-main' }, 'aria-controls': 'navbar-main', 'aria-expanded': 'false', 'aria-label': 'Toggle navigation' }
+      %span.navbar-toggler-icon
+    #navbar-main.collapse.navbar-collapse
       - if content_for? :splash_nav
-        %ul.nav.navbar-nav#splash-nav
+        %ul#splash-nav.navbar-nav
           = content_for :splash_nav
-      - if @conference and controller.class.name.split("::").first!="Admin" and !content_for? :splash_nav
-        %ul.nav.navbar-nav
-          %li
-            = link_to('Home', conference_path(@conference.short_title))
+      - if @conference && controller_scope != 'Admin' && !content_for?(:splash_nav)
+        %ul.navbar-nav
+          %li.nav-item= link_to 'Home', conference_path(@conference.short_title), class: 'nav-link'
           - if @conference.splashpage.present?
-            - if @conference.splashpage.include_program and @conference.program.schedule_public
-              %li
-                = link_to('Schedule', events_conference_schedule_path(@conference.short_title))
-            - if @conference.sponsorships.any? and @conference.splashpage.include_sponsors
-              %li
-                = link_to('Sponsors', conference_path(@conference.short_title, :anchor => "sponsors"))
-            - if @conference.program.cfp_open? and @conference.splashpage.include_cfp
-              %li
-                = link_to('Call For Papers', conference_path(@conference.short_title, :anchor => "callforpapers"))
-            - if @conference.venue and @conference.splashpage.include_venue
-              %li
-                = link_to('Venue', conference_path(@conference.short_title, :anchor => "venue"))
-          - if @conference.tickets.any? and @conference.registration_open?
-            %li
-              = link_to('Register', conference_buytickets_path(@conference.short_title))
-          %li
-            = link_to('About', conference_about_path(@conference.short_title))
-      -if user_signed_in?
-        %ul.nav.navbar-nav.navbar-right
-          - if can? :index, Comment
-            %li.dropdown
-              %a.dropdown-toggle{"data-toggle" => "dropdown", :href => "#"}
-                - if unread_notifications(current_user)
-                  Notifications (#{unread_notifications(current_user).length})
-                  %span.fa.fa-comment
-                  %b.caret
-                  %ul.dropdown-menu
-                    - if unread_notifications(current_user).length > 0
-                      %li.dropdown-header Last 5 Comments for:
-                      - unread_notifications(current_user).limit(5).group_by{ |comment| comment.commentable}.each do |event, comments|
-                        %li= link_to("#{event.title}(#{comments.count})", admin_conference_program_event_path(event.program.conference.short_title, event.id))
-                      %li.divider
-                      %li= link_to "See all unread Comments (#{unread_notifications(current_user).length})", admin_comments_path
-                    %li= link_to 'See all Comments', admin_comments_path(anchor: 'all_comments')
-          %li.dropdown
-            %a.dropdown-toggle.userpic{"data-toggle" => "dropdown", :href => "#", id: "current-user-detail"}
-              - if not current_user.name.blank?
-                #{current_user.name}
-              -else
-                #{current_user.email}
-              = image_tag(current_user.avatar_url(version: 'small'), title: "Yo #{current_user.name}!", :alt => '')
-              %b.caret
-            %ul.dropdown-menu
+            - if @conference.splashpage.include_program && @conference.program.schedule_public
+              %li.nav-item= link_to 'Schedule', events_conference_schedule_path(@conference.short_title), class: 'nav-link'
+            - if @conference.sponsorships.any? && @conference.splashpage.include_sponsors
+              %li.nav-item= link_to 'Sponsors', conference_path(@conference.short_title, anchor: 'sponsors'), class: 'nav-link'
+            - if @conference.program.cfp_open? && @conference.splashpage.include_cfp
+              %li.nav-item= link_to 'Call For Papers', conference_path(@conference.short_title, anchor: 'callforpapers'), class: 'nav-link'
+            - if @conference.venue && @conference.splashpage.include_venue
+              %li.nav-item= link_to 'Venue', conference_path(@conference.short_title, anchor: 'venue'), class: 'nav-link'
+          - if @conference.tickets.any? && @conference.registration_open?
+            %li.nav-item= link_to 'Register', conference_buytickets_path(@conference.short_title), class: 'nav-link'
+          %li.nav-item= link_to 'About', conference_about_path(@conference.short_title), class: 'nav-link'
+      - if user_signed_in?
+        %ul.navbar-nav.ms-auto
+          - if can?(:index, Comment) && unread_notifications(current_user)
+            %li.nav-item.dropdown
+              %a.nav-link.dropdown-toggle{ href: '#', role: 'button', data: { 'bs-toggle': 'dropdown' } }
+                Notifications (#{unread_notifications(current_user).length})
+                %span.fa.fa-comment
+              %ul.dropdown-menu
+                - if unread_notifications(current_user).length > 0
+                  %li.dropdown-header Last 5 Comments for:
+                  - unread_notifications(current_user).limit(5).group_by(&:commentable).each do |event, comments|
+                    %li= link_to "#{event.title}(#{comments.count})", admin_conference_program_event_path(event.program.conference.short_title, event.id), class: 'dropdown-item'
+                  %li
+                    %hr.dropdown-divider
+                  %li= link_to "See all unread Comments (#{unread_notifications(current_user).length})", admin_comments_path, class: 'dropdown-item'
+                %li= link_to 'See all Comments', admin_comments_path(anchor: 'all_comments'), class: 'dropdown-item'
+          %li.nav-item.dropdown
+            %a#current-user-detail.nav-link.dropdown-toggle.userpic{ href: '#', role: 'button', data: { 'bs-toggle': 'dropdown' } }
+              = current_user.name.presence || current_user.email
+              = image_tag current_user.avatar_url(version: 'small'), title: "Yo #{current_user.name}!", alt: ''
+            %ul.dropdown-menu.dropdown-menu-end
               = render 'layouts/user_menu'
-
       - else
-        %ul.nav.navbar-nav.navbar-right
-          - if ENV['OSEM_ICHAIN_ENABLED'] == 'true'
-            %li{:class=> "#{active_nav_li(new_ichain_registration_path('user'))}"}
-              = link_to(new_ichain_registration_path('user')) do
-                %span.fa.fa-heart
-                Sign Up
-          - else
-            %li{:class=> "#{active_nav_li(new_registration_path('user'))}"}
-              = link_to(new_registration_path('user')) do
-                %span.fa.fa-heart
-                Sign Up
-          %li.dropdown.visible-desktop
-            %a.dropdown-toggle{"data-toggle" => "dropdown", :href => "#"}
+        %ul.navbar-nav.ms-auto
+          - signup_path = ENV['OSEM_ICHAIN_ENABLED'] == 'true' ? new_ichain_registration_path('user') : new_registration_path('user')
+          %li.nav-item{ class: active_nav_li(signup_path) }
+            = link_to signup_path, class: 'nav-link' do
+              %span.fa.fa-heart
+              Sign Up
+          %li.nav-item.dropdown
+            %a.nav-link.dropdown-toggle{ href: '#', role: 'button', data: { 'bs-toggle': 'dropdown', 'bs-auto-close': 'outside' } }
               %span.fa.fa-user
               Sign In
-              %span.caret
-            .dropdown-menu{:style => "padding: 17px; min-width: 225px;"}
+            .dropdown-menu.dropdown-menu-end.p-3{ style: 'min-width: 250px;' }
               - if ENV['OSEM_ICHAIN_ENABLED'] == 'true'
                 = form_tag User.ichain_login_url do
-                  = text_field_tag 'username', nil, id: 'user_ichain_email_dd', placeholder: 'Username'
-                  = password_field_tag 'password', nil, id: 'user_ichain_password_dd', placeholder: 'Password'
-                  %button.btn.btn-success.btn-block Sign in
+                  = text_field_tag 'username', nil, id: 'user_ichain_email_dd', placeholder: 'Username', class: 'form-control mb-2'
+                  = password_field_tag 'password', nil, id: 'user_ichain_password_dd', placeholder: 'Password', class: 'form-control mb-2'
+                  %button.btn.btn-success.w-100 Sign in
               - else
                 = form_tag new_user_session_path, id: 'login_form', style: 'display: none' do
-                  = text_field_tag 'user[login]', nil, id: 'user_login_dd', placeholder: 'E-Mail'
-                  = password_field_tag 'user[password]', nil, id: 'user_password_dd', placeholder: 'Password'
-                  %p.text-right
+                  = text_field_tag 'user[login]', nil, id: 'user_login_dd', placeholder: 'E-Mail', class: 'form-control mb-2'
+                  = password_field_tag 'user[password]', nil, id: 'user_password_dd', placeholder: 'Password', class: 'form-control mb-2'
+                  %p.text-end
                     %small
                       Remember me
-                      = check_box_tag 'user[remember_me]'
-                  %button.btn.btn-success.btn-block Sign in
-                  .divider
-                  %h6.text-center
-                    = link_to 'Sign in with email', '#', id: 'passwordless_toggle'
-
+                      = check_box_tag 'user[remember_me]', '1', false, id: 'user_remember_me_dd'
+                  %button.btn.btn-success.w-100 Sign in
+                  %hr.dropdown-divider
+                  %h6.text-center= link_to 'Sign in with email', '#', id: 'passwordless_toggle'
                   - unless omniauth_configured.empty?
-                    .divider
-                    %h6.text-center
-                      or
+                    %hr.dropdown-divider
+                    %h6.text-center or
                     = render 'devise/shared/openid_links'
-                  %div.dropdown-footer.clearfix
-                    %a.small.btn.btn-xs.btn-default.pull-right{"data-toggle" => "collapse", "data-target" =>  "#navbar-devise-help"}
+                  .text-end
+                    %a.small.btn.btn-sm.btn-outline-secondary{ href: '#navbar-devise-help', data: { 'bs-toggle': 'collapse' } }
                       Need Help?
                   #navbar-devise-help.collapse
                     = render 'devise/shared/links'
-                  %li.hidden-lg
-                    = link_to('Sign In', new_user_session_path)
 
                 = form_tag new_passwordless_user_session_path, id: 'passwordless_login_form' do
-                  = text_field_tag 'passwordless_user[email]', nil, id: 'user_login_dd', placeholder: 'E-Mail'
-                  %p.text-right
+                  = text_field_tag 'passwordless_user[email]', nil, id: 'passwordless_user_email_dd', placeholder: 'E-Mail', class: 'form-control mb-2'
+                  %p.text-end
                     %small
                       Remember me
-                      = check_box_tag 'user[remember_me]'
-                  %button.btn.btn-success.btn-block Sign in
-                  .divider
-                  %h6.text-center
-                    = link_to 'Sign in with password', '#', id: 'password_toggle'
+                      = check_box_tag 'passwordless_user[remember_me]', '1', false, id: 'passwordless_user_remember_me_dd'
+                  %button.btn.btn-success.w-100 Sign in
+                  %hr.dropdown-divider
+                  %h6.text-center= link_to 'Sign in with password', '#', id: 'password_toggle'
                   - unless omniauth_configured.empty?
-                    .divider
-                    %h6.text-center
-                      or
+                    %hr.dropdown-divider
+                    %h6.text-center or
                     = render 'devise/shared/openid_links'
-                  %div.dropdown-footer.clearfix
-                    %a.small.btn.btn-xs.btn-default.pull-right{"data-toggle" => "collapse", "data-target" =>  "#navbar-devise-help2"}
+                  .text-end
+                    %a.small.btn.btn-sm.btn-outline-secondary{ href: '#navbar-devise-help2', data: { 'bs-toggle': 'collapse' } }
                       Need Help?
                   #navbar-devise-help2.collapse
                     = render 'devise/shared/links'
-                  %li.hidden-lg
-                    = link_to('Sign In', new_user_session_path)
-
-- content_for :nav_extended do
-  - if @conference and @conference.short_title
-    - if controller.class.name.split("::").first!="Portal" and controller.class.name.split("::").first!="Admin"
-      #inside_header
-        .content_row
-          .row
-            .col-md-2
-              = image_tag(@conference.picture_url, class: 'img-responsive img-center', id: 'splash-logo') if @conference.picture?
-            .col-md-8
-              .row
-                .col-md-8
-                  %h2
-                    = @conference.title
-                  %h3
-                    - if @conference.venue
-                      = "#{@conference.venue.city} / #{@conference.venue.country_name}"
-                    - if @conference.start_date && @conference.end_date
-                      %br
-                      = date_string(@conference.start_date, @conference.end_date)
-      #inside_nav
-        .content_row
-          .row
-            %ul
-              %li
-                = link_to('Home', conference_path(@conference.short_title))
-              - if @conference.program and @conference.program.schedule_public
-                %li
-                  = link_to('Schedule', events_conference_schedule_path(@conference.short_title))
-              - if @conference.sponsorships.exists?
-                %li
-                  = link_to('Sponsors', conference_path(@conference.short_title, :anchor => "sponsors"))
-              - if @conference.program and @conference.program.cfp_open?
-                %li
-                  = link_to('Call For Papers', conference_path(@conference.short_title, :anchor => "callforpapers"))
-              - if @conference.venue
-                %li
-                  = link_to('Venue', conference_path(@conference.short_title, :anchor => "venue"))
-              - if @conference.tickets.exists? and @conference.registration_open?
-                %li
-                  = link_to('Register', conference_buytickets_path(@conference.short_title))
-              %li
-                = link_to('About', conference_about_path(@conference.short_title))
-
-  - if controller.class.name.split("::").first=="Portal"
-    #inside_header
-      .content_row
-        .row
-          .col-md-2
-            #logo_container
-              = image_tag(@sponsor.picture.first.url, class: 'img-responsive img-center', id: 'splash-logo') if @sponsor.picture?
-          .col-md-1
-          .col-md-7
-            .row
-              .col-md-8
-                %center
-                  %h2
-                    = @sponsor.name
-                  %h3
-                    - if @sponsorship.blank?
-                      Sponsor Portal
-                    - else
-                      #{@conference.title}
-                      %br
-                      #{@sponsorship.title}
-
-- if content_for? :splash_nav
-  %nav.navbar.navbar-fixed-top.navbar-custom{:role=>"navigation", :id=>'site-nav'}
-    = yield :nav_base
-
-- elsif content_for? :conferences_nav
-  %nav.navbar.navbar-fixed-top.navbar-solid.navbar-custom{:role=>"navigation", :id=>'site-nav'}
-    = yield :nav_base
-
-- else
-  %nav.navbar.navbar-static-top.navbar-solid.navbar-custom{:role=>"navigation", :id=>'site-nav'}
-    = yield :nav_base
 
 :javascript
   $(function () {
-    $('.navbar-collapse .dropdown-toggle').click(function(e){
-      if ($('.dropdown.open').length > 0) {
-        // who needs coordinate calculations when its over 9000 ?
-        $('.navbar-collapse').scrollTop(9000)
-      }
-    })
     $('#password_toggle').on('click', function(e) {
       e.stopPropagation()
       $('#login_form').show()
       $('#passwordless_login_form').hide()
-    });
-    
+    })
     $('#passwordless_toggle').on('click', function(e) {
       e.stopPropagation()
       $('#login_form').hide()
       $('#passwordless_login_form').show()
-    });
+    })
   })

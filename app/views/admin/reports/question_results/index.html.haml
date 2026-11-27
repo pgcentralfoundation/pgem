@@ -1,30 +1,28 @@
-.row
-  .col-md-6
-    .page-header
-      %h1
-        Question Results
-      %p.text-muted
-        Responses collected for this conference's registration questions, including global questions enabled here
-  .col-md-6
-    .btn-group.pull-right.export-buttons
-      = link_to 'Export PDF', admin_conference_reports_question_results_path(@conference.short_title, format: :pdf), class: 'btn btn-success'
-      = link_to 'Export CSV', admin_conference_reports_question_results_path(@conference.short_title, format: :csv), class: 'btn btn-success'
-      = link_to 'Export XLS', admin_conference_reports_question_results_path(@conference.short_title, format: :xlsx), class: 'btn btn-success'
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Question Results
+    %p.text-muted.mb-0
+      Responses collected for this conference's registration questions, including global questions enabled here
+  .btn-group.ms-auto
+    = link_to 'Export PDF', admin_conference_reports_question_results_path(@conference.short_title, format: :pdf), class: 'btn btn-outline-primary'
+    = link_to 'Export CSV', admin_conference_reports_question_results_path(@conference.short_title, format: :csv), class: 'btn btn-outline-primary'
+    = link_to 'Export XLS', admin_conference_reports_question_results_path(@conference.short_title, format: :xlsx), class: 'btn btn-outline-primary'
 .row
   .col-md-12
-    %table.table.table-hover.datatable
+    %table.table.table-hover.align-middle.datatable
       %thead
-        %th Question
-        %th Type
-        %th Global
-        %th.text-right Answers
+        %tr
+          %th Question
+          %th Type
+          %th Global
+          %th.text-end Answers
       %tbody
         - @questions.each do |question|
           %tr
             %td= question.title
             %td= question.question_type.title
             %td= question.global? ? 'Yes' : 'No'
-            %td.text-right
+            %td.text-end
               - question.qanswers.each do |qanswer|
-                .row
+                %div
                   = "#{qanswer.answer.title}: #{@answer_counts[qanswer.id] || 0}"

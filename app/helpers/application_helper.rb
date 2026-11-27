@@ -65,15 +65,16 @@ module ApplicationHelper
 
   def event_progress_color(progress)
     progress = progress.to_i
-    if progress == 100
-      'progress-bar-success'
-    elsif progress >= 85
-      'progress-bar-info'
-    elsif progress >= 71
-      'progress-bar-warning'
-    else
-      'progress-bar-danger'
-    end
+    color = if progress == 100
+              'success'
+            elsif progress >= 85
+              'info'
+            elsif progress >= 71
+              'warning'
+            else
+              'danger'
+            end
+    "bg-#{color}"
   end
 
   def target_progress_color(progress)
@@ -115,23 +116,10 @@ module ApplicationHelper
     end
   end
 
-  def label_for(event_state)
-    result = ''
-    case event_state
-    when 'new'
-      result = 'label label-primary'
-    when 'withdrawn'
-      result = 'label label-danger'
-    when 'unconfirmed'
-      result = 'label label-success'
-    when 'confirmed'
-      result = 'label label-success'
-    when 'rejected'
-      result = 'label label-warning'
-    when 'canceled'
-      result = 'label label-danger'
-    end
-    result
+  def state_badge_class(event_state)
+    color = { 'new' => 'primary', 'withdrawn' => 'danger', 'unconfirmed' => 'success',
+              'confirmed' => 'success', 'rejected' => 'warning', 'canceled' => 'danger' }[event_state] || 'secondary'
+    "badge text-bg-#{color}"
   end
 
   def icon_for_todo(bool)
@@ -156,6 +144,11 @@ module ApplicationHelper
         value.fill(value[-1], value.length...length)
       end
     end
+  end
+
+  # .active goes on the .nav-link itself, not on the <li>.
+  def nav_link_class(link)
+    current_page?(link) ? 'nav-link active' : 'nav-link'
   end
 
   def active_nav_li(link)
@@ -190,15 +183,6 @@ module ApplicationHelper
 
   def dynamic_association(association_name, title, form_builder, options = {})
     render 'shared/dynamic_association', association_name: association_name, title: title, f: form_builder, hint: options[:hint]
-  end
-
-  # Same as redirect_to(:back) if there is a valid HTTP referer, otherwise redirect_to()
-  def redirect_back_or_to(options = {}, response_status = {})
-    if request.env['HTTP_REFERER']
-      redirect_back fallback_location:'/'
-    else
-      redirect_to options, response_status
-    end
   end
 
   def event_types(conference)
@@ -245,7 +229,7 @@ module ApplicationHelper
 
   # rubocop:disable Lint/EndAlignment
   def word_pluralize(count, singular, plural = nil)
-    word = if (count.to_s.match?(/\A1(\.0+)?\z/))
+    word = if count.to_s.match?(/\A1(\.0+)?\z/)
       singular
     else
       plural || singular.pluralize
@@ -322,6 +306,13 @@ module ApplicationHelper
   # given color. Useful to print text in a coloured background.
   # hexcolor is a hex color of 7 characters, being the first one '#'.
   # Reference: https://24ways.org/2010/calculating-color-contrast
+  # Small round colour swatch; the hex code stays available as tooltip and aria-label.
+  def color_dot(hex, label: hex)
+    tag.span(class: 'd-inline-block rounded-circle align-middle',
+             style: "width: 1.25rem; height: 1.25rem; background-color: #{hex}",
+             title: label, role: 'img', 'aria-label': label)
+  end
+
   def contrast_color(hexcolor)
     r = hexcolor[1..2].to_i(16)
     g = hexcolor[3..4].to_i(16)
@@ -405,7 +396,7 @@ module ApplicationHelper
   end
 
   def carousel_item_class(number, carousel_number, num_cols, col)
-    item_class = 'item'
+    item_class = 'carousel-item'
     item_class += ' first' if number == 0
     item_class += ' last' if number == (carousel_number - 1)
     if (col && ((col / num_cols) == number)) || (!col && number == 0)

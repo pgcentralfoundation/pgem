@@ -1,34 +1,32 @@
+.mb-4
+  %h1 Speakers
+  %p.text-muted.mb-0
+    The speakers for your conference. Highlight a speaker to feature them on the splash page; make sure their photo, company and job title are accurate.
 .row
   .col-md-12
-    .page-header
-      %h1 Speakers
-      %p.text-muted
-        The speakers for your conference. Choosing to highlight a speaker will cause their profile to
-        show up on the main splash page so ensure that their image, company name and job title are all appropriate.
-.row
-  .col-md-12
-    %table.table.table-hover#event_types
-      %thead
-        %th Highlight
-        %th Image
-        %th Name
-        %th Company
-        %th Job Title
-      %tbody
-        - @speakers.each do |speaker|
+    .table-responsive
+      %table.table.table-hover.align-middle#speakers
+        %caption.visually-hidden Speakers
+        %thead
           %tr
-            %td.text-center{'data-order' => "#{speaker.is_highlight?(@conference)}"}
-              = check_box_tag @conference.short_title, speaker.id, speaker.is_highlight?(@conference),
-                method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/speakers/#{speaker.id}?speaker[is_highlight]=",
-                class: 'switch-checkbox', data: { size: 'small',
-                                                  off_color: 'warning',
-                                                  on_text: 'Yes',
-                                                  off_text: 'No' }
-            %td
-              = image_tag speaker.avatar_url(version: 'medium'), class: "img-responsive img-rounded"
-            %td
-              = speaker.name
-            %td
-              = speaker.affiliation
-            %td
-              = speaker.title
+            %th{ scope: 'col' } Highlight
+            %th{ scope: 'col' } Image
+            %th{ scope: 'col' } Name
+            %th{ scope: 'col' } Company
+            %th{ scope: 'col' } Job Title
+        %tbody
+          - @speakers.each do |speaker|
+            %tr
+              %td
+                .form-check.form-switch.mb-0
+                  = check_box_tag @conference.short_title, speaker.id, speaker.is_highlight?(@conference), id: dom_id(speaker, :highlight),
+                    method: :patch, url: "/admin/conferences/#{@conference.short_title}/program/speakers/#{speaker.id}?speaker[is_highlight]=",
+                    class: 'form-check-input js-switch', role: 'switch', autocomplete: 'off', 'aria-label': "Highlight #{speaker.name}"
+              %td
+                = image_tag speaker.avatar_url(version: 'medium'), class: 'img-fluid rounded', alt: ''
+              %td
+                = speaker.name
+              %td
+                = speaker.affiliation
+              %td
+                = speaker.title

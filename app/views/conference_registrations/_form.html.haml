@@ -18,7 +18,7 @@
               Already have an account?
       .tab-content
         .tab-pane.active{role: 'tabpanel', id: 'signup'}
-          = semantic_form_for(@registration, url: conference_conference_registration_path(@conference.short_title)) do |f|
+          = simple_form_for(@registration, url: conference_conference_registration_path(@conference.short_title)) do |f|
             = render partial: 'devise/shared/sign_up_form_embedded'
 
             = render partial: 'registration_info', locals: { f: f }
@@ -26,8 +26,8 @@
               .col-md-12
                 %p.pull-right
                   - if @conference.user_registered?(current_user)
-                    = f.action :submit, button_html: { value: 'Update Registration', class: 'btn btn-primary' }
+                    = f.button :submit, 'Update Registration', class: 'btn btn-primary'
                   - else
-                    =f.action :submit, button_html: { value: 'Register', class: 'btn btn-primary', id: 'register' }
+                    = f.button :submit, 'Register', class: 'btn btn-primary', id: 'register'
         .tab-pane{role: 'tabpanel', id: 'signin'}
           = render partial: 'devise/shared/sign_in_form_embedded'

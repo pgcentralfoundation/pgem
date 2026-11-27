@@ -1,102 +1,99 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Splashpage
-      %p.text-muted
-        Build a
-        = link_to "splash page", conference_path(@conference.short_title)
-        with all the information for your conference
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Splashpage
+    %p.text-muted.mb-0
+      Build a
+      = link_to "splash page", conference_path(@conference.short_title)
+      with all the information for your conference
+  .d-flex.flex-wrap.gap-2.ms-auto
+    - if @splashpage
+      - if can? :update, @splashpage
+        = link_to 'Edit', edit_admin_conference_splashpage_path, class: 'btn btn-primary text-nowrap'
+      - if can? :destroy, @splashpage
+        = link_to 'Delete', admin_conference_splashpage_path,
+                            method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger text-nowrap'
+    - else
+      - if can? :create, @conference
+        = link_to 'Create Splashpage', new_admin_conference_splashpage_path, class: 'btn btn-success text-nowrap'
 - if @splashpage
   .row
     .col-md-8
-      %dl.dl-horizontal
-        %dt
-          Include Tickets:
-        %dd
-          - if @splashpage.include_tickets
-            Yes
-          - else
-            No
-        %dt
-          Include Sponsors:
-        %dd
-          - if @splashpage.include_sponsors
-            Yes
-          - else
-            No
-        %dt
-          Include Registrations:
-        %dd
-          - if @splashpage.include_registrations
-            Yes
-          - else
-            No
-        %dt
-          Include Tracks:
-        %dd
-          - if @splashpage.include_tracks
-            Yes
-          - else
-            No
-        %dt
-          Include Program:
-        %dd
-          - if @splashpage.include_program
-            Yes
-          - else
-            No
-        %dt
-          Include CFP:
-        %dd
-          - if @splashpage.include_cfp
-            Yes
-          - else
-            No
-        %dt
-          Include Activities:
-        %dd
-          - if @splashpage.include_activities
-            Yes
-          - else
-            No
-        %dt
-          Include Advantages:
-        %dd
-          - if @splashpage.include_advantages
-            Yes
-          - else
-            No
-        %dt
-          Include Social Media:
-        %dd
-          - if @splashpage.include_social_media
-            Yes
-          - else
-            No
-        %dt
-          Public:
-        %dd
-          - if @splashpage.public
-            Yes
-          - else
-            No
-
-        %dt
-          Has custom tags:
-        %dd
-          - if @splashpage.custom_tags?
-            Yes
-          - else
-            No
-  .row
-    .col-md-12
-    - if can? :update, @splashpage
-      = link_to 'Edit', edit_admin_conference_splashpage_path, class: 'btn btn-primary'
-    - if can? :destroy, @splashpage
-      = link_to 'Delete', admin_conference_splashpage_path,
-                          method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
-- else
-  .row
-    .col-md-12.text-right
-      - if can? :create, @conference
-        = link_to 'Create Splashpage', new_admin_conference_splashpage_path, class: 'btn btn-primary'
+      %table.table.align-middle
+        %tbody
+          %tr
+            %th.attr-label{ scope: 'row' } Include Tickets
+            %td
+              - if @splashpage.include_tickets
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Sponsors
+            %td
+              - if @splashpage.include_sponsors
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Registrations
+            %td
+              - if @splashpage.include_registrations
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Tracks
+            %td
+              - if @splashpage.include_tracks
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Program
+            %td
+              - if @splashpage.include_program
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include CFP
+            %td
+              - if @splashpage.include_cfp
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Activities
+            %td
+              - if @splashpage.include_activities
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Advantages
+            %td
+              - if @splashpage.include_advantages
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Include Social Media
+            %td
+              - if @splashpage.include_social_media
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Public
+            %td
+              - if @splashpage.public
+                Yes
+              - else
+                No
+          %tr
+            %th.attr-label{ scope: 'row' } Has custom tags
+            %td
+              - if @splashpage.custom_tags?
+                Yes
+              - else
+                No

@@ -37,16 +37,15 @@ feature Event do
       expect(@event.state).to eq('rejected')
     end
 
-    scenario 'accepts a proposal', feature: true, js: true do
+    scenario 'accepts and confirms a proposal', feature: true, js: true do
       visit admin_conference_program_events_path(conference.short_title)
       expect(page.has_content?('Example Proposal')).to be true
 
       click_button 'New'
-      click_link "accept_event_#{@event.id}"
-      expect(flash).to eq('Event accepted!')
-      expect(page.has_content?('Unconfirmed')).to be true
+      click_link "confirm_event_#{@event.id}"
+      expect(flash).to eq('Event accepted and confirmed!')
       @event.reload
-      expect(@event.state).to eq('unconfirmed')
+      expect(@event.state).to eq('confirmed')
     end
 
     scenario 'restarts review of a proposal', feature: true, js: true do
@@ -67,13 +66,16 @@ feature Event do
       @event.accept!(@options)
     end
 
-    scenario 'not signed_in user submits proposal' do
+    scenario 'not signed_in user submits proposal', js: true do
       expected_count_event = Event.count + 1
       expected_count_user = User.count + 1
 
       visit new_conference_program_proposal_path(conference.short_title)
 
-      fill_in 'user_username', with: 'Test User'
+      fill_in 'user_first_name', with: 'Test'
+      fill_in 'user_last_name', with: 'User'
+      fill_in 'user_title', with: 'Engineer'
+      fill_in 'user_affiliation', with: 'OSEM'
       fill_in 'user_email', with: 'testuser@osem.io'
       fill_in 'password_inline', with: 'testuserpassword'
       fill_in 'user_password_confirmation', with: 'testuserpassword'
@@ -82,8 +84,9 @@ feature Event do
       select('Example Event Type', from: 'event[event_type_id]')
       fill_in 'event_abstract', with: 'Lorem ipsum abstract'
 
-      click_button 'Create Proposal'
-      expect(flash).to eq('Proposal was successfully submitted.')
+      # the invisible reCAPTCHA callback submits the form
+      page.execute_script("document.getElementById('new_event').submit()")
+      expect(flash).to eq('Proposal was successfully submitted. Please complete your user profile here')
 
       expect(Event.count).to eq(expected_count_event)
       expect(User.count).to eq(expected_count_user)
@@ -119,13 +122,14 @@ feature Event do
       fill_in 'event_description', with: 'Lorem ipsum description'
 
       click_button 'Create Proposal'
-      expect(flash).to eq('Proposal was successfully submitted.')
+      expect(flash).to eq('Proposal was successfully submitted. Please complete your user profile here')
 
-      expect(current_path).to eq(conference_program_proposals_path(conference.short_title))
+      expect(current_path).to eq(edit_user_path(participant_without_bio))
       expect(Event.count).to eq(expected_count)
     end
 
     scenario 'confirms a proposal', feature: true, js: true do
+      create(:splashpage, conference: conference, public: true)
       sign_in participant
       visit conference_program_proposals_path(conference.short_title)
       expect(page.has_content?('Example Proposal')).to be true
@@ -133,7 +137,7 @@ feature Event do
       click_link "confirm_proposal_#{@event.id}"
       expect(flash).
         to eq('The proposal was confirmed. Please register to attend the conference.')
-      expect(current_path).to eq(new_conference_conference_registration_path(conference.short_title))
+      expect(current_path).to eq(conference_tickets_path(conference.short_title))
       @event.reload
       expect(@event.state).to eq('confirmed')
     end

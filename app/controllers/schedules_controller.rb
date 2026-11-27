@@ -74,7 +74,8 @@ class SchedulesController < ApplicationController
       @room = Room.find_by(id: params[:id])
     end
 
-    offset = ActiveSupport::TimeZone.seconds_to_utc_offset(ActiveSupport::TimeZone[@conference.timezone].utc_offset)
+    # The day's own offset (DST-aware), not the zone's standard one.
+    offset = Time.find_zone(@conference.timezone).parse(params[:date] || Date.current.to_s).formatted_offset
 
     if params[:date].nil? || params[:time].nil?
       @day = Time.find_zone(@conference.timezone).today
@@ -103,7 +104,8 @@ class SchedulesController < ApplicationController
       @room = Room.find_by(id: params[:id])
     end
 
-    offset = ActiveSupport::TimeZone.seconds_to_utc_offset(ActiveSupport::TimeZone[@conference.timezone].utc_offset)
+    # The day's own offset (DST-aware), not the zone's standard one.
+    offset = Time.find_zone(@conference.timezone).parse(params[:date] || Date.current.to_s).formatted_offset
 
     if params[:date].nil? || params[:time].nil?
       @day = Time.find_zone(@conference.timezone).today
@@ -122,7 +124,8 @@ class SchedulesController < ApplicationController
   end
 
   def today
-    offset = ActiveSupport::TimeZone.seconds_to_utc_offset(ActiveSupport::TimeZone[@conference.timezone].utc_offset)
+    # The day's own offset (DST-aware), not the zone's standard one.
+    offset = Time.find_zone(@conference.timezone).parse(params[:date] || Date.current.to_s).formatted_offset
 
     if params[:date].nil?
       @day = Time.find_zone(@conference.timezone).today

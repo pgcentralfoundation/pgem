@@ -12,31 +12,29 @@
 
 .container
   .row
-    .col-md-6.col-md-offset-3
-      .panel.panel-default
-        .panel-heading
-          %h3.panel-title
-            Sign Up
-        .panel-body
-          = semantic_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { id: 'registration-form'} ) do |f|
-            = f.input :first_name, :required => true, :label => "First Name"
-            = f.input :last_name, :required => true, :label => "Last Name"
-            = f.input :email, :as => :email, :required => true
-            = f.input :password, :as => :password, :required => true, input_html: { required: 'required', autocomplete: 'off', id: 'password_inline' }
-            = f.input :password_confirmation, :as => :password, :required => true, :label => "Password Confirmation"
-            .row
-              .col-md-9 
-                %p.text-left
-                  Already have an account?
-                  = link_to 'Sign In', new_user_session_path
-              .col-md-3 
-                %p.text-right
-                  = button_tag(type: 'button', id: 'submit-registration-btn', class: 'btn btn-success') do
-                    Sign Up
+    .col-md-6.offset-md-3
+      .card
+        .card-header Sign Up
+        .card-body
+          = simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { id: 'registration-form'} ) do |f|
+            = f.input :first_name, required: true, label: "First Name"
+            = f.input :last_name, required: true, label: "Last Name"
+            = f.input :email, as: :email, required: true
+            = f.input :password, as: :password, required: true, maxlength: true, input_html: { required: 'required', autocomplete: 'off', id: 'password_inline', size: nil }
+            = f.input :password_confirmation, as: :password, required: true, label: "Password Confirmation"
+            %p.text-end
+              = button_tag(type: 'button', id: 'submit-registration-btn', class: 'btn btn-success') do
+                Sign Up
 
             = invisible_recaptcha_tags ui: :invisible, callback: 'submitInvisibleRecaptchaForm'
             :javascript
               recapchaAttach();
 
           = render partial: 'devise/shared/openid'
-          = render partial: 'devise/shared/help'
+          .d-flex.justify-content-between.align-items-center
+            %span
+              Already have an account?
+              = link_to 'Sign In', new_user_session_path
+            %a.small.btn.btn-outline-secondary.btn-sm{ href: '#devise-help', data: { 'bs-toggle': 'collapse' } } Need Help?
+          #devise-help.collapse.mt-2
+            = render 'devise/shared/links'

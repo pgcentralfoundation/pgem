@@ -1,14 +1,12 @@
 .container-fluid
   .row
-    .col-md-2
+    .col-md-auto.admin-sidebar-col.border-end
       - if @conference and not @conference.short_title.nil?
-        -# Individual admin sidebar
         = render 'layouts/admin_sidebar'
-      -else
-        -# Index admin sidebar
+      - else
         = render 'layouts/admin_sidebar_index'
-    .col-md-10
+    .col-md.admin-content
       #messages
-        =render 'layouts/messages'
+        = render 'layouts/messages'
       #content
         = yield

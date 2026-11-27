@@ -2,52 +2,38 @@ require 'spec_helper'
 
 feature Registration do
   let!(:conference) { create(:conference, registration_period: create(:registration_period, start_date: 3.days.ago)) }
+  let!(:ticket) { create(:ticket, conference: conference) }
   let!(:participant) { create(:user) }
 
-  context 'as a participant' do
-    before(:each) do
-      sign_in participant
-    end
+  before(:each) do
+    sign_in participant
+  end
 
-    after(:each) do
-      sign_out
-    end
+  after(:each) do
+    sign_out
+  end
 
-    context 'who is already registered' do
-      let!(:registration) { create(:registration, user: participant, conference: conference) }
+  scenario 'registered participant sees the registration', feature: true, js: true do
+    create(:registration, user: participant, conference: conference)
 
-      scenario 'updates conference registration', feature: true, js: true do
-        visit root_path
-        click_link 'My Registration'
-        expect(current_path).to eq(conference_conference_registration_path(conference.short_title))
+    visit conference_conference_registration_path(conference.short_title)
 
-        click_link 'Edit your Registration'
-        expect(current_path).to eq(edit_conference_conference_registration_path(conference.short_title))
+    expect(current_path).to eq(conference_conference_registration_path(conference.short_title))
+    expect(page).to have_content("Registration for #{conference.title}")
+  end
 
-        click_button 'Update Registration'
-        expect(conference.user_registered?(participant)).to be(true)
-      end
+  scenario 'unregistered participant is sent to the tickets page', feature: true, js: true do
+    visit conference_conference_registration_path(conference.short_title)
 
-      scenario 'unregisters for a conference', feature: true, js: true do
-        visit root_path
-        click_link 'My Registration'
-        expect(current_path).to eq(conference_conference_registration_path(conference.short_title))
+    expect(current_path).to eq(conference_tickets_path(conference.short_title))
+    expect(flash).to eq("Can't find a registration for #{conference.title} for you. Please register.")
+  end
 
-        click_link 'Unregister'
-        expect(conference.user_registered?(participant)).to be(false)
-      end
-    end
+  scenario 'participant with a ticket purchase gets registered', feature: true, js: true do
+    create(:ticket_purchase, user: participant, conference: conference, ticket: ticket, paid: true)
 
-    context 'who is not registered' do
-      scenario 'registers for a conference', feature: true, js: true do
-        visit root_path
-        click_link 'Register'
+    visit conference_conference_registration_path(conference.short_title)
 
-        expect(current_path).to eq(new_conference_conference_registration_path(conference.short_title))
-        click_button 'Register'
-
-        expect(conference.user_registered?(participant)).to be(true)
-      end
-    end
+    expect(conference.user_registered?(participant)).to be true
   end
 end

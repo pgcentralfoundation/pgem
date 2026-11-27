@@ -1,24 +1,22 @@
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Payments
+    %p.text-muted.mb-0
+      Successful payments for the conference
+  .btn-group.ms-auto
+    = link_to 'Export PDF', admin_conference_reports_payments_path(@conference.short_title, @event, format: :pdf), class: 'btn btn-outline-primary'
+    = link_to 'Export CSV', admin_conference_reports_payments_path(@conference.short_title, @event, format: :csv), class: 'btn btn-outline-primary'
+    = link_to 'Export XLS', admin_conference_reports_payments_path(@conference.short_title, @event, format: :xlsx), class: 'btn btn-outline-primary'
 .row
   .col-md-12
-    .page-header
-      %h1
-        Payments
-        .btn-group.pull-right.export-buttons
-          = link_to 'Export PDF', admin_conference_reports_payments_path(@conference.short_title, @event, format: :pdf), class: 'btn btn-success'
-          = link_to 'Export CSV', admin_conference_reports_payments_path(@conference.short_title, @event, format: :csv), class: 'btn btn-success'
-          = link_to 'Export XLS', admin_conference_reports_payments_path(@conference.short_title, @event, format: :xlsx), class: 'btn btn-success'
-
-      %p.text-muted
-        Successful payments for the conference
-.row
-  .col-md-12
-    %table.table.table-hover.datatable
+    %table.table.table-hover.align-middle.datatable
       %thead
-        %th #
-        %th Date
-        %th Buyer
-        %th Last 4 Digits
-        %th Amount
+        %tr
+          %th #
+          %th Date
+          %th Buyer
+          %th Last 4 Digits
+          %th Amount
       %tbody
         - @payments.each_with_index do |payment, index|
           %tr

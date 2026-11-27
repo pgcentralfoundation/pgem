@@ -1,4 +1,5 @@
-.well.comment-section
-  %strong= comment.user.name
-  %i= comment.created_at
-  %p.comment-body= comment.body
+.card.card-body.mb-3.comment-section
+  %div
+    %strong= comment.user.name
+    %i.text-muted.small= comment.created_at
+  %p.comment-body.mb-0= comment.body

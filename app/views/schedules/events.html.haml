@@ -1,78 +1,72 @@
 .container#program
   -if @events_schedules.any?
-    = render partial: 'schedule_tabs',  locals: { active: 'program' }
+    = render partial: 'schedule_tabs', locals: { active: 'program' }
 
   .row.active-events
 
-  %h1.text-center
+  %h1.text-center.my-4
     = @conference.title
     Program
 
-  .row
+  .row.g-3.mb-4
     .col-md-6
       .dropdown.program-dropdown
-        %button{ type: "button", class: "btn btn-default dropdown-toggle", 'data-toggle' => "dropdown" }
+        %button.btn.btn-outline-secondary.dropdown-toggle.w-100{ type: "button", 'data-bs-toggle' => "dropdown", 'aria-expanded' => 'false' }
           %span.button-label
             Dates
-          %span.caret
-        %ul.dropdown-menu
+        %ul.dropdown-menu.w-100
           - @dates.each do |date|
             %li.li-dropdown-program
-              = link_to date, "##{date}", class: "program-selector#{ ' no-events-day' unless @conference.program.any_event_for_this_date?(date) }"
+              = link_to date, "##{date}", class: "dropdown-item program-selector#{ ' no-events-day' unless @conference.program.any_event_for_this_date?(date) }"
           - if @unscheduled_events.any?
             %li.li-dropdown-program
-              = link_to('Unscheduled', "#unscheduled")
+              = link_to('Unscheduled', "#unscheduled", class: 'dropdown-item')
 
     .col-md-6
       .dropdown.schedule-dropdown.tracks-dropdown
-        %button{ type: "button", class: "btn btn-default dropdown-toggle tracks-dropdown-button", 'data-toggle' => "dropdown" }
+        %button.btn.btn-outline-secondary.dropdown-toggle.tracks-dropdown-button.w-100{ type: "button", 'data-bs-toggle' => "dropdown", 'aria-expanded' => 'false' }
           %span.button-label
             All Tracks
-          %span.caret
-        %ul.dropdown-menu
-          %li.li-dropdown-schedule-track.active
-            = link_to 'All Tracks', "#", "data-filter" => "", "class" => "track-filter-link"
+        %ul.dropdown-menu.w-100
+          %li.li-dropdown-schedule-track
+            = link_to 'All Tracks', "#", "data-filter" => "", "class" => "dropdown-item track-filter-link"
           - @tracks.each do |track|
             %li.li-dropdown-schedule-track
-              = link_to track.name, "#", "data-filter" => "#{track.id}", "class" => "track-filter-link"
+              = link_to track.name, "#", "data-filter" => "#{track.id}", "class" => "dropdown-item track-filter-link"
 
-  .row
-    / scheduled events
-    - date = nil
-    - time = nil
-    - @events_schedules_groups = @events_schedules.group_by { |el| el.start_time }
-    - @events_schedules_groups.each do |esg|
-      - unless esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d').eql?(date)
-        .col-md-12
-          .date-content
-            %span{ class: 'date-title', id: "#{ esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d') }" }
-              = date = esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d')
-            %a{ title: "Go up", class: "pull-right", href: "#program" }
-              %i{ class: "fa fa-angle-double-up fa-lg", 'aria-hidden' => true }
-      .row.event-group
-        .col-xs-12.col-md-1
-          .start-time
-            = esg.first.in_time_zone(@conference.timezone).strftime('%H:%M')
-        .col-xs-12.col-md-11
-          .row
-            - esg.second.each do |event_schedule|
-              .col-xs-12.col-md-12.event-column{ data: { trackid: event_schedule.event.track.try(:id) } }
-                .new-time-event
-                  = render partial: 'event', locals: { event: event_schedule.event, event_schedule: event_schedule }
+  / scheduled events
+  - date = nil
+  - time = nil
+  - @events_schedules_groups = @events_schedules.group_by { |el| el.start_time }
+  - @events_schedules_groups.each do |esg|
+    - unless esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d').eql?(date)
+      .date-content.d-flex.justify-content-between.align-items-end
+        %span{ class: 'date-title', id: "#{ esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d') }" }
+          = date = esg.first.in_time_zone(@conference.timezone).strftime('%Y-%m-%d')
+        %a{ title: "Go up", href: "#program" }
+          %i{ class: "fa fa-angle-double-up fa-lg", 'aria-hidden' => true }
+    .row.event-group
+      .col-md-1
+        .start-time
+          = esg.first.in_time_zone(@conference.timezone).strftime('%H:%M')
+      .col-md-11
+        - esg.second.each do |event_schedule|
+          .event-column{ data: { trackid: event_schedule.event.track.try(:id) } }
+            .new-time-event
+              = render partial: 'event', locals: { event: event_schedule.event, event_schedule: event_schedule }
 
 
-    / confirmed events that are not scheduled
-    - if @unscheduled_events.any?
-      .col-xs-12.col-md-12
-        .date-content
-          %span.date-title#unscheduled
-            Unscheduled events
-          %a{ title: "Go up", class: "pull-right", href: "#program" }
-            %i{ class: "fa fa-angle-double-up fa-lg", 'aria-hidden' => true }
-      - @unscheduled_events.each do |event|
-        .col-xs-12.col-md-12.event-column
-          .unscheduled-event
-            = render partial: 'event', locals: { event: event, event_schedule: nil }
+  / confirmed events that are not scheduled
+  - if @unscheduled_events.any?
+    .date-content.d-flex.justify-content-between.align-items-end
+      %span.date-title#unscheduled
+        Unscheduled events
+      %a{ title: "Go up", href: "#program" }
+        %i{ class: "fa fa-angle-double-up fa-lg", 'aria-hidden' => true }
+    - @unscheduled_events.each do |event|
+      .event-column
+        .unscheduled-event
+          = render partial: 'event', locals: { event: event, event_schedule: nil }
 
 
 :javascript

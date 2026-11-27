@@ -2,7 +2,7 @@ module Admin
   class RegistrationsController < Admin::BaseController
     load_and_authorize_resource :conference, find_by: :short_title
     load_and_authorize_resource :registration, through: :conference
-    before_action :set_user, except: [:index, :sync_all]
+    before_action :set_user, except: [:index]
 
     def index
       authorize! :show, Registration.new(conference_id: @conference.id)
@@ -50,24 +50,6 @@ module Admin
       else
         head :unprocessable_entity
       end
-    end
-
-    def sync_all
-      @registrations = @conference.registrations.includes(:user).order('registrations.created_at ASC')
-
-      ##
-      # Check if there are any integrations that require an update
-      ##
-      integrations = Integration.where(conference_id: @conference.id)
-      integrations.each do |integration|
-	@registrations.each do |r|
-          integration.update_registration(r)
-	end
-      end
-
-      redirect_to admin_conference_registrations_path(@conference.short_title),
-                  notice: "All registrations queued to sync to the lead tracker service"
-
     end
 
     private

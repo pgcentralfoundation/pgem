@@ -1,11 +1,10 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Splashpage
+%h1.mb-4 Splashpage
 .row
   .col-md-8
-    = semantic_form_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
-      = f.inputs name: 'Components' do
+    = simple_form_for(@splashpage, url: admin_conference_splashpage_path(@conference.short_title)) do |f|
+      %fieldset.inputs
+        %legend
+          %span Components
         = f.input :include_tracks, label: 'Display tracks on the splashpage?'
         = f.input :include_program, label: 'Display program on the splashpage?'
         = f.input :include_cfp, label: 'Display call for papers information on splashpage, while cfp is open?'
@@ -17,12 +16,16 @@
         = f.input :include_lodgings, label: 'Display the lodgings on the splashpage?'
         = f.input :include_sponsors, label: 'Display sponsors on the splashpage?'
         = f.input :include_social_media, label: 'Display social media on the splashpage?'
-      = f.inputs name: 'Access' do
+      %fieldset.inputs
+        %legend
+          %span Access
         = f.input :public, label: 'Make splash page public?'
 
-      = f.inputs name: 'Custom tags' do
-        = f.input :custom_tags, label: 'Custom HTML/JS to add to the splashpage'
+      %fieldset.inputs
+        %legend
+          %span Custom tags
+        = f.input :custom_tags, label: 'Custom HTML/JS to add to the splashpage', input_html: { rows: 6 }
 
 
-      %p.text-right
+      %p.text-end
         = f.submit 'Save Splashpage', class: 'btn btn-primary'

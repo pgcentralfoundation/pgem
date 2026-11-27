@@ -1,33 +1,29 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Registration Period
-      %p.text-muted
-        The stretch of time where people can register to your conference
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Registration Period
+    %p.text-muted.mb-0
+      The stretch of time where people can register to your conference
+  .d-flex.flex-wrap.gap-2.ms-auto
+    - if @registration_period
+      - if can? :update, @registration_period
+        = link_to 'Edit', edit_admin_conference_registration_period_path, class: 'btn btn-primary text-nowrap'
+      - if can? :destroy, @registration_period
+        = link_to 'Delete', admin_conference_registration_period_path,
+        method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger text-nowrap'
+    - else
+      - if can? :create, @conference
+        = link_to 'New Registration Period', new_admin_conference_registration_period_path, class: 'btn btn-success text-nowrap'
 - if @registration_period
   .row
     .col-md-8
-      %dl.dl-horizontal
-        %dt
-          Start Date
-        %dd
-          = @registration_period.start_date
-        %dt
-          End Date
-        %dd
-          = @registration_period.end_date
-        %dt
-          Early Bird Date
-        %dd
-          = @registration_period.early_bird_date
-.row
-  .col-md-12.text-right
-    - if @registration_period
-      - if can? :update, @registration_period
-        = link_to 'Edit', edit_admin_conference_registration_period_path, class: 'btn btn-primary'
-      - if can? :destroy, @registration_period
-        = link_to 'Delete', admin_conference_registration_period_path,
-        method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'
-    - else
-      - if can? :create, @conference
-        = link_to 'New Registration Period', new_admin_conference_registration_period_path, class: 'btn btn-primary'
+      %table.table.align-middle
+        %tbody
+          %tr
+            %th.attr-label{ scope: 'row' } Start Date
+            %td= @registration_period.start_date
+          %tr
+            %th.attr-label{ scope: 'row' } End Date
+            %td= @registration_period.end_date
+          %tr
+            %th.attr-label{ scope: 'row' } Early Bird Date
+            %td= @registration_period.early_bird_date

@@ -1,13 +1,12 @@
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @team_member.new_record?
-          New
-        Team Member
+    %h1.mb-4
+      - if @team_member.new_record?
+        New
+      Team Member
 .row
   .col-md-8
-    = semantic_form_for(@team_member, :url => (@team_member.new_record? ? admin_conference_conference_team_members_path : admin_conference_conference_team_member_path(@conference.short_title, @team_member))) do |f|
-      = f.input :team_member, :as => :select, :collection => Spina::TeamMember.sorted
-      %p.text-right
-        = f.action :submit, as: :button, button_html: { class: 'btn btn-primary' }
+    = simple_form_for(@team_member, url: (@team_member.new_record? ? admin_conference_conference_team_members_path : admin_conference_conference_team_member_path(@conference.short_title, @team_member))) do |f|
+      = f.association :team_member, collection: Spina::TeamMember.sorted
+      %p.text-end
+        = f.button :submit, class: 'btn btn-primary'

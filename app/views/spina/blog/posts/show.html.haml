@@ -1,9 +1,9 @@
 %article
   .blog-hero{class: ('has-image' if @post.image.present?)}
-    .row.blog-banner.hidden
+    .row.blog-banner.d-none
     .container
       .row.blog-head
-        .col-md-12
+        .col-lg-12
           %header
             %h1= @post.title
             .details.h4.text-muted
@@ -20,6 +20,6 @@
   - content_for :javascripts do
     :javascript
       $(window).load(function () {
-        $('.blog-banner').removeClass('hidden').css('background-image', 'url(#{main_app.url_for(@post.image.file)})');
+        $('.blog-banner').removeClass('d-none').css('background-image', 'url(#{main_app.url_for(@post.image.file)})');
       });
 

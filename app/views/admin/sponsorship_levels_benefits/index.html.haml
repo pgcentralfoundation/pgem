@@ -1,34 +1,35 @@
+.mb-4
+  %h1 Sponsorship Level Benefits
+  %p.text-muted.mb-0
+    Details of benefits for conference sponsorships
 .row
-  .col-md-8
-    .page-header
-      %h1 Sponsorship Level Benefits
-      %p.text-muted
-        Details of benefits for conference sponsorships
-
-.row
-  .col-md-8
-    %table.table.table-hover#benefits
-      %thead
-        %th Level
-        %th Benefit
-        %th Code Type
-        %th Max Uses
-        %th Discount
-      %tbody
-        - @conference.sponsorship_levels_benefits.each do |slb|
+  .col-md-12
+    .table-responsive
+      %table.table.table-hover.align-middle#sponsorship_levels_benefits
+        %caption.visually-hidden Sponsorship level benefits
+        %thead
           %tr
-            %td
-              = slb.sponsorship_level.title
-            %td
-              = slb.benefit.name
-            %td
-              - unless slb.code_type.nil?
-                = slb.code_type.title
-            %td
-              = slb.max_uses
-            %td
-              = slb.discount
-            %td
-              .btn-group
-                = link_to 'Edit', edit_admin_conference_sponsorship_levels_benefit_path(@conference.short_title, slb),
-                method: :get, class: 'btn btn-primary'
+            %th{ scope: 'col' } Level
+            %th{ scope: 'col' } Benefit
+            %th{ scope: 'col' } Code Type
+            %th{ scope: 'col' } Max Uses
+            %th{ scope: 'col' } Discount
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @conference.sponsorship_levels_benefits.each do |slb|
+            %tr
+              %td
+                = slb.sponsorship_level.title
+              %td
+                = slb.benefit.name
+              %td
+                - unless slb.code_type.nil?
+                  = slb.code_type.title
+              %td
+                = slb.max_uses
+              %td
+                = slb.discount
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_conference_sponsorship_levels_benefit_path(@conference.short_title, slb),
+                  class: 'btn btn-outline-primary'

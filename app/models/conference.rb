@@ -25,7 +25,6 @@ class Conference < ActiveRecord::Base
   has_one :payment_method, dependent: :destroy
   has_one :email_settings, dependent: :destroy
   has_one :program, dependent: :destroy
-  has_one :poll, dependent: :destroy
   has_one :venue, dependent: :destroy
   has_many :ticket_purchases, dependent: :destroy
   has_many :physical_tickets, through: :ticket_purchases
@@ -38,7 +37,6 @@ class Conference < ActiveRecord::Base
   has_many :lodgings, dependent: :destroy
   has_many :activities, dependent: :destroy
   has_many :advantages, dependent: :destroy
-  has_many :boomset_ticket_configs, dependent: :destroy
   has_many :integrations, dependent: :destroy
   has_many :registrations, dependent: :destroy
   has_many :participants, through: :registrations, source: :user

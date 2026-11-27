@@ -1,4 +1,4 @@
-- if @volunteers.count > 0 
+- if @volunteers&.any?
   %h3= "Volunteers (#{@volunteers.count})"
   %br
   = render :partial => "volunteers_table"

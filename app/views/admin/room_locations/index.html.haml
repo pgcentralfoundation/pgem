@@ -1,27 +1,28 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Room Locations
-      %p.text-muted
-        The room locations in your venue
-
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Room Locations
+    %p.text-muted.mb-0
+      The room locations in your venue
+  = link_to 'Add Room Location', new_admin_conference_venue_room_location_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @room_locations.any?
   .row
     .col-md-12
-      %table.table.table-hover#rooms
-        %thead
-          %th Description
-        %tbody
-          - @room_locations.each_with_index do |room_location, index|
+      .table-responsive
+        %table.table.table-hover.align-middle#room_locations
+          %caption.visually-hidden Room locations
+          %thead
             %tr
-              %td
-                = room_location.description
-              %td
-                = link_to 'Edit', edit_admin_conference_venue_room_location_path(@conference.short_title, room_location.id),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_venue_room_location_path(@conference.short_title, room_location.id),
-                method: :delete, class: 'btn btn-danger',
-                data: { confirm: "Do you really want to delete #{room_location.description}? "}
-.row
-  .col-md-12.text-right
-    = link_to 'Add Room Location', new_admin_conference_venue_room_location_path(@conference.short_title), class: 'btn btn-primary'
+              %th{ scope: 'col' } Description
+              %th.text-end{ scope: 'col' } Actions
+          %tbody
+            - @room_locations.each do |room_location|
+              %tr
+                %td
+                  = room_location.description
+                %td.text-end
+                  .btn-group.btn-group-sm{role: "group"}
+                    = link_to 'Edit', edit_admin_conference_venue_room_location_path(@conference.short_title, room_location.id),
+                    class: 'btn btn-outline-primary'
+                    = link_to 'Delete', admin_conference_venue_room_location_path(@conference.short_title, room_location.id),
+                    method: :delete, class: 'btn btn-outline-danger',
+                    data: { confirm: "Do you really want to delete #{room_location.description}? " }

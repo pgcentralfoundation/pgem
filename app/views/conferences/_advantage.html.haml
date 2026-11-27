@@ -1,24 +1,21 @@
 %section.container
-  .row
-    .col-md-12.text-center
-      %h2
-        = @conference.advantages.count.humanize.capitalize
-        things that set this event apart
-      %p.lead
-  .row.row-centered
-    %div.slider.advantages
-      - @conference.advantages.each do |advantage|
-        .container
-          .card.flex-maxheight
-            .card-block
-              - unless advantage.picture?
-                %i.fa.fa-map-marker.fa-5x.img-responsive.img-center
-              - else
-                = image_tag advantage.picture.thumb.url, class: 'img-responsive img-center'
-            .card-block
-              %h4
-                -if advantage.description.present?
-                  = markdown(advantage.description)
+  .text-center
+    %h2
+      = @conference.advantages.count.humanize.capitalize
+      things that set this event apart
+  %div.slider.advantages
+    - @conference.advantages.each do |advantage|
+      .px-2
+        .card.h-100
+          .card-body.text-center
+            - unless advantage.picture?
+              %i.fa.fa-map-marker.fa-5x
+            - else
+              = image_tag advantage.picture.thumb.url, class: 'img-fluid d-block mx-auto'
+          .card-body
+            %h4
+              -if advantage.description.present?
+                = markdown(advantage.description)
 :javascript
   $('.advantages').slick({
     slidesToShow: 3,

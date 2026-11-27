@@ -33,7 +33,7 @@ feature 'Has correct abilities' do
     visit admin_conference_path(conference1.short_title)
     expect(current_path).to eq(admin_conference_path(conference1.short_title))
 
-    expect(page).to have_selector('li.nav-header.nav-header-bigger a', text: 'Dashboard')
+    expect(page).to have_selector('.admin-sidebar a.nav-link', text: 'Dashboard')
     expect(page).to have_link('Basics', href: "/admin/conferences/#{conference1.short_title}/edit")
     expect(page).to have_link('Contact', href: "/admin/conferences/#{conference1.short_title}/contact/edit")
     expect(page).to have_link('Commercials', href: "/admin/conferences/#{conference1.short_title}/commercials")
@@ -47,7 +47,7 @@ feature 'Has correct abilities' do
     expect(page).to have_link('Lodgings', href: "/admin/conferences/#{conference1.short_title}/lodgings")
     expect(page).to have_link('Activities', href: "/admin/conferences/#{conference1.short_title}/activities")
     expect(page).to have_link('Sponsorship', href: "/admin/conferences/#{conference1.short_title}/sponsorship_levels")
-    expect(page).to have_link('Sponsors', href: "/admin/conferences/#{conference1.short_title}/sponsors")
+    expect(page).to have_link('Sponsors', href: '/admin/sponsors')
     expect(page).to have_link('Tickets', href: "/admin/conferences/#{conference1.short_title}/tickets")
     expect(page).to have_link('E-Mails', href: "/admin/conferences/#{conference1.short_title}/emails")
     expect(page).to have_link('Program', href: "/admin/conferences/#{conference1.short_title}/program")
@@ -114,7 +114,7 @@ feature 'Has correct abilities' do
     visit admin_conference_path(conference2.short_title)
     expect(current_path).to eq(admin_conference_path(conference2.short_title))
 
-    expect(page).to have_selector('li.nav-header.nav-header-bigger a', text: 'Dashboard')
+    expect(page).to have_selector('.admin-sidebar a.nav-link', text: 'Dashboard')
     expect(page).to_not have_link('Basics', href: "/admin/conferences/#{conference2.short_title}/edit")
     expect(page).to have_text('Basics')
     expect(page).to_not have_link('Contact', href: "/admin/conferences/#{conference2.short_title}/contact/edit")
@@ -191,7 +191,7 @@ feature 'Has correct abilities' do
     visit admin_conference_path(conference3.short_title)
     expect(current_path).to eq(admin_conference_path(conference3.short_title))
 
-    expect(page).to have_selector('li.nav-header.nav-header-bigger a', text: 'Dashboard')
+    expect(page).to have_selector('.admin-sidebar a.nav-link', text: 'Dashboard')
     expect(page).to_not have_link('Basics', href: "/admin/conferences/#{conference2.short_title}/edit")
     expect(page).to have_text('Basics')
     expect(page).to_not have_link('Contact', href: "/admin/conferences/#{conference3.short_title}/contact/edit")

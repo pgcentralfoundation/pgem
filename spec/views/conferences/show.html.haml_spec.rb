@@ -27,9 +27,9 @@ describe 'conferences/show.html.haml' do
   it 'renders sponsors partial' do
     expect(view).to render_template(partial: 'conferences/_sponsors')
     expect(rendered).to match(conference.contact.email)
-    expect(rendered).to match(conference.sponsors.first.website_url)
-    expect(rendered).to match(CGI.escapeHTML(conference.sponsors.first.description))
-    expect(rendered).to match(conference.sponsors.first.logo_file_name)
+    expect(rendered).to match(conference.sponsorships.first.website_url)
+    expect(rendered).to match(CGI.escapeHTML(conference.sponsorships.first.description))
+    expect(rendered).to match(conference.sponsorships.first.logo_file_name)
   end
 
   it 'renders social media partial' do

@@ -17,76 +17,64 @@
   }
 
 .container
-  .row
-    .col-md-12
-      .page-header
-        %h1
-          Register
+  %h1.mb-4
+    Register
 
-  .row
-    - if @conference.codes.any?
-      = render 'code'
+  - if @conference.codes.any?
+    = render 'code'
 
-    = form_tag(conference_ticket_purchases_path, method: :post, id: 'purchase-form') do |f|
-      - if @conference.tickets.applied_code.present?
-        = hidden_field_tag 'code_id', @conference.tickets.applied_code.id
-      .col-md-12
-        .panel.panel-default.products
-          .panel-heading
-            .panel-title
-              .row
-                .col-md-12
-                  Please choose your tickets for
-                  %strong
-                    = @conference.title
-                  here*
-          .panel-body
-            - event_ticket_ids = @conference.program.events.where.not(ticket_id: nil).pluck(:ticket_id)
-            - visible_tickets = @conference.tickets.visible_tickets.sort_by{|t| t.position}
-            - visible_tickets.each do |ticket|
-              - unless event_ticket_ids.include? ticket.id
-                = render partial: 'ticket', f: f, locals: {ticket: ticket, event: nil}
-                = hidden_field_tag "purchase_prices[][#{ticket.id}]", ticket.adjusted_price
-              - else
-                = hidden_field_tag "purchase_prices[][#{ticket.id}]", ticket.adjusted_price
-                = hidden_field_tag("tickets[][#{ticket.id}]", 0, type: 'number', min: 0, class: "form-control quantity", 'data-id' => ticket.id)
-                - ticket.ticketed_events.each do |event|
-                  = render partial: 'ticket', f: f, locals: {ticket: ticket, event: event}
+  = form_tag(conference_ticket_purchases_path, method: :post, id: 'purchase-form') do |f|
+    - if @conference.tickets.applied_code.present?
+      = hidden_field_tag 'code_id', @conference.tickets.applied_code.id
+    .card.products
+      .card-header
+        Please choose your tickets for
+        %strong
+          = @conference.title
+        here*
+      .card-body
+        - event_ticket_ids = @conference.program.events.where.not(ticket_id: nil).pluck(:ticket_id)
+        - visible_tickets = @conference.tickets.visible_tickets.sort_by{|t| t.position}
+        - visible_tickets.each do |ticket|
+          - unless event_ticket_ids.include? ticket.id
+            = render partial: 'ticket', f: f, locals: {ticket: ticket, event: nil}
+            = hidden_field_tag "purchase_prices[][#{ticket.id}]", ticket.adjusted_price
+          - else
+            = hidden_field_tag "purchase_prices[][#{ticket.id}]", ticket.adjusted_price
+            = hidden_field_tag("tickets[][#{ticket.id}]", 0, type: 'number', min: 0, class: "form-control quantity", 'data-id' => ticket.id)
+            - ticket.ticketed_events.each do |event|
+              = render partial: 'ticket', f: f, locals: {ticket: ticket, event: event}
 
-            - if @conference.codes.any?
-              = link_to 'Apply Promo Code!','#', 'data-toggle' => 'modal', 'data-target' => '#apply-code', class: 'btn btn-info pull-right'
+        - if @conference.codes.any?
+          .text-end.promocode
+            = link_to 'Apply Promo Code!', '#', 'data-bs-toggle' => 'modal', 'data-bs-target' => '#apply-code', class: 'btn btn-outline-primary'
 
-          .panel-footer
-            .row.text-center
-              .col-md-9
-                %h4.text-right
-                  Total
-                  %strong#total_price
-                    $0
-              .col-md-3
-                = button_tag(type: 'button', id: 'submit-checkout-btn', class: 'btn btn-success btn-block') do
-                  Checkout
-                  %i.fa.fa-shopping-cart
-                = invisible_recaptcha_tags ui: :invisible, callback: 'submitInvisibleRecaptchaForm'
-                :javascript
-                  recapchaAttach();
-  .row
-    .col-md-13
-      %p.text-muted.text-center
-        %small
-          * Getting a ticket is mandatory. Your participation will not be valid until you get a ticket.
-  .row
-    .col-md-13
-      %p.text-muted.text-center
-        %small
-          Registering a group?
-          %a{ href: '#', data: { toggle: 'modal', target: "#group_alert" } }
-            Learn More
+      .card-footer
+        .row.align-items-center.g-2
+          .col-md-9.text-md-end
+            %h4.mb-0
+              Total
+              %strong#total_price
+                $0
+          .col-md-3
+            = button_tag(type: 'button', id: 'submit-checkout-btn', class: 'btn btn-success w-100') do
+              Checkout
+              %i.fa.fa-shopping-cart
+            = invisible_recaptcha_tags ui: :invisible, callback: 'submitInvisibleRecaptchaForm'
+            :javascript
+              recapchaAttach();
 
-          .modal.fade{ id: "group_alert" }
-            .modal-dialog
-              .modal-content
-                .modal-header
-                  %button.close.fa.fa-times{ data: { dismiss: 'modal' } }
-                .modal-body.text-center
-                  You will have the opportunity to assign tickets to group members later in the registration process. The total fees for all registrants in the group will be charged to the first person in the group. If members of the group are paying individually (for example, with different credit cards), you must create separate registrations for each.
+  %p.text-muted.text-center.small.mt-3.mb-1
+    * Getting a ticket is mandatory. Your participation will not be valid until you get a ticket.
+  %p.text-muted.text-center.small
+    Registering a group?
+    %a{ href: '#', data: { 'bs-toggle': 'modal', 'bs-target': '#group_alert' } }
+      Learn More
+
+  .modal.fade{ id: 'group_alert', tabindex: -1, 'aria-hidden': 'true' }
+    .modal-dialog
+      .modal-content
+        .modal-header
+          %button.btn-close{ type: 'button', data: { 'bs-dismiss': 'modal' }, 'aria-label': 'Close' }
+        .modal-body.text-center
+          You will have the opportunity to assign tickets to group members later in the registration process. The total fees for all registrants in the group will be charged to the first person in the group. If members of the group are paying individually (for example, with different credit cards), you must create separate registrations for each.

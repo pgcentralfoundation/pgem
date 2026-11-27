@@ -1,15 +1,15 @@
 %div{class: "main-card border digital-event"}
   .row.h-100
-    .col-md-4.col-md-push-8.h-100
+    .col-lg-4.order-lg-last.h-100
       .poster-button-wrapper.h-100
         - if item.splashpage && item.splashpage.public
           = link_to main_app.conference_path(item.short_title) do
-            %img.img-responsive.poster-small{:alt => "Conference poster", :src => "#{item.picture_url(:large)}"}
+            %img.img-fluid.poster-small{:alt => "Conference poster", :src => "#{item.picture_url(:large)}"}
         - else
-          %img.img-responsive.poster-small{:alt => "Conference poster", :src => "#{item.picture.url(:large)}"}
-        .card-footer.hidden-sm
+          %img.img-fluid.poster-small{:alt => "Conference poster", :src => "#{item.picture.url(:large)}"}
+        .card-footer.d-md-none.d-lg-block
 
-    .col-md-8.col-md-pull-4.col-flex
+    .col-lg-8.order-lg-first.col-flex
       %h4.bold.mt-0
         - if item.splashpage && item.splashpage.public
           = link_to item.title, main_app.conference_path(item.short_title), class: 'link-effect'
@@ -20,7 +20,7 @@
         .btn-wrapper-bottom
           - if item.splashpage && item.splashpage.public
             - if item.registration_open? && item.tickets.any?
-              = link_to "Register", main_app.conference_buytickets_path(item.short_title), class: "btn cta-btn bold uppercase", disabled: item.registration_limit_exceeded?
+              = link_to "Register", main_app.conference_buytickets_path(item.short_title), class: "btn cta-btn bold uppercase#{' disabled' if item.registration_limit_exceeded?}"
             - else
               - if item.splashpage.include_sponsors && !item.ended?
                 = link_to "Sponsor!", main_app.conference_sponsorships_path(item.short_title), class: "btn cta-btn cta-btn-half bold uppercase"

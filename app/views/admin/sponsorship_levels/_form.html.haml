@@ -1,15 +1,14 @@
 .row
   .col-md-12
-    .page-header
-      %h1
-        - if @sponsorship_level.new_record?
-          New
-        Sponsorship Level
-        = @sponsorship_level.title
+    %h1.mb-4
+      - if @sponsorship_level.new_record?
+        New
+      Sponsorship Level
+      = @sponsorship_level.title
 .row
-  .col-md-8
-    = semantic_form_for(@sponsorship_level, :url => (@sponsorship_level.new_record? ? admin_conference_sponsorship_levels_path : admin_conference_sponsorship_level_path(@conference.short_title, @sponsorship_level))) do |f|
+  .col-md-6
+    = simple_form_for(@sponsorship_level, url: (@sponsorship_level.new_record? ? admin_conference_sponsorship_levels_path : admin_conference_sponsorship_level_path(@conference.short_title, @sponsorship_level))) do |f|
       = f.input :title
-      = f.input :benefits, :as => :check_boxes, hint: 'The benefits of this sponsorship level', :collection => @conference.benefits.all
-      %p.text-right
-        = f.action :submit, as: :button, button_html: { class: 'btn btn-primary' }
+      = f.association :benefits, as: :check_boxes, hint: 'The benefits of this sponsorship level', collection: @conference.benefits.all
+      %p.text-end
+        = f.button :submit, class: 'btn btn-primary'

@@ -11,7 +11,7 @@ describe Api::V1::ConferencesController do
     end
 
     it 'returns successful response' do
-      expect(response).to be_success
+      expect(response).to be_successful
     end
 
     it 'returns all conferences' do
@@ -19,19 +19,18 @@ describe Api::V1::ConferencesController do
     end
 
     it 'returns correct conferences' do
-      expect(@json[0]['short_title']).to eq('conf_one')
-      expect(@json[1]['short_title']).to eq('conf_two')
+      expect(@json.pluck('short_title')).to contain_exactly('conf_one', 'conf_two')
     end
   end
 
   describe 'GET #show' do
     before(:each) do
-      get :show, id: 'conf_two', format: :json
+      get :show, params: { id: 'conf_two' }, format: :json
       @json = JSON.parse(response.body)['conferences']
     end
 
     it 'returns successful response' do
-      expect(response).to be_success
+      expect(response).to be_successful
     end
 
     it 'returns only one conference' do

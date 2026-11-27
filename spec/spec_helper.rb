@@ -28,9 +28,8 @@ Shoulda::Matchers.configure do |config|
   end
 end
 
-# Add poltergeist to use it as JS driver
-require 'capybara/poltergeist'
-require 'phantomjs'
+# Headless Chrome as the JS driver
+require 'capybara/cuprite'
 
 # Adds rspec helper provided by paper_trail
 # makes it easier to control when PaperTrail is enabled during testing.
@@ -57,7 +56,7 @@ RSpec.configure do |config|
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
   # instead of true.
-  config.use_transactional_fixtures = false
+  config.use_transactional_fixtures = true
 
   # Run specs in random order to surface order dependencies. If you find an
   # order dependency and want to debug it, you can fix the order by providing
@@ -65,22 +64,18 @@ RSpec.configure do |config|
   #     --seed 1234
   config.order = 'random'
 
-  config.around(:each) do |example|
-    DatabaseCleaner.cleaning do
-      example.run
-    end
-  end
+  # headless Chrome (cuprite) as the JS driver for Capybara; set BROWSER_PATH to pick the binary.
+  Capybara.javascript_driver = :cuprite
+  # Chrome separates table cells with tabs where PhantomJS used spaces.
+  Capybara.default_normalize_ws = true
 
-  # poltergeist as a underlying mech for Capybara
-  Capybara.javascript_driver = :poltergeist
-
-  Capybara.register_driver :poltergeist do |app|
-    Capybara::Poltergeist::Driver.new(app, phantomjs: Phantomjs.path, js_errors: false)
+  Capybara.register_driver :cuprite do |app|
+    Capybara::Cuprite::Driver.new(app, window_size: [1400, 900], js_errors: false,
+                                       browser_options: { 'no-sandbox' => nil })
   end
 
   # Includes helpers and connect them to specific types of tests
   config.include FactoryBot::Syntax::Methods
-  config.include OmniauthMacros
   config.include Devise::Test::ControllerHelpers, type: :controller
   config.include LoginMacros, type: :feature
   config.include Flash, type: :feature

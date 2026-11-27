@@ -11,7 +11,7 @@ feature Conference do
       visit admin_conference_volunteers_info_path(
         conference_id: conference.short_title)
       check('Enable Volunteering')
-      check('Use vdays')
+      check('Enable volunteer days')
 #       click_link 'Add vday'
 #       expect(page.all('div.nested-fields').count == 1).to be true
 #       page.
@@ -57,7 +57,7 @@ feature Conference do
 
       # Adding vday
       check('Enable Volunteering')
-      check('Use vdays')
+      check('Enable volunteer days')
 #       click_link 'Add vday'
 #       expect(page.all('div.nested-fields').count == 1).to be true
 #       page.
@@ -77,7 +77,7 @@ feature Conference do
       to eq('Volunteering options were successfully updated.')
 
       # Add vposition
-      check('Use vpositions')
+      check('Enable volunteer positions')
 #       click_link 'Add vposition'
 #       expect(page.all('div.nested-fields').count == 2).to be true
 #       page.find('div.vpositions div.nested-fields:nth-of-type(1)'\

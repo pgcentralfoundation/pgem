@@ -6,10 +6,6 @@ module Admin
       authorize! :index, Sponsor.new
     end
 
-    def edit
-      @users = User.order(:first_name, :last_name)
-    end
-
     def create
       if @sponsor.save
         redirect_to admin_sponsors_path,
@@ -44,7 +40,7 @@ module Admin
     private
 
     def sponsor_params
-      params.require(:sponsor).permit(:name, :description, :website_url, :picture, :picture_cache, :short_name, :user_ids => [])
+      params.require(:sponsor).permit(:name, :description, :website_url, :picture, :picture_cache, :short_name)
     end
   end
 end

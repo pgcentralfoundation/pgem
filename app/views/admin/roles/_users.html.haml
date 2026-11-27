@@ -1,22 +1,23 @@
-.page-header
-  %h3 Users (#{users.length})
+%h2.h4.mb-3 Users (#{users.length})
 - if users.present?
-  %table.table.table-striped.table-bordered.table-hover.datatable#users
-    %thead
-      - if ( can? :toggle_user, @role )
-        %th.col-md-1
-      %th ID
-      %th Name
-      %th Email
-    %tbody
-      - users.each do |user|
+  .table-responsive
+    %table.table.table-hover.align-middle.datatable#users
+      %caption.visually-hidden Users with this role
+      %thead
         %tr
+          %th{ scope: 'col' } Name
+          %th{ scope: 'col' } Email
           - if ( can? :toggle_user, @role )
-            %td.text-right
-              = hidden_field_tag "role[user_ids][]", nil
-              = check_box_tag @conference.short_title, @role.id, (@role.user_ids.include? user.id), method: :post, url: "/admin/conferences/#{@conference.short_title}/roles/#{@role.name}/toggle_user?user[email]=#{user.email}&user[state]=", class: 'switch-checkbox', data: { size: 'small', off_color: 'warning', on_text: 'Yes', off_text: 'No' }
-          %td= user.id
-          %td= user.name
-          %td= user.email
+            %th.text-end{ scope: 'col', data: { orderable: 'false' } } Actions
+      %tbody
+        - users.each do |user|
+          %tr
+            %td= user.name
+            %td= user.email
+            - if ( can? :toggle_user, @role )
+              %td.text-end
+                = button_to 'Remove', toggle_user_admin_conference_role_path(@conference.short_title, @role.name),
+                  method: :post, params: { user: { email: user.email, state: false } },
+                  class: 'btn btn-sm btn-outline-danger', form: { class: 'd-inline', data: { confirm: "Remove #{user.name.to_s.strip.presence || user.email} from the role #{@role.name.titleize}?" } }
 - else
   %h5 No users found!

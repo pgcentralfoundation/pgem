@@ -11,21 +11,19 @@ describe Api::V1::EventsController do
 
         get :index, format: :json
         json = JSON.parse(response.body)['events']
-        expect(response).to be_success
+        expect(response).to be_successful
 
-        expect(json.length).to eq(2)
-        expect(json[0]['title']).to eq('Example Event')
-        expect(json[1]['title']).to eq('Conference Event')
+        expect(json.map { |e| e['title'] }).to match_array(['Example Event', 'Conference Event'])
       end
     end
 
     context 'with conference scope' do
       it 'returns all confirmed events of conference' do
 
-        get :index, conference_id: conference.short_title, format: :json
+        get :index, params: { conference_id: conference.short_title }, format: :json
         json = JSON.parse(response.body)['events']
 
-        expect(response).to be_success
+        expect(response).to be_successful
 
         expect(json.length).to eq(1)
         expect(json[0]['title']).to eq('Conference Event')

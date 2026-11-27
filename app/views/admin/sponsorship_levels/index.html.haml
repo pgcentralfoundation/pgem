@@ -1,34 +1,36 @@
-.row
-  .col-md-12
-    .page-header
-      %h1 Sponsorship Levels
-      %p.text-muted
-        Classify your sponsors
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Sponsorship Levels
+    %p.text-muted.mb-0
+      Classify your sponsors
+  = link_to 'New Sponsorship Level', new_admin_conference_sponsorship_level_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @conference.sponsorship_levels.any?
   .row
     .col-md-12
-      %table.table.table-hover#sponsorship_levels
-        %thead
-          %th Title
-          %th Position
-          %th Actions
-        %tbody
-          - @conference.sponsorship_levels.each_with_index do |sponsorship_level, index|
+      .table-responsive
+        %table.table.table-hover.align-middle#sponsorship_levels
+          %caption.visually-hidden Sponsorship levels
+          %thead
             %tr
-              %td
-                = sponsorship_level.title
-              %td
-                = sponsorship_level.position
-                .btn-group-vertical{role: "group"}
-                  = link_to(up_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id), method: :patch, class: 'btn btn-default btn-xs') do
-                    %i.fa.fa-chevron-up
-                  = link_to(down_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id), method: :patch, class: 'btn btn-default btn-xs') do
-                    %i.fa.fa-chevron-down
-              %td
-                = link_to 'Edit', edit_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the sponsorship level #{sponsorship_level.title}?" }
-.row
-  .col-md-12
-    = link_to 'New Sponsorship Level', new_admin_conference_sponsorship_level_path(@conference.short_title), class: 'btn btn-success pull-right'
+              %th{ scope: 'col' } Position
+              %th{ scope: 'col' } Title
+              %th.text-end{ scope: 'col' } Actions
+          %tbody
+            - @conference.sponsorship_levels.each_with_index do |sponsorship_level, index|
+              %tr
+                %td
+                  .d-flex.align-items-center.gap-2
+                    %span= sponsorship_level.position
+                    .btn-group-vertical.btn-group-sm{role: "group"}
+                      = link_to(up_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move up', 'aria-label': 'Move up') do
+                        %i.fa.fa-chevron-up
+                      = link_to(down_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move down', 'aria-label': 'Move down') do
+                        %i.fa.fa-chevron-down
+                %td
+                  = sponsorship_level.title
+                %td.text-end
+                  .btn-group.btn-group-sm{role: "group"}
+                    = link_to 'Edit', edit_admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id),
+                    class: 'btn btn-outline-primary'
+                    = link_to 'Delete', admin_conference_sponsorship_level_path(@conference.short_title, sponsorship_level.id),
+                    method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the sponsorship level #{sponsorship_level.title}?" }

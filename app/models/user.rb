@@ -24,7 +24,6 @@ class User < ActiveRecord::Base
   mount_uploader :avatar, AvatarUploader, mount_on: :avatar_file_name
 
   before_create :setup_role
-  after_update :check_active_integrations
 
   # add scope
   scope :comment_notifiable, ->(conference) {joins(:roles).where('roles.name IN (?)', [:organizer, :cfp]).where('roles.resource_type = ? AND roles.resource_id = ?', 'Conference', conference.id)}
@@ -63,9 +62,6 @@ class User < ActiveRecord::Base
   has_many :voted_events, through: :votes, source: :events
   has_many :subscriptions, dependent: :destroy
   accepts_nested_attributes_for :roles
-
-  has_one :sponsors_user, dependent: :destroy
-  has_one :sponsor, through: :sponsors_user
 
   scope :admin, -> { where(is_admin: true) }
   scope :speakers_only, -> { joins(:event_users).where("event_users.event_role in ('submitter', 'speaker')").distinct }
@@ -291,20 +287,6 @@ class User < ActiveRecord::Base
   def biography_limit
     if self.biography.present?
       errors.add(:biography, 'is limited to 150 words.') if self.biography.split.length > 350
-    end
-  end
-
-  ##
-  # Check if any active conferences have integrations that require us to send
-  # and update about the user change
-  ##
-  def check_active_integrations
-    integrations = Integration.joins(:conference).where('conferences.end_date >= CURRENT_DATE')
-    integrations.each do |integration|
-      if integration.integration_type == "boomset"
-        r = Registration.where(conference_id: integration.conference_id, user_id: self.id).first
-	      BoomsetAttendeeRegisterJob.perform_later(r)
-      end
     end
   end
 end

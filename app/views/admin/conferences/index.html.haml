@@ -1,43 +1,36 @@
-.row
-  .col-sm-4.col-xs-4
-    .dashbox.text-center
-      %span.fa.fa-user.fa-lg
-      %span.fa.fa-lg
-        = @total_user
-      %p
-        %small
-          #{'User'.pluralize(@total_user)}
+.row.g-3.mb-4
+  .col-4
+    .card.text-center.h-100.border-0.bg-body-tertiary
+      .card-body
+        .display-3.fw-semibold.lh-1.d-flex.justify-content-center.align-items-center.gap-3
+          %span.fa.stat-icon.text-secondary.fa-user
+          %span= @total_user
+        .text-muted.mt-2
+          = 'User'.pluralize(@total_user)
           - if @new_user
-            %span.label.label-success{title: "+ #{@new_user} since you last logged in!"}
-              +
-              = @new_user
-  .col-sm-4.col-xs-4
-    .dashbox.text-center
-      %span.fa.fa-check-square.fa-lg
-      %span.fa.fa-lg
-        = @total_reg
-      %p
-        %small
-          #{'Registration'.pluralize(@total_reg)}
+            %span.badge.text-bg-success{ title: "+ #{@new_user} since you last logged in!" }= "+#{@new_user}"
+  .col-4
+    .card.text-center.h-100.border-0.bg-body-tertiary
+      .card-body
+        .display-3.fw-semibold.lh-1.d-flex.justify-content-center.align-items-center.gap-3
+          %span.fa.stat-icon.text-secondary.fa-check-square
+          %span= @total_reg
+        .text-muted.mt-2
+          = 'Registration'.pluralize(@total_reg)
           - if @new_reg
-            %span.label.label-success{title: "+#{@new_reg} since you last logged in!"}
-              +
-              = @new_reg
-  .col-sm-4.col-xs-4
-    .dashbox.text-center
-      %span.fa.fa-file-text.fa-lg
-      %span.fa.fa-lg
-        = @total_submissions
-      %p
-        %small
-          #{'Submission'.pluralize(@total_submissions)}
+            %span.badge.text-bg-success{ title: "+#{@new_reg} since you last logged in!" }= "+#{@new_reg}"
+  .col-4
+    .card.text-center.h-100.border-0.bg-body-tertiary
+      .card-body
+        .display-3.fw-semibold.lh-1.d-flex.justify-content-center.align-items-center.gap-3
+          %span.fa.stat-icon.text-secondary.fa-file-text
+          %span= @total_submissions
+        .text-muted.mt-2
+          = 'Submission'.pluralize(@total_submissions)
           - if @new_submissions
-            %span.label.label-success{title: "+#{@new_submissions} since you last logged in!"}
-              +
-              = @new_submissions
-
-.row#registrations
-  .col-md-8
+            %span.badge.text-bg-success{ title: "+#{@new_submissions} since you last logged in!" }= "+#{@new_submissions}"
+.row.g-4.mb-4
+  #registrations.col-lg-8
     = render partial: 'line_chart', locals: { title: 'Registrations over time',
                                                name: 'registrations',
                                                conferences: @conferences,
@@ -46,11 +39,10 @@
                                                y: @registrations,
                                                x: @registration_weeks,
                                                unit: 'weeks' }
-    %br
-  .col-md-4
+  .col-lg-4
     = render partial: 'doughnut_chart', locals: { title: 'Events', data: @event_distribution }
-.row#submissions
-  .col-md-8
+.row.g-4.mb-4
+  #submissions.col-lg-8
     = render partial: 'line_chart', locals: { title: 'Submissions over time',
                                                name: 'submissions',
                                                conferences: @conferences,
@@ -59,29 +51,29 @@
                                                y: @submissions,
                                                x: @cfp_weeks,
                                                unit: 'weeks' }
-  .col-md-4
-    = render partial: 'doughnut_chart', locals: { title: 'User',data: @user_distribution }
-.row
-  .col-md-8
-    %ul.nav.nav-tabs#recentTable
-      %li.active
-        %a{:href=>"#recent_user", "data-toggle"=>"tab"}
+  .col-lg-4
+    = render partial: 'doughnut_chart', locals: { title: 'User', data: @user_distribution }
+.row.g-4
+  .col-lg-8
+    %ul#recentTable.nav.nav-tabs{ role: 'tablist' }
+      %li.nav-item
+        %a.nav-link.active{ href: '#recent_user', data: { 'bs-toggle': 'tab' }, role: 'tab' }
           %span.fa.fa-user
           Recent Users
-      %li
-        %a{:href=>"#recent_reg", "data-toggle"=>"tab"}
+      %li.nav-item
+        %a.nav-link{ href: '#recent_reg', data: { 'bs-toggle': 'tab' }, role: 'tab' }
           %span.fa.fa-check-square
           Recent Registrations
-      %li
-        %a{:href=>"#recent_submissions", "data-toggle"=>"tab"}
+      %li.nav-item
+        %a.nav-link{ href: '#recent_submissions', data: { 'bs-toggle': 'tab' }, role: 'tab' }
           %span.fa.fa-file-text
           Recent Submissions
-    .tab-content
-      .tab-pane.active#recent_user
-        = render partial: 'recent_users', locals: {recent_users: @recent_users}
-      .tab-pane#recent_reg
-        = render partial: 'recent_registrations', locals: {recent_registrations: @recent_registrations}
-      .tab-pane#recent_submissions
-        = render partial: 'recent_submissions', locals: {recent_events: @recent_events}
-  .col-md-4
-    = render partial: 'top_submitter', locals: {top_submitter: @top_submitter}
+    .tab-content.pt-3
+      #recent_user.tab-pane.show.active{ role: 'tabpanel' }
+        = render partial: 'recent_users', locals: { recent_users: @recent_users }
+      #recent_reg.tab-pane{ role: 'tabpanel' }
+        = render partial: 'recent_registrations', locals: { recent_registrations: @recent_registrations }
+      #recent_submissions.tab-pane{ role: 'tabpanel' }
+        = render partial: 'recent_submissions', locals: { recent_events: @recent_events }
+  .col-lg-4
+    = render partial: 'top_submitter', locals: { top_submitter: @top_submitter }

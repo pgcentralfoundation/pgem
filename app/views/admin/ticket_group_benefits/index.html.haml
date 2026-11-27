@@ -1,40 +1,41 @@
-.row
-  .col-md-8
-    .page-header
-      %h1 Ticket Benefits
-      %p.text-muted
-        Benefits for tickets (Displays on the public ticket page)
-
+.d-flex.flex-wrap.justify-content-between.align-items-start.gap-3.mb-4
+  %div
+    %h1 Ticket Benefits
+    %p.text-muted.mb-0
+      Benefits for tickets (Displays on the public ticket page)
+  = link_to 'Add Benefit', new_admin_conference_ticket_group_benefit_path, class: 'btn btn-success text-nowrap ms-auto'
 .row
   .col-md-12
-    %table.table.table-hover#benefits
-      %thead
-        %th Position
-        %th Ticket Group
-        %th Name
-        %th Description
-      %tbody
-        - @conference.ticket_group_benefits.each do |benefit|
+    .table-responsive
+      %table.table.table-hover.align-middle#ticket_group_benefits
+        %caption.visually-hidden Ticket benefits
+        %thead
           %tr
-            %td
-              = benefit.position
-              .btn-group-vertical{role: "group"}
-                = link_to(up_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit.id), method: :patch, class: 'btn btn-default btn-xs') do
-                  %i.fa.fa-chevron-up
-                = link_to(down_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit.id), method: :patch, class: 'btn btn-default btn-xs') do
-                  %i.fa.fa-chevron-down
-            %td
-              = benefit.ticket_group_name
-            %td
-              = benefit.name
-            %td
-              = benefit.description
-            %td
-              .btn-group
-                = link_to 'Edit', edit_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit),
-                method: :get, class: 'btn btn-primary'
-                = link_to 'Delete', admin_conference_ticket_group_benefit_path(@conference.short_title, benefit),
-                method: :delete, class: 'btn btn-danger', data: { confirm: "Do you really want to delete the benefit #{benefit.name}?" }
-.row
-  .col-md-8
-    = link_to 'Add Benefit', new_admin_conference_ticket_group_benefit_path, class: 'btn btn-primary pull-right'
+            %th{ scope: 'col' } Position
+            %th{ scope: 'col' } Ticket Group
+            %th{ scope: 'col' } Name
+            %th{ scope: 'col' } Description
+            %th.text-end{ scope: 'col' } Actions
+        %tbody
+          - @conference.ticket_group_benefits.each do |benefit|
+            %tr
+              %td
+                .d-flex.align-items-center.gap-2
+                  %span= benefit.position
+                  .btn-group-vertical.btn-group-sm{role: "group"}
+                    = link_to(up_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move up', 'aria-label': 'Move up') do
+                      %i.fa.fa-chevron-up
+                    = link_to(down_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit.id), method: :patch, class: 'btn btn-outline-secondary py-0', title: 'Move down', 'aria-label': 'Move down') do
+                      %i.fa.fa-chevron-down
+              %td
+                = benefit.ticket_group_name
+              %td
+                = benefit.name
+              %td
+                = benefit.description
+              %td.text-end
+                .btn-group.btn-group-sm{role: "group"}
+                  = link_to 'Edit', edit_admin_conference_ticket_group_benefit_path(@conference.short_title, benefit),
+                  class: 'btn btn-outline-primary'
+                  = link_to 'Delete', admin_conference_ticket_group_benefit_path(@conference.short_title, benefit),
+                  method: :delete, class: 'btn btn-outline-danger', data: { confirm: "Do you really want to delete the benefit #{benefit.name}?" }

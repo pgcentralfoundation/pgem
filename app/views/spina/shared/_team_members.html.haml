@@ -1,11 +1,11 @@
 - Spina::TeamMember.sorted.each_slice(3) do |slice|
   .row.row-centered
     - slice.each do |team_member|
-      .col-md-4.col-centered.col-top.team-member.text-center
+      .col-lg-4.col-centered.col-top.team-member.text-center
         .team-card
           .member-photo
             - if team_member.photo.present?
-              = image_tag thumbnail_url(team_member.photo), class: 'img-responsive'
+              = image_tag thumbnail_url(team_member.photo), class: 'img-fluid'
           .team-detail
             %h4
               = team_member.fullname

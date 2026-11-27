@@ -1,6 +1,6 @@
 = content_for :splash_nav do
-  %li
-    %a.smoothscroll{ href: '#registration' } Registration
+  %li.nav-item
+    %a.nav-link.smoothscroll{ href: '#registration' } Registration
 
 .container
   .row
@@ -22,11 +22,11 @@
         - else
           %p
             %h2 The registration period ends in
-          #wrapper.row
-            #reg-days.col-md-1.col-md-offset-4
-            #reg-hours.col-md-1
-            #reg-minutes.col-md-1
-            #reg-seconds.col-md-1
+          #wrapper.d-flex.justify-content-center.gap-4
+            #reg-days
+            #reg-hours
+            #reg-minutes
+            #reg-seconds
 
           %p.cta-button
             = link_to(conference_buytickets_path(@conference.short_title), class: 'btn btn-lg btn-warning') do

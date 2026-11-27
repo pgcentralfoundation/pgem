@@ -8,9 +8,9 @@ describe 'admin/emails/index' do
     assign :settings, @settings
     render
     expect(rendered).
-        to have_selector("input[type='checkbox'][value='1']", count: 9)
+        to have_selector("input[type='checkbox'][value='1']", count: 10)
     expect(rendered).
-        to have_selector("input[checked='checked'][type='checkbox'][value='1']", count: 6)
+        to have_selector("input[checked='checked'][type='checkbox'][value='1']", count: 7)
     expect(rendered).to include('Lorem Ipsum Dolsum')
     expect(rendered).
         to include('Lorem ipsum dolor sit amet, consectetuer adipiscing elit')

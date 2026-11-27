@@ -32,7 +32,7 @@
       %ul.list-unstyled
         - @conference.policies.each do |policy|
           %li
-            %a{ href: '#', data: { toggle: 'modal', target: "##{policy.code}" }, class: 'policy' }
+            %a{ href: '#', data: { 'bs-toggle': 'modal', 'bs-target': "##{policy.code}" }, class: 'policy' }
               %span.fa.fa-file-text
               = policy.title
             %br

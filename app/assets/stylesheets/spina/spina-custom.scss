@@ -1,6 +1,21 @@
-/*
- *= require bootstrap
-*/
+@import "bs5/bootstrap";
+body { line-height: 1.42857143; }
+a { text-decoration: none; }
+h1, h2, h3, h4, h5, h6 { font-weight: 500; line-height: 1.1; }
+h1, h2, h3 { margin-top: 20px; margin-bottom: 10px; }
+h4, h5, h6 { margin-top: 10px; margin-bottom: 10px; }
+h1 { font-size: 36px; } h2 { font-size: 30px; } h3 { font-size: 24px; }
+h4 { font-size: 18px; } h5 { font-size: 14px; } h6 { font-size: 12px; }
+p { margin: 0 0 10px; }
+ul, ol { margin-top: 0; margin-bottom: 10px; }
+.btn { --bs-btn-line-height: 1.42857143; }
+blockquote { padding: 10px 20px; margin: 0 0 20px; font-size: 17.5px; border-left: 5px solid #eee; }
+pre { padding: 9.5px; margin: 0 0 10px; font-size: 13px; line-height: 1.42857143; }
+code { font-size: 90%; }
+.row, .container, .container-fluid { --bs-gutter-x: 30px; }
+@media (min-width: 768px) { .container { max-width: 750px; } }
+@media (min-width: 992px) { .container { max-width: 970px; } }
+@media (min-width: 1200px) { .container { max-width: 1170px; } }
 
 @import 'newsite';
 
@@ -115,7 +130,7 @@ $radius-pill: 999px;
 .footer {
   margin-top: 36px;
   a, p {
-    font-size: 1.5rem;
+    font-size: 0.9375rem;
     line-height: 20px;
   }
   a {
@@ -183,7 +198,7 @@ $radius-pill: 999px;
   // — most visible top-right, where there's no border-left to mask it.
   overflow: hidden;
   padding: 24px 28px;
-  // newsite.scss has a bare `.card { margin-top: 8rem }` under max-width:
+  // newsite.scss has a bare `.card { margin-top: 5rem }` under max-width:
   // 991px meant for .digital-events; this counters it leaking in here.
   margin-top: 0;
   margin-bottom: 24px;
@@ -420,7 +435,7 @@ $radius-pill: 999px;
 .blog-body {
   background-color: $background_color;
   padding-top: 20px;
-  font-size: 2rem;
+  font-size: 1.25rem;
 
   // Vertical rhythm lives in each block's own padding, not margin - this
   // sidesteps margin-collapse entirely, so spacing between any two blocks
@@ -450,7 +465,7 @@ $radius-pill: 999px;
   }
 
   > div {
-    line-height: 3.25rem;
+    line-height: 2.0312rem;
   }
 
   > h1, > h2, > h3 {
@@ -460,16 +475,16 @@ $radius-pill: 999px;
     padding-bottom: 12px;
   }
   h1 {
-    font-size: 5rem;
+    font-size: 3.125rem;
   }
   h2 {
-    font-size: 4rem;
+    font-size: 2.5rem;
   }
   h3 {
-    font-size: 3rem;
+    font-size: 1.875rem;
   }
   ul {
-    font-size: 2rem;
+    font-size: 1.25rem;
   }
 }
 
@@ -640,3 +655,12 @@ $radius-pill: 999px;
     max-height: 120px;
   }
 }
+
+.meetup-carousel .carousel-control .fa-chevron-left,
+.meetup-carousel .carousel-control .fa-chevron-right {
+  position: absolute; top: 50%; z-index: 5; display: inline-block; margin-top: -10px; font-size: 20px;
+}
+.meetup-carousel .carousel-control .fa-chevron-left { left: 50%; margin-left: -10px; }
+.meetup-carousel .carousel-control .fa-chevron-right { right: 50%; margin-right: -10px; }
+
+@import 'bs5';

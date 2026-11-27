@@ -5,7 +5,7 @@ describe 'admin/conferences/new' do
 
   it 'renders the new template for the conference' do
     assign(:conference, Conference.new)
-    render template: 'admin/conferences/new.html.haml'
+    render template: 'admin/conferences/new'
     expect(rendered).to include('Basic Information')
     assign(:conference, conference)
     render

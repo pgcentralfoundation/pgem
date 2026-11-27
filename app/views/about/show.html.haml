@@ -4,8 +4,8 @@
 
 
 = content_for :splash_nav do
-  %li
-    = link_to conference_path(@conference.short_title) do
+  %li.nav-item
+    = link_to conference_path(@conference.short_title), class: 'nav-link' do
       %span.fa.fa-chevron-left
       Back To Conference
 
@@ -15,42 +15,40 @@
       .container
         - unless @conference.sponsorship_info.blank?
           - if @conference.sponsorship_info.description
-            .row.description
-              .col-md-8.col-md-offset-2
+            .row.description.justify-content-center
+              .col-md-8
                 %h3
                   = markdown(@conference.extended_description)
 
     - if @conference.previous_conferences.any?
       %section#about-previous
         .container
-          .row.description
-            .h2.text-center
-              Previous Conferences
+          .description.h2.text-center
+            Previous Conferences
 
-          - @conference.previous_conferences.each_slice(3) do |slice|
-            .row.row-centered
-              - slice.each do |conf|
-                .col-md-4.col-centered.col-top.text-center
-                  .thumbnail
-                    - if conf.background?
-                      = link_to(conference_path(conf.short_title), class: 'thumbnail') do
-                        = image_tag conf.background.thumb.url, class: 'img-responsive img-lodging'
-                    .caption
-                      %h3.text-center
-                        = conf.title
+          .row.justify-content-center.g-4
+            - @conference.previous_conferences.each do |conf|
+              .col-md-4.text-center
+                .card.h-100
+                  - if conf.background?
+                    = link_to(conference_path(conf.short_title)) do
+                      = image_tag conf.background.thumb.url, class: 'card-img-top img-lodging'
+                  .card-body
+                    %h3.text-center
+                      = conf.title
 
 
   %section.about-section.team
     .h2.text-center
       Our Team
     - @team_members = @conference.conference_team_members
-    - @team_members.each_slice(3) do |slice|
-      .row.row-centered
-        - slice.each do |team_member|
-          .col-md-4.col-centered.col-top.team-member.text-center
+    .container
+      .row.justify-content-center.g-4
+        - @team_members.each do |team_member|
+          .col-md-4.team-member.text-center
             .member-photo
               - if team_member.photo.present?
-                = image_tag thumbnail_url(team_member.photo), class: 'img-responsive'
+                = image_tag thumbnail_url(team_member.photo), class: 'img-fluid'
             .team-detail
               %h4
                 =team_member.fullname

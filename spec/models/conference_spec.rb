@@ -911,9 +911,9 @@ describe Conference do
       create(:user, confirmed_at: nil) # unconfirmed
       create(:user, last_sign_in_at: Date.today - 1.year - 1.day) # dead
       result = {}
-      result['Active'] = { 'color' => 'green', 'value' => 1 }
-      result['Unconfirmed'] = { 'color' => 'red', 'value' => 1 }
-      result['Dead'] = { 'color' => 'black', 'value' => 1 }
+      result['Active'] = { 'color' => '#59A14F', 'value' => 1 }
+      result['Unconfirmed'] = { 'color' => '#E15759', 'value' => 1 }
+      result['Dead'] = { 'color' => '#999999', 'value' => 1 }
 
       expect(Conference.user_distribution).to eq(result)
     end
@@ -921,7 +921,7 @@ describe Conference do
     it 'self#event_distribution calculates correct with only active user' do
       create(:user, last_sign_in_at: Date.today - 3.months + 1.day) # active
       result = {}
-      result['Active'] = { 'color' => 'green', 'value' => 1 }
+      result['Active'] = { 'color' => '#59A14F', 'value' => 1 }
 
       expect(Conference.user_distribution).to eq(result)
     end
@@ -929,7 +929,7 @@ describe Conference do
     it 'self#event_distribution calculates correct values with only unconfirmed user' do
       create(:user, confirmed_at: nil) # unconfirmed
       result = {}
-      result['Unconfirmed'] = { 'color' => 'red', 'value' => 1 }
+      result['Unconfirmed'] = { 'color' => '#E15759', 'value' => 1 }
 
       expect(Conference.user_distribution).to eq(result)
     end
@@ -937,7 +937,7 @@ describe Conference do
     it 'self#event_distribution calculates correct values with only dead user' do
       create(:user, last_sign_in_at: Time.now - 1.year - 1.day) # dead
       result = {}
-      result['Dead'] = { 'color' => 'black', 'value' => 1 }
+      result['Dead'] = { 'color' => '#999999', 'value' => 1 }
 
       expect(Conference.user_distribution).to eq(result)
     end
@@ -960,6 +960,9 @@ describe Conference do
       @result['event_types'] = true
       @result['difficulty_levels'] = true
       @result['splashpage'] = true
+      @result['payment_method'] = true
+      @result['contact_email'] = true
+      @result['tickets'] = true
 
       # Setup negative result hash
       @result_false = Hash.new
@@ -994,7 +997,7 @@ describe Conference do
       subject.splashpage = create(:splashpage, public: false)
 
       @result_false['registration'] = true
-      @result_false['process'] = 12.to_s
+      @result_false['process'] = 9.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1012,7 +1015,7 @@ describe Conference do
 
       @result_false['cfp'] = true
       @result_false['registration'] = true
-      @result_false['process'] = 25.to_s
+      @result_false['process'] = 18.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1033,7 +1036,7 @@ describe Conference do
       @result_false['cfp'] = true
       @result_false['registration'] = true
       @result_false['venue'] = true
-      @result_false['process'] = 37.to_s
+      @result_false['process'] = 27.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1054,7 +1057,7 @@ describe Conference do
       @result_false['registration'] = true
       @result_false['venue'] = true
       @result_false['rooms'] = true
-      @result_false['process'] = 50.to_s
+      @result_false['process'] = 36.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1076,7 +1079,7 @@ describe Conference do
       @result_false['venue'] = true
       @result_false['rooms'] = true
       @result_false['tracks'] = true
-      @result_false['process'] = 62.to_s
+      @result_false['process'] = 45.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1100,7 +1103,7 @@ describe Conference do
       @result_false['rooms'] = true
       @result_false['tracks'] = true
       @result_false['event_types'] = true
-      @result_false['process'] = 75.to_s
+      @result_false['process'] = 54.to_s
 
       expect(subject.get_status).to eq(@result_false)
     end
@@ -1116,6 +1119,11 @@ describe Conference do
       subject.venue = create(:venue, conference: subject)
       subject.venue.rooms = [create(:room, venue: subject.venue)]
       subject.splashpage = create(:splashpage, public: true)
+      PaymentMethod.create!(conference: subject, environment: Rails.env, gateway: 'stripe',
+                            stripe_publishable_key: 'pk_test', stripe_secret_key: 'sk_test')
+      subject.contact.update!(email: 'conference@example.com')
+      create(:ticket, conference: subject)
+      subject.reload
 
       expect(subject.get_status).to eq(@result)
     end

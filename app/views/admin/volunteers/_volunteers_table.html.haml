@@ -1,6 +1,6 @@
-.well
-  %table.table.table-striped.table-bordered.table-hover#volunteerstable
-    %thead
+%table.table.table-hover.align-middle#volunteerstable
+  %thead
+    %tr
       %th First Name
       %th Last Name
       %th Email
@@ -8,20 +8,20 @@
       %th Languages
       %th Experience
       %th Tshirt Size
-    %tbody
-      - @volunteers.each do |volunteer|
-        %tr
-          %td= volunteer.first_name
-          %td= volunteer.last_name
-          %td= volunteer.email
-          %td= volunteer.mobile
-          %td= volunteer.languages
-          %td= volunteer.volunteer_experience
-          %td= volunteer.tshirt
+  %tbody
+    - @volunteers.each do |volunteer|
+      %tr
+        %td= volunteer.first_name
+        %td= volunteer.last_name
+        %td= volunteer.email
+        %td= volunteer.mobile
+        %td= volunteer.user.languages
+        %td= volunteer.user.volunteer_experience
+        %td= volunteer.user.tshirt
 
 :javascript
   $(document).ready(function(){
       $('#volunteerstable').dataTable({
         "bPaginate": false
       });
-  });           
+  });

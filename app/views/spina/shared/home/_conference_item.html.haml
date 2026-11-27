@@ -1,8 +1,8 @@
 .conference-item
   .row.row-custom
-    .col-sm-12.col-md-3.col-4-custom.p-left-custom
-      %img.img-responsive.pull-left.poster-conference{:alt => "Conference poster", :src => "#{conference.picture_url}"}/
-    .col-sm-12.col-md-9.col-8-custom.conference-main
+    .col-md-12.col-lg-3.col-4-custom.p-left-custom
+      %img.img-fluid.float-start.poster-conference{:alt => "Conference poster", :src => "#{conference.picture_url}"}/
+    .col-md-12.col-lg-9.col-8-custom.conference-main
       .conference-info
         %h2.bold
           = conference.title
@@ -21,12 +21,12 @@
             = markdown(conference.description.truncate(350))
 
       .row
-        .container-fluid.button-group
-          .col-md-3.col-sm-4.no-gutter
+        .container-fluid.button-group.d-flex.flex-wrap
+          .col-12.col-lg-3.col-md-4.no-gutter
             = link_to "Learn more", main_app.conference_path(conference.short_title), class: 'learn-more link-effect'
-          .col-md-3.col-md-offset-6.col-sm-4.col-sm-offset-4.no-gutter
+          .col-12.col-lg-3.offset-lg-6.col-md-4.offset-md-4.no-gutter
             - if conference.splashpage && conference.splashpage.public
               - if conference.registration_open? && conference.tickets.any?
-                = link_to "Register", main_app.conference_buytickets_path(conference.short_title), class: "btn cta-btn-other bold uppercase", disabled: conference.registration_limit_exceeded?
+                = link_to "Register", main_app.conference_buytickets_path(conference.short_title), class: "btn cta-btn-other bold uppercase#{' disabled' if conference.registration_limit_exceeded?}"
               - elsif conference.splashpage.include_sponsors && !conference.ended?
                 = link_to "Sponsor!", main_app.conference_sponsorships_path(conference.short_title), class: "btn cta-btn-other bold uppercase"

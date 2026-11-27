@@ -43,10 +43,6 @@ class Ability
       event.state == 'confirmed'
     end
 
-    can [:new, :show], Poll
-    can [:show], Survey::Survey
-    can [:new, :create], Survey::Attempt
-
     # can view Commercials of confirmed Events
     can :show, Commercial, commercialable_type: 'Event', commercialable_id: Event.where(state: 'confirmed').pluck(:id)
     can [:show, :create], User
@@ -119,10 +115,6 @@ class Ability
     can :leave_feedback, Event do |event|
       true
     end
-
-    can :access, Portal
-    can [:show, :edit, :update], Sponsor
-    can [:show], Code
   end
 
   # Abilities for signed in users with roles

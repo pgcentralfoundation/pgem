@@ -1,3 +1,4 @@
+!!!
 %html{:xmlns => "http://www.w3.org/1999/html"}
   %head
     %meta{:charset => "utf-8"}
@@ -7,7 +8,6 @@
     = javascript_include_tag "application"
 
     = yield(:head)
-  %body{class: 'errbody'}
+  %body.errbody{ data: { 'bs-theme': 'dark' } }
     #content
       = yield
-  }

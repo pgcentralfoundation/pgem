@@ -3,7 +3,7 @@
 %article.card{class: ('card-featured' if featured)}
   .card-media{class: ('has-image' if post.image.present?)}
     -unless post.image.blank?
-      %img.img-responsive.card-img-top{alt: post.title, src: main_app.url_for(post.image.file)}
+      %img.img-fluid.card-img-top{alt: post.title, src: main_app.url_for(post.image.file)}
     %h2.card-title
       = link_to post.title, spina.blog_post_url(post)
 

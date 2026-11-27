@@ -1,16 +1,9 @@
-= content_for :today_schedule do
-  .container
+.container.py-3
+  %h3.text-center.pb-2.mb-3.sign-day
+    = @day.strftime('%A, %b %-d')
 
-    %h3.text-center{'style'=>"border-bottom: 4px solid #083550"}
-      = @day.strftime('%A, %b %-d')
-
-    .row
-      = render partial: 'layout', locals: { date: @day, current_time: @current_time }
-
-= yield :today_schedule
+  = render partial: 'layout', locals: { date: @day, current_time: @current_time }
 
 - content_for :script_head do
   :javascript
-    setInterval(function(){
-       Turbolinks.visit(location.toString(),{action: "replace"});
-    }, 300000);
+    setInterval(function(){ Turbo.visit(location.href, { action: "replace" }) }, 300000);

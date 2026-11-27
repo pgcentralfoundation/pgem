@@ -7,7 +7,7 @@ describe 'admin/conferences/show' do
     assign :conference, conference
     assign :program, conference.program
     assign :conference_progress, conference.get_status
-    render template: 'admin/conferences/show.html.haml'
+    render template: 'admin/conferences/show'
     expect(rendered).to include("Dashboard for #{conference.title}")
   end
 end

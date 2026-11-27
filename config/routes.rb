@@ -32,15 +32,6 @@ Osem::Application.routes.draw do
 
   resources :users, except: [:new, :index, :create, :destroy]
 
-  namespace :portal do
-    resources :sponsors, except: [:new, :create, :destroy] do
-      resources :conferences, except: [:new, :create, :destroy] do
-        resources :codes, only: [:show]
-        resources :benefit_responses
-      end
-    end
-  end
-
   namespace :admin do
     resources :users
     resources :users do
@@ -74,9 +65,6 @@ Osem::Application.routes.draw do
         member do
           patch :toggle_attendance
         end
-        collection do
-          patch :sync_all
-        end
       end
 
       # Singletons
@@ -90,9 +78,6 @@ Osem::Application.routes.draw do
       resource :registration_period
       resource :sponsorship_info
       resource :payment_method
-      resource :poll do
-        resource :survey
-      end
       resource :program do
         resource :cfp
         resources :tracks
@@ -136,7 +121,6 @@ Osem::Application.routes.draw do
       resources :activities, except: [:show]
       resources :advantages, except: [:show]
       resources :benefits, except: [:show]
-      resources :boomset_ticket_configs, except: [:show]
       resources :integrations, except: [:show]
       resources :sponsorship_levels_benefits, except: [:show]
       resources :targets, except: [:show]
@@ -199,7 +183,6 @@ Osem::Application.routes.draw do
         resources :codes, only: [:index]
         resources :duplicate_tickets, only: [:index]
         resources :payments, only: [:index]
-        resources :poll_results, only: [:index]
         resources :question_results, only: [:index]
         resources :tickets, only: [:index]
         resources :purchases, only: [:index]
@@ -262,9 +245,6 @@ Osem::Application.routes.draw do
     resource :prospectus, only: [:show]
     resource :about, only: [:show], :controller => 'about'
     resource :buytickets, only: [:show], :controller => 'ticket_groups'
-    resource :poll do
-      resource :attempts, only: [:create, :new, :show]
-    end
 
     resource :schedule, only: [:show] do
       member do
@@ -297,7 +277,6 @@ Osem::Application.routes.draw do
   end
 
   get '/admin' => redirect('/admin/conferences')
-  get '/portal' => redirect('/portal/sponsors')
 
   get '/conferences' => 'conferences#index'
   get '/2017' => 'conferences#show'

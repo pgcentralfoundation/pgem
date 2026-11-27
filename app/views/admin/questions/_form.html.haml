@@ -2,10 +2,10 @@
   .col-md-6
     %legend Question
     = f.input :title, label: 'Your Question'
-    = f.input :question_type
+    = f.association :question_type
     = f.input :global, label: 'Make Global',
               hint: '(Global questions are available for selection to all conferences)'
-  .col-md-6.hidden{id: 'answers_col'}
+  .col-md-6.d-none{id: 'answers_col'}
     = dynamic_association :answers, 'Answers', f,
                           hint: 'Insert your answers in the order you want them to appear'
 
@@ -15,8 +15,7 @@
     var selected_type = $(this).find('option:selected').text();
 
     if (selected_type == 'Yes/No')
-      $('#answers_col').addClass('hidden');
+      $('#answers_col').addClass('d-none');
     else
-      $('#answers_col').removeClass('hidden');
-    end
+      $('#answers_col').removeClass('d-none');
   });

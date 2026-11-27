@@ -12,31 +12,32 @@
 
 .container
   .row
-    .col-md-12
-      .page-header
-        %h1 Edit your Account
+    .col-md-6.offset-md-3
+      %h1.mb-4 Edit your Account
   .row
-    .col-md-12
-      = semantic_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, id: 'edit-account-form' }) do |f|
+    .col-md-6.offset-md-3
+      = simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, id: 'edit-account-form' }) do |f|
         = f.input :email, required: false, input_html: { autocomplete: 'off' }
-        = f.input :password, hint: "(Leave blank if you don't want to change it)", input_html: { autocomplete: 'off' }
+        = f.input :password, maxlength: true, hint: "(Leave blank if you don't want to change it)", input_html: { autocomplete: 'off', size: nil }
         = f.input :password_confirmation, input_html: { autocomplete: 'off' }
-        = f.inputs name: 'OpenID' do
-          %h4
+        %fieldset.mt-4.mb-3
+          %legend.h5 OpenID
+          %p
             Currently the following openIDs are associated with your account
-          - @openids.each do |openid|
-            %li= "#{openid.provider}:#{openid.email}"
-            %br
-          %h4
+          %ul.list-unstyled
+            - @openids.each do |openid|
+              %li= "#{openid.provider}:#{openid.email}"
+          %p
             To add an openID with a different email address to your account, sign in with your
             openID while logged in to PostgresConf
           - if User.try(:omniauth_providers).present?
             #openidlinks
               = render 'devise/shared/openid_links'
-        = f.inputs name: 'Confirmation' do
+        %fieldset.mt-4.mb-3
+          %legend.h5 Confirmation
           = f.input :current_password, input_html: {autocomplete: 'off'},
                     hint: '(we need your current password to confirm password or email changes)'
-        = f.action :submit, as: :button, label: 'Update Account', button_html: {class: 'btn btn-primary', id: 'submit-account-btn'}
+        = f.button :submit, 'Update Account', class: 'btn btn-primary', id: 'submit-account-btn'
 
         = invisible_recaptcha_tags ui: :invisible, callback: 'submitInvisibleRecaptchaForm'
         :javascript
