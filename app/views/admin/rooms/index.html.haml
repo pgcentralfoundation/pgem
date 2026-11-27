@@ -3,7 +3,7 @@
     %h1 Rooms
     %p.text-muted.mb-0
       The rooms of your conference venue
-  = link_to 'Add Room', new_admin_conference_venue_room_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'Add Room', new_admin_conference_venue_room_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @rooms.any?
   .row
     .col-md-12

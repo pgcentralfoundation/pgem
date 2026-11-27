@@ -9,7 +9,7 @@
         method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger text-nowrap'
     - else
       - if can? :update, @conference
-        = link_to 'Create Sponsorship Information', new_admin_conference_sponsorship_info_path, class: 'btn btn-primary text-nowrap'
+        = link_to 'Create Sponsorship Information', new_admin_conference_sponsorship_info_path, class: 'btn btn-success text-nowrap'
 - if @sponsorship_info
   .row
     .col-md-8

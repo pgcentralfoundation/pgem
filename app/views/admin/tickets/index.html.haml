@@ -5,7 +5,7 @@
       Tickets to get during registration
   .d-flex.flex-wrap.gap-2.ms-auto
     - if @conference.payment_method.present? && @conference.contact.email.present?
-      = link_to 'Add Ticket', new_admin_conference_ticket_path, class: 'btn btn-primary text-nowrap'
+      = link_to 'Add Ticket', new_admin_conference_ticket_path, class: 'btn btn-success text-nowrap'
     - else
       - unless @conference.payment_method.present?
         = link_to 'Set up a Payment Method First!', admin_conference_payment_method_path(@conference.short_title), class: 'btn btn-warning text-nowrap'

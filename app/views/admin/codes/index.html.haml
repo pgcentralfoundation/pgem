@@ -3,7 +3,7 @@
     %h1 Promo Codes
     %p.text-muted.mb-0
       Discount and access codes for your tickets
-  = link_to 'New Promo Code', new_admin_conference_code_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'New Promo Code', new_admin_conference_code_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @conference.codes.any?
   .row
     .col-md-12

@@ -12,7 +12,7 @@
       All the submissions of your speakers
   .d-flex.flex-wrap.gap-2.ms-auto
     - if can? :create, Event
-      = link_to 'Add Event', new_admin_conference_program_event_path, class: 'btn btn-primary'
+      = link_to 'Add Event', new_admin_conference_program_event_path, class: 'btn btn-success'
       .btn-group
         %button.btn.btn-warning.dropdown-toggle.disabled#bulkbtn{"data-bs-toggle" => "dropdown", :type => "button"}
           Bulk Operations

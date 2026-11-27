@@ -3,7 +3,7 @@
     %h1 Advantages
     %p.text-muted.mb-0
       Why would someone want to addend the conferenc over other conferences
-  = link_to 'Add Advanatge', new_admin_conference_advantage_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'Add Advanatge', new_admin_conference_advantage_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 = render 'admin/shared/picture_cards', items: @conference.advantages, icon: 'home', noun: 'advantage',
   edit_path: ->(item) { edit_admin_conference_advantage_path(@conference.short_title, item) },
   delete_path: ->(item) { admin_conference_advantage_path(@conference.short_title, item) }

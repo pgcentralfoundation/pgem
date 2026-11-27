@@ -4,7 +4,7 @@
     %p.text-muted.mb-0
       Conference policies and procedures. These will show up in the footer of the conference
   - if can? :create, Policy.new(conference_id: @conference.id)
-    = link_to 'New Policy', new_admin_conference_policy_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+    = link_to 'New Policy', new_admin_conference_policy_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @policies.any?
   .row
     .col-md-12

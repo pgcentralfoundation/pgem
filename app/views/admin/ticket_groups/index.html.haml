@@ -3,7 +3,7 @@
     %h1 Ticket Groups
     %p.text-muted.mb-0
       Group your tickets
-  = link_to 'New Ticket Group', new_admin_conference_ticket_group_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'New Ticket Group', new_admin_conference_ticket_group_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @conference.ticket_groups.any?
   .row
     .col-md-12

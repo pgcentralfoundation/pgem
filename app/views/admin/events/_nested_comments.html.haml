@@ -12,6 +12,6 @@
             %input{name: "parent", type: "hidden", value: "#{comment.id}"}
             %input{name: "authenticity_token", type: "hidden", value: "#{form_authenticity_token}"}
             .d-flex.justify-content-end
-              %button.btn.btn-primary{name: "button", type: "submit"} Add Reply
+              %button.btn.btn-success{name: "button", type: "submit"} Add Reply
   - comment.children.each do |child|
     = render "nested_comments", comment: child, padding: 50

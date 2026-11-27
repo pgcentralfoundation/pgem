@@ -10,7 +10,7 @@
       = link_to(admin_conference_venue_path(@conference.short_title), method: 'delete', class: "btn btn-outline-danger text-nowrap#{' disabled' unless can? :destroy, @venue}", 'aria-disabled': !(can? :destroy, @venue)) do
         Delete Venue
     - else
-      = link_to(new_admin_conference_venue_path(@conference.short_title), class: 'btn btn-primary text-nowrap') do
+      = link_to(new_admin_conference_venue_path(@conference.short_title), class: 'btn btn-success text-nowrap') do
         Create Venue
 -if @venue
   .row.g-4

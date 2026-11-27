@@ -5,7 +5,7 @@
       People will have to answer your questions during registration to your conference
   - if can? :create, Question.new(conference_id: @conference.id)
     = link_to 'Create New Question','#', 'data-bs-toggle' => 'modal',
-      'data-bs-target' => '#new-question', class: 'btn btn-primary text-nowrap ms-auto'
+      'data-bs-target' => '#new-question', class: 'btn btn-success text-nowrap ms-auto'
 .row
   .col-md-12
     - if @questions.count > 0
@@ -27,7 +27,7 @@
             = simple_form_for(@new_question, url: admin_conference_questions_path(@conference.short_title), method: :post) do |f|
               = render partial: 'form', locals: {f: f}
               .d-flex.justify-content-between
-                %button{class: 'btn btn-primary'}
+                %button{class: 'btn btn-success'}
                   Save
-                %button{type: 'button', class: 'btn btn-danger', 'data-bs-dismiss'=> 'modal', 'aria-hidden'=>'true'}
+                %button{type: 'button', class: 'btn btn-outline-secondary', 'data-bs-dismiss'=> 'modal', 'aria-hidden'=>'true'}
                   Cancel

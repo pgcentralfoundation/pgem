@@ -3,7 +3,7 @@
     %h1 Sponsorship Levels
     %p.text-muted.mb-0
       Classify your sponsors
-  = link_to 'New Sponsorship Level', new_admin_conference_sponsorship_level_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'New Sponsorship Level', new_admin_conference_sponsorship_level_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @conference.sponsorship_levels.any?
   .row
     .col-md-12

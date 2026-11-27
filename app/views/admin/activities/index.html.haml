@@ -3,7 +3,7 @@
     %h1 Activities
     %p.text-muted.mb-0
       Things to do around your venue
-  = link_to 'Add Activity', new_admin_conference_activity_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'Add Activity', new_admin_conference_activity_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 = render 'admin/shared/picture_cards', items: @conference.activities, icon: 'map-marker', noun: 'activity',
   edit_path: ->(item) { edit_admin_conference_activity_path(@conference.short_title, item) },
   delete_path: ->(item) { admin_conference_activity_path(@conference.short_title, item) }

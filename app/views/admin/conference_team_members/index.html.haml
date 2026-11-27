@@ -3,7 +3,7 @@
     %h1 Team Members
     %p.text-muted.mb-0
       Members of your conference team
-  = link_to 'New Team Member', new_admin_conference_conference_team_member_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'New Team Member', new_admin_conference_conference_team_member_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 - if @conference.conference_team_members.any?
   .row
     .col-md-12

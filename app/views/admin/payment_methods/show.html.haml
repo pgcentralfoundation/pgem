@@ -6,7 +6,7 @@
         = link_to 'Edit', edit_admin_conference_payment_method_path, class: 'btn btn-primary text-nowrap'
     - else
       - if can? :update, @conference
-        = link_to 'Create Payment Method', new_admin_conference_payment_method_path, class: 'btn btn-primary text-nowrap'
+        = link_to 'Create Payment Method', new_admin_conference_payment_method_path, class: 'btn btn-success text-nowrap'
 - unless @payment_method.blank?
   .row
     .col-md-8

@@ -13,7 +13,7 @@
       = simple_form_for(@commercial, url: admin_conference_commercials_path(conference_id: @conference.short_title)) do |f|
         = f.input :url, label: 'URL', as: :string, wrapper_html: { id: 'commercial_url_input' }, input_html: { required: 'required' },
         hint: 'Just paste the url of your video/photo provider. YouTube, Vimeo, SpeakerDeck, SlideShare, Instagram, Flickr.'
-        = f.button :submit, class: 'btn btn-primary float-end', disabled: true, id: 'commercial_submit_action'
+        = f.button :submit, class: 'btn btn-success float-end', disabled: true, id: 'commercial_submit_action'
   %hr
 
 - @commercials.each_slice(3) do |slice|
@@ -29,7 +29,7 @@
                 = simple_form_for commercial, url: admin_conference_commercial_path(conference_id: @conference.short_title, id: commercial) do |f|
                   = f.input :url, label: 'URL', as: :string, input_html: { id: "commercial_url_#{commercial.id}", required: 'required' }, hint: 'Just paste the url of your video/photo provider'
                   .d-flex.gap-2
-                    = f.button :submit, 'Update', class: 'btn btn-success'
+                    = f.button :submit, 'Update', class: 'btn btn-outline-primary'
                     - if can? :destroy, commercial
                       = link_to 'Delete', admin_conference_commercial_path(@conference.short_title, commercial.id),
                         method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger'

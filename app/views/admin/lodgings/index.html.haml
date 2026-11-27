@@ -3,7 +3,7 @@
     %h1 Lodgings
     %p.text-muted.mb-0
       Recommended some Hotels, Motels, Hostels or Campsites around your venue
-  = link_to 'Add Lodging', new_admin_conference_lodging_path(@conference.short_title), class: 'btn btn-primary text-nowrap ms-auto'
+  = link_to 'Add Lodging', new_admin_conference_lodging_path(@conference.short_title), class: 'btn btn-success text-nowrap ms-auto'
 = render 'admin/shared/picture_cards', items: @conference.lodgings, icon: 'home', noun: 'lodging',
   edit_path: ->(item) { edit_admin_conference_lodging_path(@conference.short_title, item) },
   delete_path: ->(item) { admin_conference_lodging_path(@conference.short_title, item) }

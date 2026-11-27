@@ -4,7 +4,7 @@
     - if @users
       = "(#{@users.count})"
   - if can?(:create, User) && ENV['OSEM_ICHAIN_ENABLED'] != 'true'
-    = link_to 'Add User', new_admin_user_path, class: 'btn btn-primary text-nowrap ms-auto'
+    = link_to 'Add User', new_admin_user_path, class: 'btn btn-success text-nowrap ms-auto'
 .row
   .col-md-12
     %table.table.table-hover.align-middle.w-100.datatable-users{ data: { source: admin_users_url(format: :json) } }

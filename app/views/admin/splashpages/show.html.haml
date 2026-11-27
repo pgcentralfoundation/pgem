@@ -14,7 +14,7 @@
                             method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger text-nowrap'
     - else
       - if can? :create, @conference
-        = link_to 'Create Splashpage', new_admin_conference_splashpage_path, class: 'btn btn-primary text-nowrap'
+        = link_to 'Create Splashpage', new_admin_conference_splashpage_path, class: 'btn btn-success text-nowrap'
 - if @splashpage
   .row
     .col-md-8
