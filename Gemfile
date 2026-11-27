@@ -218,13 +218,9 @@ gem 'mutex_m'
 gem 'lolsoap', '~> 0.9.0'
 gem 'akami', '~> 1.3', '>= 1.3.1'
 
-# Use guard and spring for testing in development
 group :development do
   # speeds up boot by caching expensive require/load-path lookups to disk
   gem 'bootsnap', require: false
-  # to launch specs when files are modified
-  gem 'guard-rspec', '~> 4.2.8'
-  gem 'spring-commands-rspec'
   gem 'haml_lint'
   # for static code analisys
   gem 'rubocop', require: false
