@@ -1,7 +1,6 @@
 /db/test.sqlite3-journal
 config/config.yml
 config/secrets.yml
-config/piwik.yml
 config/master.key
 config/credentials.yml.enc
 /vendor/cache

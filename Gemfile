@@ -3,9 +3,6 @@ source 'https://rubygems.org'
 # as web framework
 gem 'rails', '~> 8.1'
 
-# required by sprockets, pinned because newer versions were breaking assets:precompile
-gem 'concurrent-ruby', '1.3.4'
-
 gem 'braintree'
 gem 'gon', '~> 6.4.0'
 
@@ -76,11 +73,7 @@ gem 'sassc'
 gem 'sassc-rails'
 gem 'sprockets-rails'
 
-# as compressor for JavaScript assets - uglifier can't parse the ES6+
-# (class/extends/import/export) syntax Spina and its own controllers ship,
-# so production uses terser instead (config/environments/production.rb).
-# uglifier kept in case anything else still references it directly.
-gem 'uglifier', '>= 1.3.0'
+# as compressor for JavaScript assets (handles the ES6+ Spina ships)
 gem 'terser'
 
 # as the front-end framework
@@ -150,12 +143,6 @@ gem 'font-awesome-rails', '>= 4.7.0'
 # for markdown
 gem 'redcarpet', '>= 3.5.1'
 
-# FIXME: do we really need an alternative JSON parser?
-gem 'yajl-ruby', '~> 1.2', '>= 1.2.1'
-
-# as rdoc generator
-gem 'rdoc-generator-fivefish', '~> 0.4.0'
-
 # for visitor tracking
 gem 'ahoy_matey', '~> 5'
 
@@ -167,10 +154,6 @@ gem 'maxminddb'
 
 # spam detection
 gem 'classifier-reborn'
-
-# gem 'activeuuid'
-gem 'uuidtools'
-gem 'piwik_analytics', '~> 1.0.1'
 
 # for recurring jobs
 gem 'whenever', :require => false
@@ -202,9 +185,6 @@ gem 'factory_bot_rails', '~> 6.5.1'
 
 # for integrating Stripe payment gateway
 gem 'stripe'
-
-# metadata for reach search results on google pages
-gem 'schema_dot_org', git: 'https://github.com/eug3nix/schema-dot-org', branch: 'pgem_entities'
 
 # for readable propopsal urls
 gem 'friendly_id', '~> 5.4.2'
@@ -272,9 +252,7 @@ group :test do
   gem 'rails-controller-testing'
   gem 'database_cleaner'
   gem 'capybara'
-  gem 'poltergeist'
   gem 'cuprite'
-  gem 'phantomjs', :require => 'phantomjs/poltergeist'
   # for measuring test coverage
   gem 'coveralls', require: false
   # for describing models
